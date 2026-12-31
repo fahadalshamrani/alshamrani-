@@ -103,17 +103,10 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .video-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:6px}
 .video-actions .btn{padding:10px 18px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
 .video-extra{display:flex;flex-wrap:wrap;gap:8px}
-.video-extra a{color:var(--emerald-d);font-weight:800;font-size:14.5px;background:var(--good-bg);
+.video-extra span{color:var(--emerald-d);font-weight:800;font-size:14.5px;background:var(--good-bg);
   border-radius:999px;padding:6px 14px;text-decoration:none}
 .player{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--emerald-d));flex:none}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.play-facade{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
-.play-facade .play-ico{width:66px;height:66px;border-radius:50%;background:#e8a33d;color:#231600;display:grid;place-items:center;
-  font-size:26px;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.play-facade:hover .play-ico,.play-facade:focus-visible .play-ico{background:#ffd9a0}
-.play-facade .play-lbl{font-family:"Cairo";font-weight:800;font-size:16px}
-.play-facade .play-sub{font-size:13.5px;color:#cfe3de}
+.player video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover;background:#092031}
 @media (max-width:980px){ .video-grid{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:640px){ .video-grid{grid-template-columns:1fr} }
 /* ---------- exam ---------- */
@@ -244,60 +237,55 @@ function pts(q){return q.t==="essay"?2:1;}
 function model(){return DATA.models[state.modelIdx];}
 function qs(){return model().questions;}
 
+var VIDEO_BASE="https://fahadalshamrani.github.io/alshamrani-/central-math/videos/";
 var VIDEOS=[
- {ch:0,lesson:"الدرس 1-4",id:"rckem_ITEKk",title:"حل المعادلات التي تحتوي متغيرًا في طرفيها",
+ {ch:0,lesson:"الدرس 1-4",file:"01-both-sides",title:"حل المعادلات التي تحتوي متغيرًا في طرفيها",
   why:"نقل الحدود بين الطرفين دون تغيير الإشارة، أو نسيان توزيع العدد على كل ما داخل القوس.",
   focus:"وزّع أولًا، ثم اجمع المتغيرات في طرف والثوابت في الطرف الآخر، وتحقّق بالتعويض في المعادلة الأصلية.",
   train:[0,2]},
- {ch:0,lesson:"الدرس 1-5",id:"EchCYjSOL7c",title:"حل المعادلات التي تتضمن القيمة المطلقة",
+ {ch:0,lesson:"الدرس 1-5",file:"02-absolute-equations",title:"حل المعادلات التي تتضمن القيمة المطلقة",
   why:"حل حالة واحدة فقط ونسيان الحالة السالبة، أو البدء بالحالتين قبل عزل القيمة المطلقة.",
   focus:"اعزل |العبارة| أولًا، ثم اكتب حالتين: العبارة = العدد، والعبارة = سالب العدد. وإن ساوت عددًا سالبًا فلا حل.",
   train:[0,3]},
- {ch:1,lesson:"الدرس 2-2",id:"pf47dn5lQb8",title:"الدوال والمجال والمدى واختبار الخط الرأسي",
+ {ch:1,lesson:"الدرس 2-2",file:"03-functions",title:"الدوال والمجال والمدى واختبار الخط الرأسي",
   why:"الخلط بين المجال والمدى، والحكم على الدالة من تكرار الصور بدل تكرار عناصر المجال.",
   focus:"المجال قيم س والمدى قيم ص؛ العلاقة دالة إذا كان لكل س قيمة ص واحدة فقط، والخط الرأسي يقطع التمثيل مرة واحدة.",
   train:[1,4]},
- {ch:1,lesson:"الدرس 2-6",id:"L2OZAZPfB3g",title:"المتتابعات الحسابية كدوال خطية والحد النوني",
+ {ch:1,lesson:"الدرس 2-6",file:"04-sequences",title:"المتتابعات الحسابية كدوال خطية والحد النوني",
   why:"اعتبار الحد الأول هو الثابت في الحد النوني مباشرة، فيخرج الحد العام مزاحًا بمقدار الأساس.",
   focus:"أ(ن) = أ1 + (ن − 1)د؛ الأساس د هو معامل ن، ثم أوجد الثابت بالتعويض عن ن = 1.",
   train:[0,7]},
- {ch:2,lesson:"الدرس 3-3",id:"WxRbRUhhP3s",title:"كتابة المعادلات بصيغة الميل ونقطة والتحويل للصورة القياسية",
+ {ch:2,lesson:"الدرس 3-3",file:"05-point-slope",title:"كتابة المعادلات بصيغة الميل ونقطة والتحويل للصورة القياسية",
   why:"التعويض عن إحداثيي النقطة بإشارة خاطئة، والخلط بين صيغة الميل ونقطة والصورة القياسية.",
   focus:"ابدأ بـ ص − ص1 = م(س − س1) ثم بسّط؛ والصورة القياسية هي أس + بص = جـ بمعاملات صحيحة.",
   train:[2,10]},
- {ch:2,lesson:"الدرس 3-4",id:"lqoeMdKr2Qw",title:"المستقيمات المتوازية والمستقيمات المتعامدة",
+ {ch:2,lesson:"الدرس 3-4",file:"06-parallel-perpendicular",title:"المستقيمات المتوازية والمستقيمات المتعامدة",
   why:"قلب الميل دون تغيير إشارته عند التعامد، أو قراءة الميل من معادلة غير مكتوبة بصيغة الميل والمقطع.",
   focus:"المتوازيان ميلاهما متساويان، والمتعامدان ميل كل منهما مقلوب ميل الآخر ومعكوس إشارته (حاصل ضربهما −1).",
   train:[1,11]},
- {ch:3,lesson:"الدرس 4-4",id:"AOHxqSlwOy8",title:"حل المتباينات المركبة (و / أو)",
+ {ch:3,lesson:"الدرس 4-4",file:"07-compound-inequalities",title:"حل المتباينات المركبة (و / أو)",
   why:"الخلط بين التقاطع والاتحاد، ونسيان عكس اتجاه المتباينة عند الضرب أو القسمة على عدد سالب.",
   focus:"«و» تعني التقاطع: قيم بين حدّين. و«أو» تعني الاتحاد: قيم خارج الحدّين غالبًا. واعكس الاتجاه مع العدد السالب.",
   train:[1,13]},
- {ch:3,lesson:"الدرس 4-5",id:"c0xYlFIMCyA",title:"حل المتباينات التي تتضمن القيمة المطلقة",
+ {ch:3,lesson:"الدرس 4-5",file:"08-absolute-inequalities",title:"حل المتباينات التي تتضمن القيمة المطلقة",
   why:"ربط «أصغر من» و«أكبر من» بأداة الربط الخطأ، فتنعكس مجموعة الحل كلها.",
   focus:"اعزل القيمة المطلقة أولًا: «أصغر من» تتحول إلى «و» وحلّها بين حدّين، و«أكبر من» إلى «أو» وحلّها خارج الحدّين.",
   train:[0,14]},
- {ch:4,lesson:"الدرس 5-5",id:"oOo3NBKBvTA",title:"تطبيقات على النظام المكون من معادلتين خطيتين واختيار أفضل طريقة",
+ {ch:4,lesson:"الدرس 5-5",file:"09-systems-applications",title:"تطبيقات على النظام المكون من معادلتين خطيتين واختيار أفضل طريقة",
   why:"اختيار طريقة الحل عشوائيًا، والتوقف بعد إيجاد قيمة متغير واحد دون الثاني ودون التحقق.",
   focus:"معامل 1 أو −1 يناسبه التعويض، والمعاملان المتعاكسان أو المتساويان يناسبهما الحذف، وغير ذلك الحذف بالضرب. واختم بزوج مرتب يتحقق في المعادلتين.",
   train:[0,18],
-  extra:[["فيديو الحل بالتعويض","Quy0m6jYT1g"],["فيديو الحل بالحذف","prOLF9hvWrQ"]]}
+  note:"يغطي هذا الفيديو اختيار الطريقة الأنسب: التعويض أو الحذف أو الحذف بالضرب."}
 ];
 
 function videoSectionHTML(){
   var cards=VIDEOS.map(function(v){
-    var extra="";
-    if(v.extra){
-      extra='<div class="video-extra">'+v.extra.map(function(e){
-        return '<a href="https://www.youtube.com/watch?v='+e[1]+'" target="_blank" rel="noopener">'+e[0]+' ↗</a>';
-      }).join("")+'</div>';
-    }
+    var extra=v.note?'<div class="video-extra"><span>'+v.note+'</span></div>':"";
     return '<article class="video-card">'+
-      '<div class="player"><button class="play-facade" data-video="'+v.id+'" data-title="'+esc(v.title)+'" '+
-      'aria-label="تشغيل شرح فيديو: '+esc(v.title)+'">'+
-      '<span class="play-ico" aria-hidden="true">▶</span>'+
-      '<span class="play-lbl">شاهد الشرح</span>'+
-      '<span class="play-sub">يُحمَّل الفيديو عند النقر فقط</span></button></div>'+
+      '<div class="player"><video controls preload="none" playsinline poster="'+VIDEO_BASE+'posters/'+v.file+'.jpg" '+
+      'aria-label="شرح فيديو: '+esc(v.title)+'">'+
+      '<source src="'+VIDEO_BASE+v.file+'.mp4" type="video/mp4">'+
+      'متصفحك لا يدعم تشغيل الفيديو.</video></div>'+
       '<div class="vbody"><div class="video-meta"><span class="ch">الفصل '+(v.ch+1)+': '+DATA.chapters[v.ch]+'</span>'+
       '<span>'+v.lesson+'</span></div>'+
       '<h3>'+v.title+'</h3>'+
@@ -305,12 +293,11 @@ function videoSectionHTML(){
       '<p class="focus"><b>ركّز على:</b> '+v.focus+'</p>'+extra+
       '<div class="video-actions">'+
       '<button class="btn btn-primary" data-train="'+v.train[0]+','+v.train[1]+'">تدرّب الآن ←</button>'+
-      '<a class="btn btn-ghost" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">فتح في يوتيوب ↗</a>'+
       '</div></div></article>';
   }).join("");
   return '<section class="video-section" id="videos"><h2>شروحات فيديو لأصعب المواضيع</h2>'+
-    '<p class="sub">تسعة مواضيع هي الأكثر تعثرًا في الاختبارات المركزية، مرتبة حسب الفصل. شاهد الشرح، ثم اضغط «تدرّب الآن» لتنتقل مباشرة إلى سؤال ذي صلة في وضع التدريب مع شرحه النصي. '+
-    'الفيديوهات من مصادر تعليمية خارجية (عين/سهل وشبكات تعليمية) وتحتاج اتصالًا بالإنترنت، بينما تبقى النماذج والشروحات النصية داخل الموقع.</p>'+
+    '<p class="sub">تسعة مواضيع هي الأكثر تعثرًا في الاختبارات المركزية، مرتبة حسب الفصل. الشروحات فيديوهات أصلية من إنتاج الموقع، بصوت وخطوات متحركة تظهر تباعًا، ومدة كل فيديو نحو دقيقتين ونصف. '+
+    'شاهد الشرح، ثم اضغط «تدرّب الآن» لتنتقل مباشرة إلى سؤال ذي صلة في وضع التدريب مع شرحه النصي. تشغيل الفيديوهات يحتاج اتصالًا بالإنترنت.</p>'+
     '<div class="video-grid">'+cards+'</div></section>';
 }
 
@@ -351,10 +338,7 @@ function homeHTML(){
     '<tr><td>السؤال الرابع</td><td>أسئلة مقالية: 5 أسئلة × درجتين (سؤال لكل فصل) مع حل نموذجي وتقييم ذاتي</td><td>10</td></tr>'+
     '<tr><td>المجموع</td><td>تدرج الصعوبة تقريبًا: 30٪ مباشر، 50٪ متوسط تطبيقي، 20٪ مركب مميِّز</td><td>40</td></tr></table>'+
     '<div class="chips">'+DATA.chapters.map(function(c,i){return '<span class="chip">الفصل '+(i+1)+': '+c+'</span>';}).join("")+'</div>'+
-    '<p class="sources" style="margin-top:16px">مصادر تحليل النماذج السابقة: '+
-    '<a href="https://foudaacademy.com/central-exams/term-1/grade-9/math/" target="_blank" rel="noopener">أكاديمية فودة: اختبارات مركزية سابقة محلولة (9 نماذج)</a> · '+
-    '<a href="https://estaed.com/%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%ab%d8%a7%d9%84%d8%ab-%d9%85%d8%aa%d9%88%d8%b3%d8%b7/" target="_blank" rel="noopener">منصة استعد: ملزمة الاختبارات المركزية السابقة (12 نموذجًا)</a>. '+
-    'الأسئلة هنا محاكاة جديدة للتدريب، وليست أسئلة اختبار قادم.</p></section>'+
+    '<p class="sources" style="margin-top:16px">الأسئلة هنا محاكاة جديدة للتدريب، وليست أسئلة اختبار قادم.</p></section>'+
   '</main>';
 }
 
@@ -370,19 +354,6 @@ function renderHome(){
   };
   Array.prototype.forEach.call(document.querySelectorAll("[data-start]"),function(b){
     b.onclick=function(){startModel(parseInt(b.getAttribute("data-start"),10));};
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-video]"),function(b){
-    b.onclick=function(){
-      var id=b.getAttribute("data-video");
-      var frame=document.createElement("iframe");
-      frame.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
-      frame.title="شرح فيديو: "+b.getAttribute("data-title");
-      frame.setAttribute("allow","accelerometer; encrypted-media; gyroscope; picture-in-picture");
-      frame.setAttribute("allowfullscreen","");
-      frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-      b.parentNode.replaceChild(frame,b);
-      frame.focus();
-    };
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-train]"),function(b){
     b.onclick=function(){
