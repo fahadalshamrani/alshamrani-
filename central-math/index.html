@@ -40,6 +40,9 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .hero h1{margin:12px 0 6px;font-size:clamp(26px,5.4vw,42px);font-weight:900}
 .hero h1 .school{display:block;margin-top:4px;font-size:clamp(19px,3.6vw,27px);font-weight:800;color:#ffd9a0}
 .hero p{margin:0;color:#cfe3de;max-width:640px;font-size:16.5px}
+.hero p.sim-notice{display:block;background:#ffe135;color:#33270a;border:2px solid #e0b800;border-radius:14px;
+  padding:12px 18px;margin-top:16px;max-width:640px;font-family:"Cairo","Tajawal",sans-serif;
+  font-weight:800;font-size:17.5px;line-height:1.7;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 18px;text-align:center}
 .hstat b{display:block;font-family:"Cairo";font-size:24px;line-height:1.2;color:#ffd9a0}
@@ -316,6 +319,7 @@ function homeHTML(){
     '<span class="kicker">رياضيات · الصف الثالث المتوسط · الفصل الدراسي الأول</span>'+
     '<h1>محاكي الاختبارات المركزية<span class="school">- الشعيبة المتوسطة والثانوية</span></h1>'+
     '<p>ثلاثة نماذج جديدة كليًا تحاكي بنية وأسلوب وصعوبة الاختبارات المركزية السابقة (1445–1447هـ)، مع شرح خطوة بخطوة لكل سؤال وتنبيه للخطأ الشائع.</p>'+
+    '<p class="sim-notice" role="note">الأسئلة هنا محاكاة جديدة للتدريب، وليست أسئلة اختبار قادم.</p>'+
     '<div class="hero-stats"><div class="hstat"><b>3</b><span>نماذج محاكية</span></div>'+
     '<div class="hstat"><b>105</b><span>أسئلة مشروحة</span></div>'+
     '<div class="hstat"><b>40</b><span>درجة لكل نموذج</span></div>'+
