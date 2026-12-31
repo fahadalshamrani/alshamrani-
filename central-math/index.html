@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>محاكي الاختبارات المركزية – رياضيات ثالث متوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --surface2:#f4f8f6; --ink:#12262e; --muted:#5b7078;
+  --navy:#0b2239; --navy2:#123453; --emerald:#0e7c66; --emerald-d:#0a5f4f; --amber:#c77400;
+  --amber-bg:#fdf3e2; --line:#d8e2de; --good:#0e7c66; --good-bg:#e2f2ec; --bad:#b42318; --bad-bg:#fdecea;
+  --shadow:0 10px 30px rgba(11,34,57,.10); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a151c; --surface:#12222c; --surface2:#162a36; --ink:#e8f1f0; --muted:#9db4ba;
+    --navy:#0d2c47; --navy2:#16405f; --emerald:#2bb598; --emerald-d:#2bb598; --amber:#e8a33d;
+    --amber-bg:#33270f; --line:#24404d; --good:#3ecfae; --good-bg:#0f2f28; --bad:#ff8a7a; --bad-bg:#3a1712;
+    --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.font-head{font-family:"Cairo","Tajawal",sans-serif;line-height:1.35}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,var(--emerald-d) 130%);color:#fff;
+  border-radius:0 0 28px 28px;padding:34px 0 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero::after{content:"س  ص  د(س)  |س|  ≥  ≤  م";position:absolute;inset-inline-end:8px;bottom:-14px;
+  font-family:"Cairo";font-weight:900;font-size:64px;color:rgba(255,255,255,.07);letter-spacing:6px;pointer-events:none;white-space:nowrap}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:2px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{margin:12px 0 6px;font-size:clamp(26px,5.4vw,42px);font-weight:900}
+.hero p{margin:0;color:#cfe3de;max-width:640px;font-size:16.5px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 18px;text-align:center}
+.hstat b{display:block;font-family:"Cairo";font-size:24px;line-height:1.2;color:#ffd9a0}
+.hstat span{font-size:13.5px;color:#cfe3de}
+/* ---------- cards & controls ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 6px;font-size:22px;font-weight:800}
+.card .sub{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;
+  padding:14px 12px;text-align:start;font-size:16px}
+.seg button b{font-family:"Cairo";display:block;font-size:18px}
+.seg button span{color:var(--muted);font-size:14px;line-height:1.55;display:block}
+.seg button[aria-pressed="true"]{border-color:var(--emerald);background:var(--good-bg)}
+.seg button[aria-pressed="true"] b{color:var(--emerald-d)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;
+  background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.toggle-row b{font-family:"Cairo"}
+.toggle-row span{display:block;color:var(--muted);font-size:14px}
+.switch{position:relative;width:58px;height:34px;flex:none;border-radius:999px;border:2px solid var(--line);
+  background:var(--surface);transition:.2s;padding:0;min-height:34px}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;
+  background:var(--muted);transition:.2s}
+.switch[aria-checked="true"]{background:var(--emerald);border-color:var(--emerald)}
+.switch[aria-checked="true"]::after{transform:translateX(-24px);background:#fff}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.model-card{border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:18px;text-align:start;color:var(--ink);width:100%}
+.model-card:hover{border-color:var(--emerald)}
+.model-card .num{font-family:"Cairo";font-weight:900;font-size:15px;color:var(--amber)}
+.model-card h3{margin:2px 0 4px;font-size:21px;font-weight:800}
+.model-card p{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.model-card .go{display:inline-block;background:var(--emerald);color:#fff;font-weight:800;font-family:"Cairo";
+  border-radius:10px;padding:7px 20px;font-size:15.5px}
+.blueprint{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
+.blueprint th,.blueprint td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;vertical-align:top}
+.blueprint th{font-family:"Cairo";color:var(--emerald-d);white-space:nowrap}
+.blueprint td:last-child,.blueprint th:last-child{text-align:center;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14.5px;font-weight:700}
+.sources{font-size:15px;color:var(--muted)}
+.sources a{color:var(--emerald-d);font-weight:700}
+/* ---------- exam ---------- */
+.exam-head{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-radius:0 0 20px 20px;
+  padding:14px 0 16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.exam-head .wrap{padding-bottom:0}
+.eh-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eh-row h2{margin:0;font-size:20px;font-weight:800;flex:1;min-width:180px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:700}
+.timer{font-family:"Cairo";font-weight:900;font-size:22px;background:rgba(255,255,255,.12);border-radius:12px;padding:2px 16px;direction:ltr}
+.timer.low{background:var(--bad);color:#fff}
+.progress{height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin-top:12px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#e8a33d,#2bb598);border-radius:999px;transition:width .35s}
+.eh-meta{display:flex;justify-content:space-between;font-size:14px;color:#cfe3de;margin-top:6px}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.palette button{width:42px;height:42px;min-height:42px;border-radius:11px;border:1.5px solid rgba(255,255,255,.35);
+  background:transparent;color:#fff;font-weight:800;font-family:"Cairo";font-size:15px;padding:0}
+.palette button.answered{background:var(--emerald);border-color:var(--emerald)}
+.palette button.current{outline:3px solid #e8a33d;outline-offset:1px}
+.palette button.wrong{background:var(--bad);border-color:var(--bad)}
+.q-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13.5px;font-weight:800;border-radius:999px;padding:2px 13px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.tag.sec{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.tag.pts{background:var(--good-bg);color:var(--emerald-d);border-color:transparent}
+.q-text{font-size:20px;font-weight:700;line-height:1.9;margin:4px 0 18px}
+.q-text table{border-collapse:collapse;margin:12px 0;font-size:17px;min-width:min(420px,100%)}
+.q-text th,.q-text td{border:1.5px solid var(--line);padding:7px 16px;text-align:center}
+.q-text th{background:var(--surface2);font-family:"Cairo"}
+.math{font-weight:800;white-space:nowrap}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:14px;padding:13px 16px;font-size:18px;font-weight:700;text-align:start;width:100%}
+.opt .letter{flex:none;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);
+  display:grid;place-items:center;font-family:"Cairo";font-weight:900;color:var(--muted)}
+.opt:hover{border-color:var(--emerald)}
+.opt.selected{border-color:var(--emerald);background:var(--good-bg)}
+.opt.selected .letter{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .letter{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-bg)}
+.opt.incorrect .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.92}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tf .opt{justify-content:center;font-family:"Cairo";font-size:20px;padding:18px}
+.fill-row{display:flex;gap:10px;flex-wrap:wrap}
+.fill-row input{flex:1;min-width:200px;font-family:inherit;font-size:19px;font-weight:700;color:var(--ink);
+  background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px}
+.fill-row input:focus{outline:none;border-color:var(--emerald)}
+textarea.essay{width:100%;min-height:150px;font-family:inherit;font-size:17.5px;line-height:1.9;color:var(--ink);
+  background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:14px 16px;resize:vertical}
+textarea.essay:focus{outline:none;border-color:var(--emerald)}
+.btn{border:none;border-radius:13px;padding:12px 26px;font-family:"Cairo";font-weight:800;font-size:16.5px}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:var(--emerald-d)}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{border-radius:14px;padding:16px 18px;margin-top:18px;font-size:16.5px}
+.feedback.good{background:var(--good-bg);border:1.5px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1.5px solid var(--bad)}
+.feedback h3{margin:0 0 6px;font-size:18px}
+.feedback.good h3{color:var(--good)} .feedback.bad h3{color:var(--bad)}
+.feedback p{margin:6px 0}
+.feedback .trap{background:var(--amber-bg);border-radius:10px;padding:9px 14px;margin-top:10px;font-size:15.5px}
+.feedback .trap b{color:var(--amber)}
+.solution{background:var(--surface2);border:1.5px dashed var(--emerald);border-radius:14px;padding:16px 18px;margin-top:16px}
+.solution h3{margin:0 0 8px;color:var(--emerald-d);font-size:18px}
+.solution ol,.solution ul{margin:6px 0;padding-inline-start:22px}
+.self-assess{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.self-assess span{font-weight:800;font-family:"Cairo"}
+.self-assess button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+  padding:10px 22px;font-weight:800;font-family:"Cairo";font-size:15.5px}
+.self-assess button.on-good{background:var(--good);border-color:var(--good);color:#fff}
+.self-assess button.on-bad{background:var(--amber);border-color:var(--amber);color:#fff}
+.nav-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.nav-row .spacer{flex:1}
+/* ---------- results ---------- */
+.score-hero{text-align:center;padding:30px 22px}
+.score-ring{width:168px;height:168px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--emerald) calc(var(--p)*1%),var(--line) 0)}
+.score-ring .inner{width:132px;height:132px;border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center}
+.score-ring b{font-family:"Cairo";font-size:40px;font-weight:900;line-height:1.1}
+.score-ring span{color:var(--muted);font-size:14px;font-weight:700}
+.bar-row{display:grid;grid-template-columns:170px 1fr 74px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar-row:last-child{border-bottom:none}
+.bar-row .lbl{font-weight:800;font-family:"Cairo";font-size:15.5px}
+.bar{height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--emerald);border-radius:999px;transition:width .5s}
+.bar i.weak{background:var(--amber)} .bar i.poor{background:var(--bad)}
+.bar-row .val{text-align:center;font-weight:800;font-family:"Cairo"}
+.review-item{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;background:var(--surface2)}
+.review-item .q-text{font-size:17.5px;margin-bottom:8px}
+.review-item p{margin:5px 0;font-size:15.5px}
+.review-item .yours{color:var(--bad);font-weight:800}
+.review-item .right{color:var(--good);font-weight:800}
+.verdict{font-size:19px;font-weight:800;font-family:"Cairo"}
+.modal-back{position:fixed;inset:0;background:rgba(5,18,28,.62);z-index:50;display:grid;place-items:center;padding:18px}
+.modal{background:var(--surface);color:var(--ink);border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px;font-size:20px}
+.hidden{display:none!important}
+@media (max-width:760px){
+  .models{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr}
+  .seg{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .bar-row .val{text-align:start}
+  .q-text{font-size:18.5px}
+  .card{padding:18px 16px}
+  .palette button{width:40px;height:40px;min-height:40px}
+}
+@media print{ .exam-head,.nav-row,.palette{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">{"chapters": ["المعادلات الخطية", "العلاقات والدوال الخطية", "الدوال الخطية", "المتباينات الخطية", "أنظمة المعادلات الخطية"], "models": [{"name": "النموذج الأول", "desc": "محاكاة متوازنة: تبدأ بمفاهيم مباشرة ثم تتدرج إلى مسائل تطبيقية مركبة في الأنظمة والمتباينات.", "questions": [{"c": 0, "t": "mcq", "s": "مجموعة الحل والتعويض", "q": "إذا كانت مجموعة التعويض {2 ، 3 ، 4 ، 5} لحل المعادلة <span class=math>3س - 4 = 8</span> فإن مجموعة الحل هي:", "o": ["{3}", "{2}", "{5}", "{4}"], "a": 3, "e": "نحل المعادلة: 3س = 12 بقسمة الطرفين على 3 نحصل على س = 4، وهي قيمة موجودة في مجموعة التعويض، إذن مجموعة الحل {4}.", "w": "الخطأ الشائع: التعويض العشوائي أو نسيان نقل -4 إلى الطرف الآخر بإشارة موجبة."}, {"c": 0, "t": "mcq", "s": "معادلات متعددة الخطوات", "q": "حل المعادلة <span class=math>2(س + 3) = 4س - 6</span> هو:", "o": ["س = 6", "س = -6", "س = 3", "س = 12"], "a": 0, "e": "نوزع: 2س + 6 = 4س - 6، ثم نجمع المتغيرات: 6 + 6 = 4س - 2س، أي 12 = 2س، فتكون س = 6.", "w": "الخطأ الشائع: توزيع 2 على س فقط ونسيان ضربها في 3."}, {"c": 0, "t": "mcq", "s": "متغير في الطرفين مع كسور", "q": "حل المعادلة <span class=math>(س/2) + 3 = (س/3) + 5</span> هو:", "o": ["س = 9", "س = 6", "س = 12", "س = 15"], "a": 2, "e": "نضرب الطرفين في المضاعف المشترك 6: نحصل على 3س + 18 = 2س + 30، ثم س = 12.", "w": "الخطأ الشائع: ضرب الكسور فقط في 6 ونسيان ضرب العددين 3 و 5."}, {"c": 0, "t": "mcq", "s": "معادلات القيمة المطلقة", "q": "مجموعة حل المعادلة <span class=math>|2س - 3| = 7</span> هي:", "o": ["{5 ، -2}", "{7 ، -7}", "{5 ، 2}", "{-5 ، -2}"], "a": 0, "e": "القيمة المطلقة تعني حالتين: 2س - 3 = 7 فيكون س = 5، أو 2س - 3 = -7 فيكون س = -2.", "w": "الخطأ الشائع: حل حالة واحدة فقط ونسيان الحالة السالبة."}, {"c": 1, "t": "mcq", "s": "تمييز الدالة", "q": "العلاقة {(1 ، 3) ، (2 ، 5) ، (1 ، 7) ، (4 ، 9)} :", "o": ["دالة لأن كل صورة مختلفة", "ليست دالة لأن للعنصر 1 صورتين مختلفتين", "ليست دالة لأن المدى فيه أعداد فردية", "دالة لأن المجال فيه 4 عناصر"], "a": 1, "e": "في الدالة لكل عنصر في المجال صورة واحدة فقط، لكن العنصر 1 ارتبط بـ 3 وبـ 7، فليست دالة.", "w": "الخطأ الشائع: النظر إلى تكرار الصور (المدى) بدل تكرار عناصر المجال."}, {"c": 1, "t": "mcq", "s": "قيمة الدالة", "q": "إذا كانت <span class=math>د(س) = س² - 3س + 1</span> فإن قيمة د(-2) تساوي:", "o": ["9", "3", "-1", "11"], "a": 3, "e": "نعوض س = -2: ‏(-2)² - 3(-2) + 1 = 4 + 6 + 1 = 11.", "w": "الخطأ الشائع: حساب -3(-2) على أنها -6، أو تربيع -2 على أنها -4."}, {"c": 1, "t": "mcq", "s": "معدل التغير من جدول", "q": "من الجدول الآتي، معدل التغير هو:<table><tr><th>س</th><td>0</td><td>2</td><td>4</td><td>6</td></tr><tr><th>ص</th><td>5</td><td>11</td><td>17</td><td>23</td></tr></table>", "o": ["3", "6", "2", "1/3"], "a": 0, "e": "معدل التغير = التغير في ص ÷ التغير في س = (11 - 5) ÷ (2 - 0) = 6 ÷ 2 = 3.", "w": "الخطأ الشائع: أخذ الفرق في ص وحده (6) دون القسمة على الفرق في س."}, {"c": 1, "t": "mcq", "s": "المتتابعة الحسابية", "q": "الحد النوني للمتتابعة الحسابية 4 ، 7 ، 10 ، 13 ، ... هو:", "o": ["4ن - 1", "3ن + 1", "3ن + 4", "ن + 3"], "a": 1, "e": "الأساس (الفرق) = 3، والحد النوني = 3ن + ب. بالتعويض عن ن = 1: ‏3 + ب = 4 فيكون ب = 1، إذن الحد النوني 3ن + 1.", "w": "الخطأ الشائع: كتابة 3ن + 4 باعتبار الحد الأول هو الثابت مباشرة."}, {"c": 2, "t": "mcq", "s": "الميل من نقطتين", "q": "ميل المستقيم المار بالنقطتين (1 ، 2) و (4 ، 11) يساوي:", "o": ["-3", "13/5", "3", "1/3"], "a": 2, "e": "الميل = (11 - 2) ÷ (4 - 1) = 9 ÷ 3 = 3.", "w": "الخطأ الشائع: قلب الكسر بقسمة التغير في س على التغير في ص."}, {"c": 2, "t": "mcq", "s": "صيغة الميل والمقطع", "q": "معادلة المستقيم الذي ميله -2 ومقطعه الصادي 5 هي:", "o": ["ص = 2س + 5", "ص = -2س - 5", "ص = 5س - 2", "ص = -2س + 5"], "a": 3, "e": "صيغة الميل والمقطع: ص = م س + ب، حيث م = -2 وب = 5، فتكون ص = -2س + 5.", "w": "الخطأ الشائع: تبديل موقعي الميل والمقطع الصادي."}, {"c": 2, "t": "mcq", "s": "الصورة القياسية", "q": "الصورة القياسية للمعادلة <span class=math>ص = 3س - 4</span> هي:", "o": ["س + 3ص = 4", "3س + ص = -4", "ص - 3س = 4", "3س - ص = 4"], "a": 3, "e": "ننقل 3س إلى الطرف الأيسر: ص - 3س = -4، ثم نضرب في -1 لنحصل على 3س - ص = 4، وهي على الصورة أ س + ب ص = ج.", "w": "الخطأ الشائع: نقل الحد دون تغيير إشارته."}, {"c": 2, "t": "mcq", "s": "المستقيمات المتوازية", "q": "معادلة المستقيم الذي يوازي المستقيم <span class=math>ص = 2س + 1</span> ويمر بالنقطة (0 ، -3) هي:", "o": ["ص = 2س - 3", "ص = -2س - 3", "ص = (1/2)س - 3", "ص = 2س + 3"], "a": 0, "e": "المستقيمان المتوازيان لهما الميل نفسه وهو 2، والنقطة (0 ، -3) تعني أن المقطع الصادي -3، فالمعادلة ص = 2س - 3.", "w": "الخطأ الشائع: استخدام مقلوب الميل كما في التعامد."}, {"c": 3, "t": "mcq", "s": "قلب اتجاه المتباينة", "q": "حل المتباينة <span class=math>-3س + 5 &gt; 14</span> هو:", "o": ["س &gt; 3", "س &lt; 3", "س &lt; -3", "س &gt; -3"], "a": 2, "e": "نطرح 5: ‏-3س &gt; 9، ثم نقسم على -3 ونقلب الاتجاه: س &lt; -3.", "w": "الخطأ الشائع: نسيان قلب اتجاه المتباينة عند القسمة على عدد سالب."}, {"c": 3, "t": "mcq", "s": "المتباينة المركبة (و)", "q": "حل المتباينة المركبة <span class=math>-2 ≤ س + 1 &lt; 5</span> هو:", "o": ["س ≥ -3", "-3 &lt; س ≤ 4", "-3 ≤ س &lt; 4", "-1 ≤ س &lt; 6"], "a": 2, "e": "نطرح 1 من الأطراف الثلاثة: -3 ≤ س &lt; 4.", "w": "الخطأ الشائع: طرح 1 من الطرف الأوسط فقط."}, {"c": 3, "t": "mcq", "s": "متباينة القيمة المطلقة", "q": "حل المتباينة <span class=math>|س - 2| &lt; 3</span> هو:", "o": ["س &lt; 5", "-1 &lt; س &lt; 5", "-5 &lt; س &lt; 1", "س &gt; -1"], "a": 1, "e": "متباينة القيمة المطلقة بأصغر من تتحول إلى متباينة مركبة بـ (و): -3 &lt; س - 2 &lt; 3، وبإضافة 2: -1 &lt; س &lt; 5.", "w": "الخطأ الشائع: حلها كحالة واحدة س - 2 &lt; 3 فقط."}, {"c": 3, "t": "mcq", "s": "تطبيق: على الأقل", "q": "مع سلمان 100 ريال، ويريد شراء أقلام سعر القلم 8 ريالات مع الاحتفاظ بـ 20 ريالًا على الأقل. أكبر عدد من الأقلام يمكنه شراؤه هو:", "o": ["8", "15", "12", "10"], "a": 3, "e": "المتباينة: 100 - 8ن ≥ 20، أي -8ن ≥ -80، وبقلب الاتجاه عند القسمة على -8: ن ≤ 10، فأكبر عدد 10 أقلام.", "w": "الخطأ الشائع: قسمة 100 على 8 مباشرة دون خصم المبلغ المحتفظ به."}, {"c": 4, "t": "mcq", "s": "حل نظام بالتعويض", "q": "حل نظام المعادلتين <span class=math>ص = س + 2</span> ، <span class=math>س + ص = 10</span> هو:", "o": ["(4 ، 6)", "(6 ، 4)", "(3 ، 7)", "(5 ، 5)"], "a": 0, "e": "نعوض عن ص: س + (س + 2) = 10، أي 2س = 8 فتكون س = 4، ثم ص = 4 + 2 = 6، والحل (4 ، 6).", "w": "الخطأ الشائع: كتابة الحل بصورة (ص ، س) بدل (س ، ص)."}, {"c": 4, "t": "mcq", "s": "عدد حلول النظام", "q": "عدد حلول نظام المعادلتين <span class=math>ص = 2س + 1</span> ، <span class=math>ص = 2س - 3</span> هو:", "o": ["عدد لا نهائي من الحلول", "لا يوجد حل", "حل واحد", "حلان"], "a": 1, "e": "الميلان متساويان (2) والمقطعان الصاديان مختلفان، فالمستقيمان متوازيان لا يتقاطعان، ولا يوجد حل.", "w": "الخطأ الشائع: الخلط بين التوازي (لا حل) والانطباق (حلول لا نهائية)."}, {"c": 4, "t": "mcq", "s": "اختيار طريقة الحل", "q": "أنسب طريقة لحل النظام <span class=math>ص = 3س - 1</span> ، <span class=math>2س + ص = 9</span> هي:", "o": ["الحذف بالضرب", "التمثيل البياني", "التعويض", "الحذف بالجمع"], "a": 2, "e": "لأن ص معزولة في المعادلة الأولى وجاهزة للتعويض مباشرة في الثانية.", "w": "الخطأ الشائع: اختيار الحذف رغم أن أحد المتغيرين معزول أصلًا."}, {"c": 4, "t": "mcq", "s": "تطبيق نظام معادلتين", "q": "عددان مجموعهما 30 والفرق بينهما 6، فإن العدد الأكبر يساوي:", "o": ["24", "18", "15", "12"], "a": 1, "e": "النظام: س + ص = 30، س - ص = 6. بالجمع: 2س = 36 فتكون س = 18 وهو العدد الأكبر.", "w": "الخطأ الشائع: إيجاد العدد الأصغر (12) والإجابة به رغم أن المطلوب الأكبر."}, {"c": 0, "t": "tf", "s": "المتطابقة", "q": "المعادلة <span class=math>2(س + 1) = 2س + 2</span> متطابقة.", "o": ["صح", "خطأ"], "a": 0, "e": "بتوزيع الطرف الأيسر نحصل على 2س + 2 = 2س + 2، وهي صحيحة لجميع قيم س، فهي متطابقة.", "w": "الخطأ الشائع: اعتبارها معادلة بلا حل لأن المتغير اختفى."}, {"c": 1, "t": "tf", "s": "العلاقة والدالة", "q": "كل علاقة تُعد دالة.", "o": ["صح", "خطأ"], "a": 1, "e": "الدالة علاقة خاصة يشترط فيها أن لكل عنصر في المجال صورة واحدة فقط، فليست كل علاقة دالة.", "w": "الخطأ الشائع: الخلط بين المفهوم العام (علاقة) والمفهوم الخاص (دالة)."}, {"c": 2, "t": "tf", "s": "ميل المستقيم الأفقي", "q": "ميل المستقيم الأفقي غير معرف.", "o": ["صح", "خطأ"], "a": 1, "e": "ميل المستقيم الأفقي يساوي صفرًا لأن التغير في ص صفر، أما غير المعرف فهو ميل المستقيم الرأسي.", "w": "الخطأ الشائع: التبديل بين الأفقي والرأسي."}, {"c": 3, "t": "tf", "s": "خواص المتباينات", "q": "عند ضرب طرفي متباينة في عدد سالب يتغير اتجاه المتباينة.", "o": ["صح", "خطأ"], "a": 0, "e": "هذه خاصية أساسية: الضرب أو القسمة على عدد سالب يقلب اتجاه المتباينة.", "w": "الخطأ الشائع: تطبيق القلب أيضًا عند الجمع أو الطرح."}, {"c": 4, "t": "tf", "s": "الحل بيانيًا", "q": "إذا تقاطع مستقيما نظام معادلتين في نقطة واحدة، فللنظام حل واحد.", "o": ["صح", "خطأ"], "a": 0, "e": "نقطة التقاطع الوحيدة تحقق المعادلتين معًا، فهي الحل الوحيد للنظام.", "w": "الخطأ الشائع: ظن أن الحل هو كل نقاط المستقيمين."}, {"c": 0, "t": "fill", "s": "حل معادلة", "q": "حل المعادلة <span class=math>5س - 7 = 3س + 9</span> هو س = ......", "a": ["8"], "ans": "8", "e": "نجمع المتغيرات: 5س - 3س = 9 + 7، أي 2س = 16، فتكون س = 8.", "w": "الخطأ الشائع: نقل -7 دون تغيير إشارتها."}, {"c": 1, "t": "fill", "s": "قيمة الدالة", "q": "إذا كانت <span class=math>د(س) = 4س - 1</span> فإن د(3) = ......", "a": ["11"], "ans": "11", "e": "نعوض س = 3: ‏4(3) - 1 = 12 - 1 = 11.", "w": "الخطأ الشائع: ضرب 4 في -1 قبل التعويض."}, {"c": 2, "t": "fill", "s": "قراءة الميل", "q": "ميل المستقيم <span class=math>ص = -4س + 7</span> يساوي ......", "a": ["-4"], "ans": "-4", "e": "في صيغة الميل والمقطع ص = م س + ب، الميل هو معامل س وهو -4.", "w": "الخطأ الشائع: أخذ المقطع الصادي 7 على أنه الميل."}, {"c": 3, "t": "fill", "s": "حل متباينة", "q": "مجموعة حل المتباينة <span class=math>2س + 3 ≤ 11</span> هي {س | س ≤ ......}", "a": ["4"], "ans": "4", "e": "نطرح 3: 2س ≤ 8، ثم نقسم على 2: س ≤ 4.", "w": "الخطأ الشائع: قلب الاتجاه رغم أن القسمة على عدد موجب."}, {"c": 4, "t": "fill", "s": "حل نظام", "q": "إذا كان <span class=math>س + ص = 7</span> و <span class=math>س - ص = 1</span> فإن قيمة ص = ......", "a": ["3"], "ans": "3", "e": "بطرح المعادلتين: 2ص = 6، فتكون ص = 3 (ويكون س = 4).", "w": "الخطأ الشائع: جمع المعادلتين فيُحذف ص ويُوجد س بدل المطلوب."}, {"c": 0, "t": "essay", "s": "حل معادلة والتحقق", "q": "حُلّ المعادلة <span class=math>3(س - 2) + 5 = 2س + 9</span>، ثم تحقق من صحة الحل بالتعويض.", "e": "<ol><li>نوزع: 3س - 6 + 5 = 2س + 9، أي 3س - 1 = 2س + 9.</li><li>ننقل المتغيرات والثوابت: 3س - 2س = 9 + 1، فتكون <b>س = 10</b>.</li><li>التحقق: الطرف الأيسر 3(10 - 2) + 5 = 24 + 5 = 29، والطرف الأيمن 2(10) + 9 = 29، فالحل صحيح.</li></ol>", "w": "نسيان توزيع 3 على -2، أو التحقق في المعادلة المبسطة بدل الأصلية."}, {"c": 1, "t": "essay", "s": "نمذجة بدالة خطية", "q": "باقة جوال رسمها الشهري الثابت 40 ريالًا، ويُحسب 0.5 ريال عن كل دقيقة مكالمات. اكتب دالة تمثل التكلفة الكلية، ثم احسب تكلفة 80 دقيقة، وعدد الدقائق إذا بلغت الفاتورة 115 ريالًا.", "e": "<ol><li>الدالة: <b>د(ن) = 40 + 0.5ن</b> حيث ن عدد الدقائق.</li><li>تكلفة 80 دقيقة: د(80) = 40 + 0.5(80) = 40 + 40 = <b>80 ريالًا</b>.</li><li>عندما تكون الفاتورة 115: ‏115 = 40 + 0.5ن، أي 0.5ن = 75، فتكون <b>ن = 150 دقيقة</b>.</li></ol>", "w": "عكس موضعي الثابت ومعامل المتغير، أو نسيان الرسم الثابت عند حساب الدقائق."}, {"c": 2, "t": "essay", "s": "معادلة مستقيم", "q": "اكتب معادلة المستقيم الذي ميله -1 ويمر بالنقطة (2 ، 3) بصيغة الميل ونقطة، ثم حوّلها إلى صيغة الميل والمقطع، وحدّد المقطعين السيني والصادي.", "e": "<ol><li>صيغة الميل ونقطة: <b>ص - 3 = -1(س - 2)</b>.</li><li>بالتوزيع والتبسيط: ص - 3 = -س + 2، فتكون <b>ص = -س + 5</b>.</li><li>المقطع الصادي = 5، وبوضع ص = 0 نحصل على س = 5، فالمقطع السيني = 5.</li></ol>", "w": "التعويض عن النقطة بترتيب معكوس، أو نسيان تغيير إشارة الثوابت عند النقل."}, {"c": 3, "t": "essay", "s": "متباينة مركبة", "q": "حُلّ المتباينة المركبة <span class=math>-4 &lt; 2س + 2 ≤ 10</span>، ثم اذكر جميع الأعداد الصحيحة التي تحققها.", "e": "<ol><li>نطرح 2 من الأطراف الثلاثة: -6 &lt; 2س ≤ 8.</li><li>نقسم على 2: <b>-3 &lt; س ≤ 4</b>.</li><li>الأعداد الصحيحة: -2 ، -1 ، 0 ، 1 ، 2 ، 3 ، 4 (لا يشمل -3 لأن المتباينة صارمة عنده).</li></ol>", "w": "إدخال -3 ضمن الأعداد الصحيحة رغم أن الطرف الأيسر أصغر من الصارمة."}, {"c": 4, "t": "essay", "s": "نظام من سياق واقعي", "q": "بِيع في مباراة 40 تذكرة، سعر تذكرة الكبار 25 ريالًا وسعر تذكرة الأطفال 15 ريالًا، وبلغت الإيرادات 800 ريال. اكتب نظام معادلتين وحُلّه لإيجاد عدد تذاكر كل نوع.", "e": "<ol><li>ليكن ك عدد تذاكر الكبار وط عدد تذاكر الأطفال: <b>ك + ط = 40</b> ، <b>25ك + 15ط = 800</b>.</li><li>من الأولى ط = 40 - ك، وبالتعويض: 25ك + 15(40 - ك) = 800، أي 10ك + 600 = 800.</li><li>إذن 10ك = 200 فتكون <b>ك = 20</b>، ومنها <b>ط = 20</b>. بِيع 20 تذكرة كبار و20 تذكرة أطفال.</li></ol>", "w": "كتابة معادلة الإيرادات بعدد التذاكر دون ضربها في الأسعار."}]}, {"name": "النموذج الثاني", "desc": "محاكاة بتركيز أكبر على التفسير والتمثيل: مجال ومدى، ومعدلات تغير سالبة، وأنظمة منطبقة ومتوازية.", "questions": [{"c": 0, "t": "mcq", "s": "مجموعة الحل والتعويض", "q": "إذا كانت مجموعة التعويض {1 ، 2 ، 3 ، 4} لحل المعادلة <span class=math>2س + 5 = 11</span> فإن مجموعة الحل هي:", "o": ["{4}", "{3}", "{2}", "{1}"], "a": 1, "e": "نطرح 5: 2س = 6، ثم نقسم على 2: س = 3، وهي في مجموعة التعويض، فمجموعة الحل {3}.", "w": "الخطأ الشائع: قسمة 11 على 2 مباشرة دون طرح 5 أولًا."}, {"c": 0, "t": "mcq", "s": "معادلات متعددة الخطوات", "q": "حل المعادلة <span class=math>3(س - 2) = 2س + 4</span> هو:", "o": ["س = 5", "س = 2", "س = 10", "س = -10"], "a": 2, "e": "نوزع: 3س - 6 = 2س + 4، ثم 3س - 2س = 4 + 6، فتكون س = 10.", "w": "الخطأ الشائع: توزيع 3 على س فقط وكتابة 3س - 2."}, {"c": 0, "t": "mcq", "s": "متغير في الطرفين مع كسور", "q": "حل المعادلة <span class=math>(س/3) - 2 = (س/5) + 2</span> هو:", "o": ["س = 30", "س = 10", "س = 15", "س = 20"], "a": 0, "e": "نضرب الطرفين في 15: ‏5س - 30 = 3س + 30، أي 2س = 60، فتكون س = 30.", "w": "الخطأ الشائع: ضرب حدود الكسور فقط ونسيان العددين -2 و +2."}, {"c": 0, "t": "mcq", "s": "معادلات القيمة المطلقة", "q": "مجموعة حل المعادلة <span class=math>|س + 4| = 6</span> هي:", "o": ["{6 ، -6}", "{2 ، -10}", "{2 ، 10}", "{-2 ، -10}"], "a": 1, "e": "حالتان: س + 4 = 6 فيكون س = 2، أو س + 4 = -6 فيكون س = -10.", "w": "الخطأ الشائع: نسيان الحالة السالبة أو خطأ إشارة نقل 4."}, {"c": 1, "t": "mcq", "s": "المجال والمدى", "q": "مجال العلاقة {(2 ، 5) ، (-1 ، 3) ، (4 ، 5) ، (0 ، 7)} هو:", "o": ["{-1 ، 2 ، 3 ، 4}", "{3 ، 5 ، 7}", "{0 ، 2 ، 4 ، 5}", "{-1 ، 0 ، 2 ، 4}"], "a": 3, "e": "المجال هو مجموعة الإحداثيات السينية للأزواج المرتبة: 2 و -1 و 4 و 0، أي {-1 ، 0 ، 2 ، 4}.", "w": "الخطأ الشائع: أخذ الإحداثيات الصادية {3 ، 5 ، 7} وهي المدى لا المجال."}, {"c": 1, "t": "mcq", "s": "قيمة الدالة", "q": "إذا كانت <span class=math>د(س) = 2س² - س</span> فإن قيمة د(-3) تساوي:", "o": ["-21", "12", "21", "15"], "a": 2, "e": "نعوض س = -3: ‏2(9) - (-3) = 18 + 3 = 21.", "w": "الخطأ الشائع: حساب - س عند س = -3 على أنها -3 بدل +3."}, {"c": 1, "t": "mcq", "s": "معدل التغير من جدول", "q": "من الجدول الآتي، معدل التغير هو:<table><tr><th>س</th><td>1</td><td>3</td><td>5</td></tr><tr><th>ص</th><td>10</td><td>4</td><td>-2</td></tr></table>", "o": ["3", "-1/3", "-3", "-6"], "a": 2, "e": "معدل التغير = (4 - 10) ÷ (3 - 1) = -6 ÷ 2 = -3، والإشارة السالبة تعني أن ص تتناقص.", "w": "الخطأ الشائع: إهمال الإشارة السالبة رغم تناقص قيم ص."}, {"c": 1, "t": "mcq", "s": "المتتابعة الحسابية", "q": "متتابعة حسابية حدها النوني <span class=math>أ(ن) = 5ن - 2</span>، فإن حدها العاشر يساوي:", "o": ["43", "48", "50", "52"], "a": 1, "e": "نعوض ن = 10: ‏5(10) - 2 = 50 - 2 = 48.", "w": "الخطأ الشائع: التعويض عن ن بالحد الأول بدل رقم الحد المطلوب."}, {"c": 2, "t": "mcq", "s": "الميل من نقطتين", "q": "ميل المستقيم المار بالنقطتين (-2 ، 1) و (2 ، 9) يساوي:", "o": ["2", "4", "1/2", "-2"], "a": 0, "e": "الميل = (9 - 1) ÷ (2 - (-2)) = 8 ÷ 4 = 2.", "w": "الخطأ الشائع: حساب المقام 2 - 2 = 0 بنسيان إشارة -2."}, {"c": 2, "t": "mcq", "s": "صيغة الميل والمقطع", "q": "معادلة المستقيم الذي ميله 1/2 ومقطعه الصادي -3 هي:", "o": ["ص = (1/2)س + 3", "ص = (1/2)س - 3", "ص = 2س - 3", "ص = -3س + 1/2"], "a": 1, "e": "ص = م س + ب حيث م = 1/2 وب = -3، فتكون ص = (1/2)س - 3.", "w": "الخطأ الشائع: استخدام مقلوب الميل 2 بدل 1/2."}, {"c": 2, "t": "mcq", "s": "التحويل لصيغة الميل والمقطع", "q": "المعادلة <span class=math>2س + ص = 6</span> مكتوبة بصيغة الميل والمقطع هي:", "o": ["ص = -2س - 6", "ص = (1/2)س + 3", "ص = 2س + 6", "ص = -2س + 6"], "a": 3, "e": "ننقل 2س إلى الطرف الآخر بإشارة سالبة: ص = -2س + 6، فالميل -2 والمقطع الصادي 6.", "w": "الخطأ الشائع: نقل 2س دون تغيير إشارتها."}, {"c": 2, "t": "mcq", "s": "المستقيمات المتعامدة", "q": "ميل مستقيم يعامد المستقيم <span class=math>ص = 3س + 2</span> يساوي:", "o": ["-3", "3", "1/3", "-1/3"], "a": 3, "e": "ميل المستقيم المعطى 3، وميل العمودي عليه هو المقلوب السالب: -1/3، لأن حاصل ضرب الميلين -1.", "w": "الخطأ الشائع: أخذ المقلوب فقط 1/3 ونسيان تغيير الإشارة."}, {"c": 3, "t": "mcq", "s": "قلب اتجاه المتباينة", "q": "حل المتباينة <span class=math>4 - 2س ≥ 10</span> هو:", "o": ["س ≥ -3", "س ≤ 3", "س ≤ -3", "س ≥ 7"], "a": 2, "e": "نطرح 4: ‏-2س ≥ 6، ثم نقسم على -2 ونقلب الاتجاه: س ≤ -3.", "w": "الخطأ الشائع: نسيان قلب الاتجاه عند القسمة على -2."}, {"c": 3, "t": "mcq", "s": "المتباينة المركبة (أو)", "q": "حل المتباينة المركبة <span class=math>س - 1 &lt; -3</span> أو <span class=math>س - 1 &gt; 2</span> هو:", "o": ["لا يوجد حل", "-2 &lt; س &lt; 3", "س &lt; -4 أو س &gt; 1", "س &lt; -2 أو س &gt; 3"], "a": 3, "e": "نضيف 1 لكل متباينة على حدة: س &lt; -2 أو س &gt; 3، وتبقى (أو) لأن الحل في أحد الاتجاهين.", "w": "الخطأ الشائع: دمجها في صورة -2 &lt; س &lt; 3 كما في متباينات (و)."}, {"c": 3, "t": "mcq", "s": "متباينة القيمة المطلقة", "q": "حل المتباينة <span class=math>|س + 1| ≥ 4</span> هو:", "o": ["س ≥ 5 أو س ≤ -3", "س ≥ 3", "-5 ≤ س ≤ 3", "س ≥ 3 أو س ≤ -5"], "a": 3, "e": "القيمة المطلقة بأكبر من أو يساوي تعطي حالتين بـ (أو): س + 1 ≥ 4 فيكون س ≥ 3، أو س + 1 ≤ -4 فيكون س ≤ -5.", "w": "الخطأ الشائع: كتابتها كمتباينة مركبة واحدة بين -5 و 3."}, {"c": 3, "t": "mcq", "s": "تطبيق: على الأقل", "q": "يريد عامل نقل بضاعة وزنها لا يقل عن 180 كجم باستخدام صناديق يحمل كل منها 15 كجم. أقل عدد من الصناديق يحتاجه هو:", "o": ["12", "15", "10", "9"], "a": 0, "e": "المتباينة: 15ن ≥ 180، أي ن ≥ 12، فأقل عدد من الصناديق 12 صندوقًا.", "w": "الخطأ الشائع: تفسير (لا يقل عن) على أنها أصغر من."}, {"c": 4, "t": "mcq", "s": "حل نظام بالحذف", "q": "حل نظام المعادلتين <span class=math>س + ص = 9</span> ، <span class=math>2س - ص = 3</span> هو:", "o": ["(4 ، 5)", "(3 ، 6)", "(5 ، 4)", "(6 ، 3)"], "a": 0, "e": "بجمع المعادلتين يُحذف ص: 3س = 12 فتكون س = 4، ثم ص = 9 - 4 = 5، والحل (4 ، 5).", "w": "الخطأ الشائع: طرح المعادلتين بدل جمعهما رغم تعاكس إشارتي ص."}, {"c": 4, "t": "mcq", "s": "عدد حلول النظام", "q": "عدد حلول نظام المعادلتين <span class=math>ص = س + 1</span> ، <span class=math>2ص = 2س + 2</span> هو:", "o": ["لا يوجد حل", "عدد لا نهائي من الحلول", "حل واحد", "حلان"], "a": 1, "e": "المعادلة الثانية هي الأولى مضروبة في 2، فالمستقيمان منطبقان وكل نقطة عليهما حل، أي حلول لا نهائية.", "w": "الخطأ الشائع: الحكم بالتوازي لمجرد تساوي الميلين دون فحص المقطعين."}, {"c": 4, "t": "mcq", "s": "اختيار طريقة الحل", "q": "أنسب طريقة لحل النظام <span class=math>3س + 2ص = 12</span> ، <span class=math>3س - 2ص = 6</span> هي:", "o": ["الحذف بالضرب", "التعويض", "الحذف بالجمع", "التمثيل البياني"], "a": 2, "e": "لأن معاملَي ص متعاكسان (+2 و -2)، فبجمع المعادلتين يُحذف ص مباشرة.", "w": "الخطأ الشائع: اختيار التعويض رغم عدم وجود متغير معزول."}, {"c": 4, "t": "mcq", "s": "تطبيق نظام معادلتين", "q": "محيط مستطيل 36 سم، وطوله يزيد على عرضه بمقدار 4 سم. طول المستطيل يساوي:", "o": ["11 سم", "9 سم", "7 سم", "14 سم"], "a": 0, "e": "ليكن العرض ع والطول ل: ل = ع + 4، و2ل + 2ع = 36. بالتعويض: 2(ع + 4) + 2ع = 36، أي 4ع = 28 فالعرض 7 والطول 11 سم.", "w": "الخطأ الشائع: الإجابة بالعرض 7 رغم أن المطلوب الطول."}, {"c": 0, "t": "tf", "s": "معادلة بلا حل", "q": "المعادلة <span class=math>3س + 2 = 3س + 5</span> ليس لها حل.", "o": ["صح", "خطأ"], "a": 0, "e": "بطرح 3س من الطرفين نحصل على 2 = 5 وهي عبارة خاطئة، فلا توجد قيمة تحقق المعادلة.", "w": "الخطأ الشائع: اعتبار اختفاء المتغير دائمًا علامة متطابقة."}, {"c": 1, "t": "tf", "s": "تعريف الدالة", "q": "في الدالة، لكل عنصر في المجال صورة واحدة فقط.", "o": ["صح", "خطأ"], "a": 0, "e": "هذا هو تعريف الدالة: كل مدخلة لها مخرجة واحدة فقط.", "w": "الخطأ الشائع: اشتراط أن تكون الصور مختلفة أيضًا، وهو غير لازم."}, {"c": 2, "t": "tf", "s": "ميل المستقيم الرأسي", "q": "ميل المستقيم الرأسي يساوي صفرًا.", "o": ["صح", "خطأ"], "a": 1, "e": "ميل المستقيم الرأسي غير معرف لأن التغير في س يساوي صفرًا والقسمة على صفر غير معرفة، أما الصفر فهو ميل الأفقي.", "w": "الخطأ الشائع: التبديل بين الأفقي والرأسي."}, {"c": 3, "t": "tf", "s": "متباينة قيمة مطلقة", "q": "حل المتباينة <span class=math>|س| &lt; -2</span> هو جميع الأعداد الحقيقية.", "o": ["صح", "خطأ"], "a": 1, "e": "القيمة المطلقة لا تكون سالبة أبدًا، فلا يوجد عدد قيمته المطلقة أصغر من -2، والمتباينة بلا حل.", "w": "الخطأ الشائع: حلها آليًا كأنها -2 &lt; س &lt; 2 دون ملاحظة الإشارة."}, {"c": 4, "t": "tf", "s": "النظام المتوازي", "q": "إذا كان مستقيما نظام معادلتين متوازيين، فللنظام حلان.", "o": ["صح", "خطأ"], "a": 1, "e": "المستقيمان المتوازيان لا يتقاطعان أبدًا، فلا يوجد حل للنظام إطلاقًا.", "w": "الخطأ الشائع: ظن أن لكل مستقيم حلًا فيكون المجموع حلين."}, {"c": 0, "t": "fill", "s": "حل معادلة", "q": "حل المعادلة <span class=math>7س + 4 = 4س + 19</span> هو س = ......", "a": ["5"], "ans": "5", "e": "نجمع المتغيرات: 7س - 4س = 19 - 4، أي 3س = 15، فتكون س = 5.", "w": "الخطأ الشائع: نقل 4 دون تغيير إشارتها."}, {"c": 1, "t": "fill", "s": "إيجاد المدخلة", "q": "إذا كانت <span class=math>د(س) = 3س + 2</span> وكانت د(س) = 17، فإن س = ......", "a": ["5"], "ans": "5", "e": "نحل 3س + 2 = 17، أي 3س = 15، فتكون س = 5.", "w": "الخطأ الشائع: التعويض عن س بـ 17 بدل مساواة الدالة بها."}, {"c": 2, "t": "fill", "s": "المقطع الصادي", "q": "المقطع الصادي للمستقيم <span class=math>ص = 5س - 8</span> يساوي ......", "a": ["-8"], "ans": "-8", "e": "في صيغة الميل والمقطع ص = م س + ب، المقطع الصادي هو ب ويساوي -8.", "w": "الخطأ الشائع: إهمال إشارة السالب وكتابة 8."}, {"c": 3, "t": "fill", "s": "حل متباينة", "q": "مجموعة حل المتباينة <span class=math>(س/4) &gt; 3</span> هي {س | س &gt; ......}", "a": ["12"], "ans": "12", "e": "نضرب الطرفين في 4 (عدد موجب فلا يتغير الاتجاه): س &gt; 12.", "w": "الخطأ الشائع: قلب الاتجاه رغم أن الضرب في عدد موجب."}, {"c": 4, "t": "fill", "s": "حل نظام", "q": "إذا كان <span class=math>ص = 2س</span> و <span class=math>س + ص = 12</span> فإن قيمة س = ......", "a": ["4"], "ans": "4", "e": "نعوض عن ص: س + 2س = 12، أي 3س = 12، فتكون س = 4.", "w": "الخطأ الشائع: التعويض عن س بـ 2س بدل التعويض عن ص."}, {"c": 0, "t": "essay", "s": "حل معادلة والتحقق", "q": "حُلّ المعادلة <span class=math>4(س + 1) - 3 = 3س + 9</span>، ثم تحقق من صحة الحل بالتعويض.", "e": "<ol><li>نوزع ونبسط: 4س + 4 - 3 = 3س + 9، أي 4س + 1 = 3س + 9.</li><li>ننقل: 4س - 3س = 9 - 1، فتكون <b>س = 8</b>.</li><li>التحقق: الطرف الأيسر 4(8 + 1) - 3 = 36 - 3 = 33، والطرف الأيمن 3(8) + 9 = 33، فالحل صحيح.</li></ol>", "w": "جمع 4 مع -3 قبل التوزيع، أو خطأ في إشارة نقل الثوابت."}, {"c": 1, "t": "essay", "s": "نمذجة بدالة خطية", "q": "خزان ماء فيه 500 لتر، ويتسرب منه 25 لترًا كل ساعة. اكتب دالة تمثل كمية الماء المتبقية بعد ن ساعة، ثم احسب الكمية بعد 8 ساعات، وبعد كم ساعة يفرغ الخزان تمامًا؟", "e": "<ol><li>الدالة: <b>ك(ن) = 500 - 25ن</b>.</li><li>بعد 8 ساعات: ك(8) = 500 - 25(8) = 500 - 200 = <b>300 لتر</b>.</li><li>يفرغ عندما ك(ن) = 0: ‏25ن = 500، أي بعد <b>20 ساعة</b>.</li></ol>", "w": "كتابة الدالة بجمع 25ن بدل طرحها رغم أن الكمية تتناقص."}, {"c": 2, "t": "essay", "s": "معادلة مستقيم من نقطتين", "q": "أوجد ميل المستقيم المار بالنقطتين (0 ، 4) و (3 ، -2)، ثم اكتب معادلته بصيغة الميل والمقطع، واحسب قيمة ص عندما س = 5.", "e": "<ol><li>الميل = (-2 - 4) ÷ (3 - 0) = -6 ÷ 3 = <b>-2</b>.</li><li>النقطة (0 ، 4) تعني أن المقطع الصادي 4، فالمعادلة <b>ص = -2س + 4</b>.</li><li>عند س = 5: ص = -2(5) + 4 = <b>-6</b>.</li></ol>", "w": "قلب قانون الميل، أو عدم ملاحظة أن إحدى النقطتين تعطي المقطع الصادي مباشرة."}, {"c": 3, "t": "essay", "s": "متباينة مركبة", "q": "حُلّ المتباينة المركبة <span class=math>3 ≤ 2س - 1 &lt; 9</span>، ثم اذكر جميع الأعداد الصحيحة التي تحققها.", "e": "<ol><li>نضيف 1 إلى الأطراف الثلاثة: 4 ≤ 2س &lt; 10.</li><li>نقسم على 2: <b>2 ≤ س &lt; 5</b>.</li><li>الأعداد الصحيحة: 2 ، 3 ، 4 (يشمل 2 ولا يشمل 5).</li></ol>", "w": "إدخال 5 ضمن الأعداد الصحيحة رغم أن الطرف الأيمن أصغر من الصارمة."}, {"c": 4, "t": "essay", "s": "نظام من سياق واقعي", "q": "عددان مجموعهما 47 والفرق بينهما 13. اكتب نظام معادلتين وحُلّه لإيجاد العددين.", "e": "<ol><li>ليكن العددان س و ص: <b>س + ص = 47</b> ، <b>س - ص = 13</b>.</li><li>بجمع المعادلتين: 2س = 60، فتكون <b>س = 30</b>.</li><li>بالتعويض: 30 + ص = 47، فتكون <b>ص = 17</b>. العددان 30 و 17.</li></ol>", "w": "كتابة معادلة الفرق بصورة ص - س دون الانتباه لأي العددين أكبر."}]}, {"name": "النموذج الثالث", "desc": "محاكاة بمستوى تمييز أعلى: متطابقات، ومستقيمات أفقية، ومتوسطات، وتفسير الميل والمقطع في سياق واقعي.", "questions": [{"c": 0, "t": "mcq", "s": "المتطابقة", "q": "أي المعادلات الآتية متطابقة؟", "o": ["2(س + 1) = 2س + 1", "س + 5 = 10", "2س + 4 = 2(س + 2)", "3س = 3س + 1"], "a": 2, "e": "بتوزيع الطرف الأيمن في الخيار الأول نحصل على 2س + 4 = 2س + 4، وهي صحيحة لجميع قيم س، فهي متطابقة.", "w": "الخطأ الشائع: اختيار 3س = 3س + 1 وهي في الحقيقة بلا حل."}, {"c": 0, "t": "mcq", "s": "معادلات متعددة الخطوات", "q": "حل المعادلة <span class=math>5س - 3(س - 2) = 14</span> هو:", "o": ["س = 1", "س = 4", "س = -4", "س = 10"], "a": 1, "e": "نوزع مع الانتباه للإشارة: 5س - 3س + 6 = 14، أي 2س = 8، فتكون س = 4.", "w": "الخطأ الشائع: كتابة -3(س - 2) على صورة -3س - 6 بدل -3س + 6."}, {"c": 0, "t": "mcq", "s": "متغير في الطرفين مع كسور", "q": "حل المعادلة <span class=math>(2س/3) + 1 = س - 2</span> هو:", "o": ["س = 9", "س = 3", "س = -9", "س = 6"], "a": 0, "e": "نضرب الطرفين في 3: ‏2س + 3 = 3س - 6، ثم 3 + 6 = 3س - 2س، فتكون س = 9.", "w": "الخطأ الشائع: ضرب الكسر فقط في 3 ونسيان بقية الحدود."}, {"c": 0, "t": "mcq", "s": "معادلات القيمة المطلقة", "q": "مجموعة حل المعادلة <span class=math>|3س| = 12</span> هي:", "o": ["{9 ، -9}", "{4}", "{4 ، -4}", "{36 ، -36}"], "a": 2, "e": "حالتان: 3س = 12 فيكون س = 4، أو 3س = -12 فيكون س = -4.", "w": "الخطأ الشائع: الاكتفاء بالحل الموجب 4."}, {"c": 1, "t": "mcq", "s": "تمييز الدالة", "q": "أي العلاقات الآتية تمثل دالة؟", "o": ["{(3 ، 5) ، (3 ، 5) ، (4 ، 6)}", "{(-1 ، 2) ، (-1 ، -2) ، (0 ، 0)}", "{(0 ، 1) ، (1 ، 1) ، (2 ، 3)}", "{(1 ، 2) ، (1 ، 3) ، (2 ، 4)}"], "a": 2, "e": "في الخيار الثاني كل عنصر في المجال له صورة واحدة، وتكرار الصورة 1 لا يمنع كونها دالة. أما بقية الخيارات ففيها عنصر مجال تكرر بصورتين.", "w": "الخطأ الشائع: رفض العلاقة لمجرد تكرار صورة في المدى."}, {"c": 1, "t": "mcq", "s": "قيمة الدالة", "q": "إذا كانت <span class=math>د(س) = |س - 5|</span> فإن قيمة د(2) تساوي:", "o": ["7", "-3", "3", "-7"], "a": 2, "e": "نعوض س = 2: ‏|2 - 5| = |-3| = 3.", "w": "الخطأ الشائع: ترك الناتج -3 دون أخذ القيمة المطلقة."}, {"c": 1, "t": "mcq", "s": "معدل التغير في سياق", "q": "انخفضت درجة حرارة سائل من 30° إلى 18° خلال 4 ساعات بمعدل ثابت. معدل تغير درجة الحرارة يساوي:", "o": ["-3 درجات/ساعة", "12 درجة/ساعة", "-12 درجة/ساعة", "3 درجات/ساعة"], "a": 0, "e": "معدل التغير = (18 - 30) ÷ 4 = -12 ÷ 4 = -3 درجات لكل ساعة، والسالب يدل على الانخفاض.", "w": "الخطأ الشائع: حساب مقدار الانخفاض الكلي 12 دون قسمته على الزمن."}, {"c": 1, "t": "mcq", "s": "المتتابعة الحسابية", "q": "الحد السادس في المتتابعة الحسابية 20 ، 17 ، 14 ، ... يساوي:", "o": ["5", "8", "2", "11"], "a": 0, "e": "الأساس = -3، والحد السادس = 20 + 5(-3) = 20 - 15 = 5.", "w": "الخطأ الشائع: طرح الأساس 6 مرات بدل 5 مرات للوصول إلى الحد السادس."}, {"c": 2, "t": "mcq", "s": "الميل من جدول", "q": "من الجدول الآتي، ميل المستقيم هو:<table><tr><th>س</th><td>0</td><td>1</td><td>2</td></tr><tr><th>ص</th><td>7</td><td>4</td><td>1</td></tr></table>", "o": ["-3", "3", "-1/3", "7"], "a": 0, "e": "الميل = التغير في ص ÷ التغير في س = (4 - 7) ÷ (1 - 0) = -3.", "w": "الخطأ الشائع: أخذ المقطع الصادي 7 على أنه الميل."}, {"c": 2, "t": "mcq", "s": "المستقيم الأفقي", "q": "معادلة المستقيم الأفقي المار بالنقطة (3 ، -4) هي:", "o": ["ص = 3", "س = -4", "ص = -4", "س = 3"], "a": 2, "e": "المستقيم الأفقي معادلته ص = ثابت، والثابت هو الإحداثي الصادي للنقطة وهو -4.", "w": "الخطأ الشائع: كتابة س = 3 وهي معادلة مستقيم رأسي."}, {"c": 2, "t": "mcq", "s": "صيغة الميل ونقطة", "q": "معادلة المستقيم الذي ميله 2 ويمر بالنقطة (1 ، 5) بصيغة الميل ونقطة هي:", "o": ["ص + 5 = 2(س + 1)", "ص - 1 = 2(س - 5)", "ص = 2س + 5", "ص - 5 = 2(س - 1)"], "a": 3, "e": "الصيغة: ص - ص₁ = م(س - س₁)، وبالتعويض م = 2 والنقطة (1 ، 5): ص - 5 = 2(س - 1).", "w": "الخطأ الشائع: تبديل إحداثيي النقطة عند التعويض."}, {"c": 2, "t": "mcq", "s": "المستقيمات المتوازية", "q": "ميل مستقيم يوازي المستقيم <span class=math>4س - 2ص = 8</span> يساوي:", "o": ["4", "1/2", "-2", "2"], "a": 3, "e": "نعيد كتابة المعادلة بصيغة الميل والمقطع: -2ص = -4س + 8، أي ص = 2س - 4، فالميل 2، والموازي له الميل نفسه.", "w": "الخطأ الشائع: قراءة الميل 4 مباشرة من الصورة القياسية دون تحويلها."}, {"c": 3, "t": "mcq", "s": "قلب اتجاه المتباينة", "q": "حل المتباينة <span class=math>(س/-2) &lt; 4</span> هو:", "o": ["س &lt; 8", "س &lt; -8", "س &gt; 8", "س &gt; -8"], "a": 3, "e": "نضرب الطرفين في -2 ونقلب الاتجاه: س &gt; -8.", "w": "الخطأ الشائع: نسيان قلب الاتجاه عند الضرب في عدد سالب."}, {"c": 3, "t": "mcq", "s": "المتباينة المركبة (و)", "q": "حل المتباينتين <span class=math>س + 3 ≥ 1</span> و <span class=math>س - 2 &lt; 4</span> معًا هو:", "o": ["لا يوجد حل", "-2 ≤ س &lt; 6", "س &lt; 6", "س ≥ -2"], "a": 1, "e": "من الأولى س ≥ -2، ومن الثانية س &lt; 6، والحل المشترك (تقاطع الحلين) هو -2 ≤ س &lt; 6.", "w": "الخطأ الشائع: الاكتفاء بحل متباينة واحدة فقط."}, {"c": 3, "t": "mcq", "s": "متباينة القيمة المطلقة", "q": "حل المتباينة <span class=math>|2س - 4| ≤ 6</span> هو:", "o": ["س ≥ -1", "-5 ≤ س ≤ 1", "س ≤ 5", "-1 ≤ س ≤ 5"], "a": 3, "e": "نحولها إلى متباينة مركبة: -6 ≤ 2س - 4 ≤ 6، وبإضافة 4: -2 ≤ 2س ≤ 10، ثم القسمة على 2: -1 ≤ س ≤ 5.", "w": "الخطأ الشائع: قسمة الأطراف على 2 قبل إضافة 4 إلى الطرف الأوسط."}, {"c": 3, "t": "mcq", "s": "تطبيق: متوسط الدرجات", "q": "درجات طالب في ثلاثة اختبارات: 80 ، 88 ، 84. أقل درجة يحتاجها في الاختبار الرابع ليكون متوسطه 85 على الأقل هي:", "o": ["85", "88", "84", "90"], "a": 1, "e": "المتباينة: (80 + 88 + 84 + س) ÷ 4 ≥ 85، أي 252 + س ≥ 340، فتكون س ≥ 88.", "w": "الخطأ الشائع: ظن أن درجة 85 تكفي لأنها تساوي المتوسط المطلوب."}, {"c": 4, "t": "mcq", "s": "حل نظام بالحذف", "q": "حل نظام المعادلتين <span class=math>2س + ص = 11</span> ، <span class=math>س - ص = 1</span> هو:", "o": ["(2 ، 7)", "(3 ، 4)", "(5 ، 1)", "(4 ، 3)"], "a": 3, "e": "بجمع المعادلتين يُحذف ص: 3س = 12 فتكون س = 4، ثم ص = 4 - 1 = 3، والحل (4 ، 3).", "w": "الخطأ الشائع: كتابة الحل بصورة (ص ، س) بدل (س ، ص)."}, {"c": 4, "t": "mcq", "s": "عدد حلول النظام", "q": "عدد حلول نظام المعادلتين <span class=math>ص = -س + 4</span> ، <span class=math>ص = س - 2</span> هو:", "o": ["لا يوجد حل", "حل واحد", "حلان", "عدد لا نهائي من الحلول"], "a": 1, "e": "الميلان مختلفان (-1 و 1)، فالمستقيمان يتقاطعان في نقطة واحدة، وللنظام حل واحد.", "w": "الخطأ الشائع: الحكم بعدم وجود حل لمجرد اختلاف إشارتي الميلين."}, {"c": 4, "t": "mcq", "s": "اختيار طريقة الحل", "q": "أنسب طريقة لحل النظام <span class=math>5س + 2ص = 20</span> ، <span class=math>3س + 4ص = 18</span> هي:", "o": ["الحذف بالضرب", "التعويض", "الحذف بالجمع", "التمثيل البياني"], "a": 0, "e": "لا يوجد متغير معزول ولا معاملان متعاكسان أو متساويان، فنضرب إحدى المعادلتين لجعل معاملَي أحد المتغيرين متعاكسين، أي الحذف بالضرب.", "w": "الخطأ الشائع: اختيار الحذف بالجمع مباشرة رغم عدم تعاكس أي معاملين."}, {"c": 4, "t": "mcq", "s": "تطبيق نظام معادلتين", "q": "اشترى طالب 3 أقلام وكراستين بمبلغ 32 ريالًا، واشترى آخر قلمًا وكراسة بمبلغ 14 ريالًا. سعر القلم الواحد يساوي:", "o": ["8 ريالات", "4 ريالات", "10 ريالات", "6 ريالات"], "a": 1, "e": "النظام: 3ق + 2ك = 32، ق + ك = 14. بضرب الثانية في 2 وطرحها من الأولى: ق = 32 - 28 = 4 ريالات.", "w": "الخطأ الشائع: إيجاد سعر الكراسة (10) والإجابة به بدل سعر القلم."}, {"c": 0, "t": "tf", "s": "معادلة قيمة مطلقة", "q": "حل المعادلة <span class=math>|س - 1| = 0</span> هو س = 1.", "o": ["صح", "خطأ"], "a": 0, "e": "القيمة المطلقة تساوي صفرًا عندما يكون ما بداخلها صفرًا: س - 1 = 0، أي س = 1، وهو حل وحيد.", "w": "الخطأ الشائع: افتراض حلين دائمًا لمعادلات القيمة المطلقة."}, {"c": 1, "t": "tf", "s": "المتتابعة الحسابية", "q": "المتتابعة 2 ، 5 ، 9 ، 14 ، ... متتابعة حسابية.", "o": ["صح", "خطأ"], "a": 1, "e": "الفروق بين الحدود المتتالية: 3 ثم 4 ثم 5، وهي غير ثابتة، فليست حسابية.", "w": "الخطأ الشائع: الحكم عليها من أول فرقين فقط دون فحص بقية الفروق."}, {"c": 2, "t": "tf", "s": "صيغ معادلة المستقيم", "q": "الصيغة <span class=math>أ س + ب ص = ج</span> تسمى صيغة الميل والمقطع.", "o": ["صح", "خطأ"], "a": 1, "e": "هذه هي الصورة القياسية، أما صيغة الميل والمقطع فهي ص = م س + ب.", "w": "الخطأ الشائع: الخلط بين أسماء صيغ معادلة المستقيم الثلاث."}, {"c": 3, "t": "tf", "s": "خواص المتباينات", "q": "إذا كان س &lt; 5 فإن -س &lt; -5.", "o": ["صح", "خطأ"], "a": 1, "e": "الضرب في -1 يقلب الاتجاه، فالصواب: -س &gt; -5.", "w": "الخطأ الشائع: تغيير إشارتي الطرفين دون قلب اتجاه المتباينة."}, {"c": 4, "t": "tf", "s": "الحل بيانيًا", "q": "حل نظام معادلتين خطيتين بيانيًا هو إحداثيا نقطة تقاطع المستقيمين.", "o": ["صح", "خطأ"], "a": 0, "e": "نقطة التقاطع تقع على المستقيمين معًا، فإحداثياها يحققان المعادلتين، وهما حل النظام.", "w": "الخطأ الشائع: اعتبار الحل هو المقطعين الصاديين للمستقيمين."}, {"c": 0, "t": "fill", "s": "حل معادلة", "q": "حل المعادلة <span class=math>9 - س = 2س</span> هو س = ......", "a": ["3"], "ans": "3", "e": "ننقل -س إلى الطرف الآخر: 9 = 3س، فتكون س = 3.", "w": "الخطأ الشائع: قسمة 9 على 2 بنسيان حد -س."}, {"c": 1, "t": "fill", "s": "قيمة الدالة", "q": "إذا كانت <span class=math>د(س) = 2س - 7</span> فإن د(6) = ......", "a": ["5"], "ans": "5", "e": "نعوض س = 6: ‏2(6) - 7 = 12 - 7 = 5.", "w": "الخطأ الشائع: حساب 2 - 7 أولًا قبل الضرب في 6."}, {"c": 2, "t": "fill", "s": "ميل العمودي", "q": "ميل مستقيم يعامد مستقيمًا ميله 4 يساوي ...... (اكتبه كسرًا بصورة -1/4)", "a": ["-1/4", "-0.25"], "ans": "-1/4", "e": "ميل العمودي هو المقلوب السالب لميل المستقيم: مقلوب 4 هو 1/4، وبإشارة سالبة يكون -1/4.", "w": "الخطأ الشائع: كتابة -4 بتغيير الإشارة فقط دون أخذ المقلوب."}, {"c": 3, "t": "fill", "s": "حل متباينة", "q": "مجموعة حل المتباينة <span class=math>3(س - 1) &gt; 12</span> هي {س | س &gt; ......}", "a": ["5"], "ans": "5", "e": "نقسم الطرفين على 3: س - 1 &gt; 4، ثم نضيف 1: س &gt; 5.", "w": "الخطأ الشائع: التوزيع الخاطئ وكتابة 3س - 1 بدل 3س - 3."}, {"c": 4, "t": "fill", "s": "حل نظام", "q": "إذا كان <span class=math>س = 3</span> و <span class=math>2س + ص = 10</span> فإن قيمة ص = ......", "a": ["4"], "ans": "4", "e": "نعوض س = 3: ‏6 + ص = 10، فتكون ص = 4.", "w": "الخطأ الشائع: التعويض عن ص بـ 3 بدل س."}, {"c": 0, "t": "essay", "s": "معادلة من سياق", "q": "ثلاثة أعداد صحيحة متتالية مجموعها 57. اكتب معادلة وحُلّها لإيجاد الأعداد الثلاثة.", "e": "<ol><li>ليكن العدد الأول ن، فالعدد الثاني ن + 1 والثالث ن + 2.</li><li>المعادلة: ن + (ن + 1) + (ن + 2) = 57، أي 3ن + 3 = 57.</li><li>إذن 3ن = 54 فتكون ن = 18، والأعداد هي <b>18 ، 19 ، 20</b> ومجموعها 57 فعلًا.</li></ol>", "w": "تمثيل الأعداد المتتالية بـ ن و 2ن و 3ن بدل ن و ن+1 و ن+2."}, {"c": 1, "t": "essay", "s": "المتتابعة الحسابية", "q": "متتابعة حسابية حدها الأول 6 وأساسها 4. اكتب حدها النوني، ثم أوجد حدها الخامس عشر، ورقم الحد الذي قيمته 66.", "e": "<ol><li>الحد النوني: أ(ن) = 6 + (ن - 1)(4) = <b>4ن + 2</b>.</li><li>الحد الخامس عشر: أ(15) = 4(15) + 2 = <b>62</b>.</li><li>لإيجاد رقم الحد 66: ‏4ن + 2 = 66، أي 4ن = 64، فهو <b>الحد السادس عشر</b>.</li></ol>", "w": "كتابة الحد النوني 4ن + 6 باعتبار الحد الأول هو الثابت."}, {"c": 2, "t": "essay", "s": "تفسير الميل والمقطع", "q": "أجرة سيارة أجرة: 10 ريالات عند بدء الرحلة، و3 ريالات عن كل كيلومتر. اكتب معادلة التكلفة بصيغة الميل والمقطع، وفسّر معنى الميل والمقطع الصادي، ثم احسب تكلفة رحلة طولها 12 كم.", "e": "<ol><li>المعادلة: <b>ص = 3س + 10</b> حيث س عدد الكيلومترات وص التكلفة بالريال.</li><li>الميل 3 يعني أن التكلفة تزيد 3 ريالات عن كل كيلومتر إضافي، والمقطع الصادي 10 يعني أجرة بدء الرحلة قبل قطع أي مسافة.</li><li>تكلفة 12 كم: ص = 3(12) + 10 = <b>46 ريالًا</b>.</li></ol>", "w": "عكس تفسير الميل والمقطع، أو نسيان أجرة البدء عند حساب التكلفة."}, {"c": 3, "t": "essay", "s": "متباينة قيمة مطلقة", "q": "حُلّ المتباينة <span class=math>|س - 3| &gt; 5</span>، وفسّر الحل وصفًا على خط الأعداد.", "e": "<ol><li>القيمة المطلقة بأكبر من تعطي حالتين بـ (أو): س - 3 &gt; 5 أو س - 3 &lt; -5.</li><li>الحل: <b>س &gt; 8 أو س &lt; -2</b>.</li><li>على خط الأعداد: شعاعان مفتوحان عند -2 و 8 متجهان للخارج، لأن الحل هو الأعداد التي تبعد عن 3 بأكثر من 5 وحدات.</li></ol>", "w": "كتابة الحل كمتباينة مركبة واحدة -2 &lt; س &lt; 8 وهو عكس الصواب."}, {"c": 4, "t": "essay", "s": "نظام من سياق واقعي", "q": "عمر أب الآن ضعف عمر ابنه، وبعد 10 سنوات يصبح مجموع عمريهما 80 سنة. اكتب نظام معادلتين وحُلّه لإيجاد عمر كل منهما الآن.", "e": "<ol><li>ليكن عمر الأب أ وعمر الابن ب: <b>أ = 2ب</b> ، <b>(أ + 10) + (ب + 10) = 80</b> أي أ + ب = 60.</li><li>بالتعويض عن أ: ‏2ب + ب = 60، أي 3ب = 60، فتكون <b>ب = 20 سنة</b>.</li><li>إذن عمر الأب <b>أ = 40 سنة</b>. التحقق بعد 10 سنوات: 50 + 30 = 80.</li></ol>", "w": "إضافة 10 سنوات إلى مجموع العمرين مرة واحدة بدل إضافتها لكل منهما."}]}]}</script>
+<script>
+"use strict";
+var DATA = JSON.parse(document.getElementById("data").textContent);
+var LETTERS = ["أ","ب","ج","د"];
+var SECTIONS = {mcq:"السؤال الأول: اختر الإجابة الصحيحة", tf:"السؤال الثاني: صح أم خطأ",
+  fill:"السؤال الثالث: أكمل الفراغ", essay:"السؤال الرابع: أسئلة مقالية"};
+var state = {mode:"train", timerOn:true, modelIdx:null, idx:0, answers:[], revealed:[],
+  selfAssess:[], submitted:false, timeLeft:150*60, timerId:null, showAll:false};
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function pts(q){return q.t==="essay"?2:1;}
+function model(){return DATA.models[state.modelIdx];}
+function qs(){return model().questions;}
+
+function homeHTML(){
+  var cards = DATA.models.map(function(m,i){
+    return '<button class="model-card" data-start="'+i+'"><span class="num">محاكاة مركزية · 40 درجة</span>'+
+      '<h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">ابدأ النموذج ←</span></button>';
+  }).join("");
+  return '<header class="hero"><div class="wrap">'+
+    '<span class="kicker">رياضيات · الصف الثالث المتوسط · الفصل الدراسي الأول</span>'+
+    '<h1>محاكي الاختبارات المركزية</h1>'+
+    '<p>ثلاثة نماذج جديدة كليًا تحاكي بنية وأسلوب وصعوبة الاختبارات المركزية السابقة (1445–1447هـ)، مع شرح خطوة بخطوة لكل سؤال وتنبيه للخطأ الشائع.</p>'+
+    '<div class="hero-stats"><div class="hstat"><b>3</b><span>نماذج محاكية</span></div>'+
+    '<div class="hstat"><b>105</b><span>أسئلة مشروحة</span></div>'+
+    '<div class="hstat"><b>40</b><span>درجة لكل نموذج</span></div>'+
+    '<div class="hstat"><b>5</b><span>فصول مغطاة</span></div></div></div></header>'+
+  '<main class="wrap">'+
+  '<section class="card"><h2>اختر وضع الحل</h2><p class="sub">يمكنك تغيير الوضع قبل بدء كل نموذج.</p>'+
+    '<div class="seg" role="group" aria-label="وضع الحل">'+
+    '<button data-mode="train" aria-pressed="'+(state.mode==="train")+'"><b>وضع التدريب</b><span>تظهر الإجابة الصحيحة والشرح فور إجابتك عن كل سؤال، مع سبب الخطأ الشائع.</span></button>'+
+    '<button data-mode="exam" aria-pressed="'+(state.mode==="exam")+'"><b>وضع الاختبار</b><span>محاكاة حقيقية: لا إجابات ولا شروحات إلا بعد التسليم، ثم تحليل كامل لأدائك.</span></button></div>'+
+    '<div class="toggle-row"><div><b>مؤقت الاختبار (150 دقيقة)</b><span>وهو زمن الاختبار المركزي المعتاد: ساعتان ونصف، ويُسلَّم تلقائيًا عند انتهائه.</span></div>'+
+    '<button class="switch" id="timerToggle" role="switch" aria-checked="'+state.timerOn+'" aria-label="تفعيل المؤقت"></button></div></section>'+
+  '<section class="card"><h2>النماذج المحاكية</h2><p class="sub">كل نموذج 35 فقرة من 40 درجة، ويغطي فصول الفصل الأول الخمسة بالتوازن نفسه: 8 درجات لكل فصل.</p>'+
+    '<div class="models">'+cards+'</div></section>'+
+  '<section class="card"><h2>كيف حاكينا المركزي؟</h2>'+
+    '<p class="sub">حلّلنا نماذج مركزية سابقة من إدارات تعليم متعددة (الباحة، جدة، تبوك، الطائف، حائل، عسير، جازان، نجران، الجوف، الشرقية، الحدود الشمالية) لأعوام 1445–1447هـ، فوجدنا البنية الغالبة: ورقة من 40 درجة في ساعتين ونصف، تجمع الاختيار من متعدد والصح/خطأ والإكمال وأسئلة مقالية قصيرة، وتتدرج من المباشر إلى التطبيقي المركب، وبدائلها الخاطئة مبنية على أخطاء طلابية شائعة. بنينا نماذجنا الجديدة بالأرقام والسياقات على البنية نفسها دون نسخ أي سؤال سابق:</p>'+
+    '<table class="blueprint"><tr><th>القسم</th><th>المحتوى</th><th>الدرجات</th></tr>'+
+    '<tr><td>السؤال الأول</td><td>اختيار من متعدد: 20 فقرة × درجة (4 فقرات لكل فصل)</td><td>20</td></tr>'+
+    '<tr><td>السؤال الثاني</td><td>صح / خطأ: 5 فقرات × درجة (فقرة لكل فصل)</td><td>5</td></tr>'+
+    '<tr><td>السؤال الثالث</td><td>إكمال فراغ: 5 فقرات × درجة (فقرة لكل فصل)</td><td>5</td></tr>'+
+    '<tr><td>السؤال الرابع</td><td>أسئلة مقالية: 5 أسئلة × درجتين (سؤال لكل فصل) مع حل نموذجي وتقييم ذاتي</td><td>10</td></tr>'+
+    '<tr><td>المجموع</td><td>تدرج الصعوبة تقريبًا: 30٪ مباشر، 50٪ متوسط تطبيقي، 20٪ مركب مميِّز</td><td>40</td></tr></table>'+
+    '<div class="chips">'+DATA.chapters.map(function(c,i){return '<span class="chip">الفصل '+(i+1)+': '+c+'</span>';}).join("")+'</div>'+
+    '<p class="sources" style="margin-top:16px">مصادر تحليل النماذج السابقة: '+
+    '<a href="https://foudaacademy.com/central-exams/term-1/grade-9/math/" target="_blank" rel="noopener">أكاديمية فودة: اختبارات مركزية سابقة محلولة (9 نماذج)</a> · '+
+    '<a href="https://estaed.com/%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%ab%d8%a7%d9%84%d8%ab-%d9%85%d8%aa%d9%88%d8%b3%d8%b7/" target="_blank" rel="noopener">منصة استعد: ملزمة الاختبارات المركزية السابقة (12 نموذجًا)</a>. '+
+    'الأسئلة هنا محاكاة جديدة للتدريب، وليست أسئلة اختبار قادم.</p></section>'+
+  '</main>';
+}
+
+function renderHome(){
+  stopTimer();
+  document.getElementById("app").innerHTML = homeHTML();
+  window.scrollTo(0,0);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+    b.onclick=function(){state.mode=b.getAttribute("data-mode");renderHome();};
+  });
+  document.getElementById("timerToggle").onclick=function(){
+    state.timerOn=!state.timerOn; this.setAttribute("aria-checked",state.timerOn);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-start]"),function(b){
+    b.onclick=function(){startModel(parseInt(b.getAttribute("data-start"),10));};
+  });
+}
+
+function startModel(i){
+  state.modelIdx=i; state.idx=0; state.submitted=false; state.showAll=false; state.showPalette=false;
+  state.answers=qs().map(function(){return null;});
+  state.revealed=qs().map(function(){return false;});
+  state.selfAssess=qs().map(function(){return null;});
+  state.timeLeft=150*60;
+  renderExam();
+  if(state.timerOn) startTimer();
+}
+function startTimer(){
+  stopTimer();
+  state.timerId=setInterval(function(){
+    state.timeLeft--;
+    var el=document.getElementById("timer");
+    if(el){el.textContent=fmtTime(state.timeLeft); el.classList.toggle("low",state.timeLeft<600);}
+    if(state.timeLeft<=0){stopTimer(); submitExam(true);}
+  },1000);
+}
+function stopTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null;}}
+function fmtTime(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+
+function isAnswered(i){
+  var q=qs()[i], a=state.answers[i];
+  if(q.t==="essay") return (a!==null && String(a).trim().length>0) || state.selfAssess[i]!==null;
+  return a!==null && String(a).trim()!=="";
+}
+function answeredCount(){return qs().filter(function(_,i){return isAnswered(i);}).length;}
+
+function normFill(v){
+  var s=String(v).trim()
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+    .replace(/٫/g,".").replace(/\s+/g,"").replace(/^س=/,"").replace(/^ص=/,"")
+    .replace(/−/g,"-").replace(/–/g,"-");
+  return s;
+}
+function fillCorrect(q,v){
+  if(v===null) return false;
+  var n=normFill(v);
+  return q.a.some(function(acc){
+    if(normFill(acc)===n) return true;
+    var av=parseNum(acc), nv=parseNum(n);
+    return av!==null && nv!==null && Math.abs(av-nv)<1e-9;
+  });
+}
+function parseNum(s){
+  s=normFill(s);
+  var m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m) return parseFloat(m[1])/parseFloat(m[2]);
+  if(/^-?\d+(?:\.\d+)?$/.test(s)) return parseFloat(s);
+  return null;
+}
+function objectiveCorrect(i){
+  var q=qs()[i], a=state.answers[i];
+  if(q.t==="essay") return null;
+  if(a===null) return false;
+  if(q.t==="fill") return fillCorrect(q,a);
+  return a===q.a;
+}
+function earned(i){
+  var q=qs()[i];
+  if(q.t==="essay") return state.selfAssess[i]==="good"?2:0;
+  return objectiveCorrect(i)?1:0;
+}
+function totalScore(){return qs().reduce(function(s,_,i){return s+earned(i);},0);}
+
+function feedbackHTML(i){
+  var q=qs()[i], ok=objectiveCorrect(i);
+  return '<div class="feedback '+(ok?"good":"bad")+'"><h3>'+(ok?"إجابة صحيحة، أحسنت":"إجابة غير صحيحة")+'</h3>'+
+    (ok?"":'<p><b>الإجابة الصحيحة:</b> '+(q.t==="fill"?esc(q.ans):LETTERS[q.a]+" ) "+esc(q.o[q.a]))+'</p>')+
+    '<p><b>الشرح:</b> '+q.e+'</p>'+
+    '<div class="trap"><b>تنبيه:</b> '+q.w+'</div></div>';
+}
+function solutionHTML(i,withAssess){
+  var q=qs()[i];
+  var h='<div class="solution"><h3>الحل النموذجي</h3>'+q.e+
+    '<div class="trap" style="background:var(--amber-bg);border-radius:10px;padding:9px 14px;margin-top:10px;font-size:15.5px"><b style="color:var(--amber)">خطأ شائع:</b> '+q.w+'</div>';
+  if(withAssess){
+    h+='<div class="self-assess"><span>قيّم حلك بصدق:</span>'+
+      '<button data-assess="good" class="'+(state.selfAssess[i]==="good"?"on-good":"")+'">أتقنتها (درجتان)</button>'+
+      '<button data-assess="bad" class="'+(state.selfAssess[i]==="bad"?"on-bad":"")+'">أحتاج مراجعة (0)</button></div>';
+  }
+  return h+'</div>';
+}
+
+function questionHTML(){
+  var i=state.idx, q=qs()[i], a=state.answers[i];
+  var train=state.mode==="train", revealed=state.revealed[i];
+  var h='<section class="card"><div class="q-tags">'+
+    '<span class="tag sec">'+SECTIONS[q.t]+'</span>'+
+    '<span class="tag">الفصل '+(q.c+1)+': '+DATA.chapters[q.c]+'</span>'+
+    '<span class="tag">'+q.s+'</span>'+
+    '<span class="tag pts">'+(pts(q)===2?"درجتان":"درجة واحدة")+'</span></div>'+
+    '<div class="q-text"><b>'+(i+1)+'.</b> '+q.q+'</div>';
+  if(q.t==="mcq"||q.t==="tf"){
+    h+='<div class="'+(q.t==="tf"?"tf":"options")+'">'+q.o.map(function(opt,j){
+      var cls="opt";
+      if(a===j) cls+=" selected";
+      if(train&&revealed){ if(j===q.a) cls+=" correct"; else if(a===j) cls+=" incorrect"; }
+      return '<button class="'+cls+'" data-opt="'+j+'" '+((train&&revealed)?"disabled":"")+'>'+
+        (q.t==="mcq"?'<span class="letter">'+LETTERS[j]+'</span>':"")+esc(opt)+'</button>';
+    }).join("")+'</div>';
+    if(train&&revealed) h+=feedbackHTML(i);
+  } else if(q.t==="fill"){
+    h+='<div class="fill-row"><input id="fillInput" type="text" inputmode="text" autocomplete="off" '+
+      'placeholder="اكتب الإجابة هنا (أرقام عربية أو إنجليزية)" value="'+(a===null?"":esc(a))+'" '+
+      ((train&&revealed)?"disabled":"")+'>'+
+      (train&&!revealed?'<button class="btn btn-primary" id="checkFill">تحقق من الإجابة</button>':"")+'</div>';
+    if(train&&revealed) h+=feedbackHTML(i);
+  } else {
+    h+='<label style="font-weight:800;font-family:Cairo" for="essayInput">مساحة الحل: اكتب خطواتك كاملة كما في ورقة الاختبار</label>'+
+      '<textarea class="essay" id="essayInput" placeholder="اكتب الحل خطوة بخطوة هنا...">'+(a===null?"":esc(a))+'</textarea>';
+    if(train){
+      if(!revealed) h+='<div style="margin-top:14px"><button class="btn btn-amber" id="revealEssay">عرض الحل النموذجي</button></div>';
+      else h+=solutionHTML(i,true);
+    } else {
+      h+='<p style="color:var(--muted);font-size:15px">في وضع الاختبار يظهر الحل النموذجي والتقييم الذاتي بعد التسليم.</p>';
+    }
+  }
+  h+='<div class="nav-row">'+
+    '<button class="btn btn-ghost" id="prevQ" '+(i===0?"disabled":"")+'>→ السابق</button>'+
+    (i<qs().length-1?'<button class="btn btn-primary" id="nextQ">التالي ←</button>':"")+
+    '<span class="spacer"></span>'+
+    '<button class="btn btn-amber" id="submitBtn">تسليم النموذج</button></div></section>';
+  return h;
+}
+
+function renderExam(){
+  var total=qs().length, done=answeredCount();
+  var palette=qs().map(function(q,i){
+    var cls=[];
+    if(isAnswered(i)) cls.push("answered");
+    if(state.mode==="train"&&state.revealed[i]&&q.t!=="essay"&&!objectiveCorrect(i)) cls.push("wrong");
+    if(i===state.idx) cls.push("current");
+    return '<button class="'+cls.join(" ")+'" data-jump="'+i+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</button>';
+  }).join("");
+  document.getElementById("app").innerHTML=
+    '<header class="exam-head"><div class="wrap"><div class="eh-row">'+
+    '<h2>'+model().name+' · رياضيات ثالث متوسط</h2>'+
+    '<span class="badge">'+(state.mode==="train"?"وضع التدريب":"وضع الاختبار")+'</span>'+
+    (state.timerOn?'<span class="timer'+(state.timeLeft<600?" low":"")+'" id="timer">'+fmtTime(state.timeLeft)+'</span>':"")+
+    '<button class="btn btn-ghost" id="exitBtn" style="padding:8px 18px">الخروج</button></div>'+
+    '<div class="progress"><i style="width:'+(done/total*100)+'%"></i></div>'+
+    '<div class="eh-meta"><span>السؤال '+(state.idx+1)+' من '+total+'</span>'+
+    '<button id="paletteToggle" style="background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800;font-family:Cairo;font-size:14px;min-height:36px">'+(state.showPalette?"إخفاء خريطة الأسئلة":"خريطة الأسئلة")+' · أجبت عن '+done+' من '+total+'</button></div>'+
+    '<div class="palette'+(state.showPalette?"":" hidden")+'">'+palette+'</div></div></header>'+
+    '<main class="wrap">'+questionHTML()+'</main>';
+  bindExam();
+}
+function bindExam(){
+  var i=state.idx, q=qs()[i];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"),function(b){
+    b.onclick=function(){saveInputs();state.idx=parseInt(b.getAttribute("data-jump"),10);renderExam();window.scrollTo(0,0);};
+  });
+  document.getElementById("exitBtn").onclick=function(){confirmModal("الخروج من النموذج؟","ستفقد إجاباتك الحالية في هذا النموذج.",function(){renderHome();});};
+  document.getElementById("paletteToggle").onclick=function(){saveInputs();state.showPalette=!state.showPalette;renderExam();};
+  var prev=document.getElementById("prevQ"), next=document.getElementById("nextQ");
+  if(prev) prev.onclick=function(){saveInputs();state.idx--;renderExam();window.scrollTo(0,0);};
+  if(next) next.onclick=function(){saveInputs();state.idx++;renderExam();window.scrollTo(0,0);};
+  document.getElementById("submitBtn").onclick=function(){
+    saveInputs();
+    var left=qs().length-answeredCount();
+    if(left>0) confirmModal("تسليم النموذج؟","تبقى "+left+" من الأسئلة دون إجابة، وستُحسب صفرًا. هل تريد التسليم الآن؟",function(){submitExam(false);});
+    else submitExam(false);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"),function(b){
+    b.onclick=function(){
+      state.answers[i]=parseInt(b.getAttribute("data-opt"),10);
+      if(state.mode==="train") state.revealed[i]=true;
+      renderExam();
+    };
+  });
+  var fill=document.getElementById("fillInput");
+  if(fill){
+    fill.oninput=function(){state.answers[i]=fill.value;};
+    var check=document.getElementById("checkFill");
+    if(check) check.onclick=function(){
+      if(fill.value.trim()===""){fill.focus();return;}
+      state.answers[i]=fill.value; state.revealed[i]=true; renderExam();
+    };
+    fill.onkeydown=function(e){if(e.key==="Enter"&&check)check.click();};
+  }
+  var essay=document.getElementById("essayInput");
+  if(essay) essay.oninput=function(){state.answers[i]=essay.value;};
+  var reveal=document.getElementById("revealEssay");
+  if(reveal) reveal.onclick=function(){saveInputs();state.revealed[i]=true;renderExam();};
+  bindAssess(i,function(){renderExam();});
+}
+function bindAssess(i,after){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-assess]"),function(b){
+    b.onclick=function(){state.selfAssess[i]=b.getAttribute("data-assess");after();};
+  });
+}
+function saveInputs(){
+  var fill=document.getElementById("fillInput");
+  if(fill&&!fill.disabled) state.answers[state.idx]=fill.value;
+  var essay=document.getElementById("essayInput");
+  if(essay) state.answers[state.idx]=essay.value;
+}
+function confirmModal(title,body,onYes){
+  var back=document.createElement("div"); back.className="modal-back";
+  back.innerHTML='<div class="modal"><h3>'+title+'</h3><p style="color:var(--muted)">'+body+'</p>'+
+    '<div class="nav-row"><button class="btn btn-primary" id="mYes">نعم، تابع</button>'+
+    '<button class="btn btn-ghost" id="mNo">إلغاء</button></div></div>';
+  document.body.appendChild(back);
+  back.querySelector("#mNo").onclick=function(){back.remove();};
+  back.querySelector("#mYes").onclick=function(){back.remove();onYes();};
+  back.onclick=function(e){if(e.target===back)back.remove();};
+}
+function submitExam(auto){
+  saveInputs(); stopTimer(); state.submitted=true;
+  renderResults(auto);
+  window.scrollTo(0,0);
+}
+
+function chapterStats(){
+  return DATA.chapters.map(function(name,c){
+    var got=0,max=0;
+    qs().forEach(function(q,i){if(q.c===c){max+=pts(q);got+=earned(i);}});
+    return {name:name,got:got,max:max};
+  });
+}
+function typeStats(){
+  var defs=[["mcq","اختيار من متعدد"],["tf","صح / خطأ"],["fill","إكمال فراغ"],["essay","مقالي (تقييم ذاتي)"]];
+  return defs.map(function(d){
+    var got=0,max=0;
+    qs().forEach(function(q,i){if(q.t===d[0]){max+=pts(q);got+=earned(i);}});
+    return {name:d[1],got:got,max:max};
+  });
+}
+function barsHTML(stats){
+  return stats.map(function(s){
+    var p=s.max?Math.round(s.got/s.max*100):0;
+    var cls=p>=75?"":(p>=50?"weak":"poor");
+    return '<div class="bar-row"><span class="lbl">'+s.name+'</span>'+
+      '<span class="bar"><i class="'+cls+'" style="width:'+p+'%"></i></span>'+
+      '<span class="val">'+s.got+' / '+s.max+' ('+p+'٪)</span></div>';
+  }).join("");
+}
+function verdict(p){
+  if(p>=90) return "ممتاز: أداؤك بمستوى الاختبار المركزي، حافظ على الدقة وراجع أخطاءك القليلة.";
+  if(p>=75) return "جيد جدًا: قريب من الإتقان، ركّز على الفصول الأضعف في التحليل أدناه.";
+  if(p>=60) return "جيد: الأساس موجود، لكن تحتاج تدريبًا إضافيًا على المهارات التي أخطأت فيها.";
+  if(p>=50) return "مقبول: راجع شروحات الأسئلة الخاطئة ثم أعد المحاولة في وضع التدريب.";
+  return "تحتاج تأسيسًا: ابدأ بوضع التدريب سؤالًا سؤالًا، وراجع كل شرح قبل الانتقال لما بعده.";
+}
+function answerText(i){
+  var q=qs()[i], a=state.answers[i];
+  if(a===null||String(a).trim()==="") return "لم تُجب";
+  if(q.t==="fill"||q.t==="essay") return esc(a);
+  return LETTERS[a]+" ) "+esc(q.o[a]);
+}
+function correctText(i){
+  var q=qs()[i];
+  if(q.t==="fill") return esc(q.ans);
+  return LETTERS[q.a]+" ) "+esc(q.o[q.a]);
+}
+function reviewItemHTML(i){
+  var q=qs()[i];
+  var h='<div class="review-item"><div class="q-tags"><span class="tag sec">'+SECTIONS[q.t]+'</span>'+
+    '<span class="tag">الفصل '+(q.c+1)+': '+DATA.chapters[q.c]+'</span><span class="tag">'+q.s+'</span></div>'+
+    '<div class="q-text"><b>'+(i+1)+'.</b> '+q.q+'</div>';
+  if(q.t==="essay"){
+    h+='<p><b>حلك المكتوب:</b> '+(state.answers[i]&&String(state.answers[i]).trim()?esc(state.answers[i]):"لم تكتب حلًا")+'</p>'+
+      solutionHTML(i,true);
+  } else {
+    h+='<p>إجابتك: <span class="yours">'+answerText(i)+'</span></p>'+
+      '<p>الإجابة الصحيحة: <span class="right">'+correctText(i)+'</span></p>'+
+      '<p><b>الشرح:</b> '+q.e+'</p>'+
+      '<p style="background:var(--amber-bg);border-radius:10px;padding:8px 13px"><b style="color:var(--amber)">تنبيه:</b> '+q.w+'</p>';
+  }
+  return h+'</div>';
+}
+function renderResults(auto){
+  var score=totalScore(), pct=Math.round(score/40*100);
+  var wrong=[], essayPending=[];
+  qs().forEach(function(q,i){
+    if(q.t==="essay"){ if(state.selfAssess[i]!== "good") essayPending.push(i); }
+    else if(!objectiveCorrect(i)) wrong.push(i);
+  });
+  var unassessed=qs().filter(function(q,i){return q.t==="essay"&&state.selfAssess[i]===null;}).length;
+  var h='<header class="hero" style="padding-bottom:26px"><div class="wrap">'+
+    '<span class="kicker">'+model().name+' · '+(state.mode==="train"?"وضع التدريب":"وضع الاختبار")+(auto?" · سُلّم لانتهاء الوقت":"")+'</span>'+
+    '<h1>نتيجة المحاكاة</h1><p>راجع تحليل أدائك حسب الفصل، وادرس شروحات أسئلتك الخاطئة، وقيّم حلك في الأسئلة المقالية بصدق لتكتمل درجتك.</p></div></header>'+
+  '<main class="wrap">'+
+  '<section class="card score-hero"><div class="score-ring" style="--p:'+pct+'"><div class="inner">'+
+    '<b>'+score+'</b><span>من 40 درجة · '+pct+'٪</span></div></div>'+
+    '<p class="verdict">'+verdict(pct)+'</p>'+
+    (unassessed>0?'<p style="color:var(--amber);font-weight:800">تنبيه: لديك '+unassessed+' من الأسئلة المقالية لم تقيّمها ذاتيًا بعد، ودرجتها الحالية صفر حتى تقيّمها في الأسفل.</p>':"")+
+    '<div class="nav-row" style="justify-content:center">'+
+    '<button class="btn btn-primary" id="retryBtn">إعادة المحاولة</button>'+
+    '<button class="btn btn-ghost" id="homeBtn">العودة للنماذج</button></div></section>'+
+  '<section class="card"><h2>تحليل الأداء حسب الفصل</h2><p class="sub">كل فصل 8 درجات: 4 اختيار من متعدد + صح/خطأ + إكمال + سؤال مقالي بدرجتين.</p>'+barsHTML(chapterStats())+'</section>'+
+  '<section class="card"><h2>تحليل الأداء حسب نوع السؤال</h2>'+barsHTML(typeStats())+'</section>';
+  if(essayPending.length){
+    h+='<section class="card"><h2>الأسئلة المقالية: الحل النموذجي والتقييم الذاتي</h2>'+
+      '<p class="sub">قارن حلك المكتوب بالحل النموذجي، ثم اختر: أتقنتها (درجتان) أو أحتاج مراجعة (0). تتحدث درجتك فورًا.</p>'+
+      essayPending.map(reviewItemHTML).join("")+'</section>';
+  }
+  h+='<section class="card"><h2>الأسئلة الخاطئة ('+wrong.length+')</h2>';
+  if(wrong.length===0) h+='<p class="sub">لا توجد أسئلة موضوعية خاطئة. أداء متقن في هذا النموذج.</p>';
+  else h+='<p class="sub">إجابتك والإجابة الصحيحة وشرح كل سؤال وسبب الخطأ الشائع فيه.</p>'+wrong.map(reviewItemHTML).join("");
+  h+='</section>'+
+  '<section class="card"><h2>مراجعة جميع الأسئلة</h2><p class="sub">عرض كل فقرات النموذج مع إجاباتها وشروحاتها للمراجعة الشاملة قبل الاختبار.</p>'+
+    '<button class="btn btn-ghost" id="toggleAll">'+(state.showAll?"إخفاء المراجعة الشاملة":"عرض المراجعة الشاملة (35 فقرة)")+'</button>'+
+    (state.showAll?'<div style="margin-top:16px">'+qs().map(function(q,i){
+        if(q.t==="essay") return reviewItemHTML(i);
+        var ok=objectiveCorrect(i);
+        return '<div class="review-item"><div class="q-tags"><span class="tag sec">'+SECTIONS[q.t]+'</span>'+
+          '<span class="tag">الفصل '+(q.c+1)+': '+DATA.chapters[q.c]+'</span>'+
+          '<span class="tag '+(ok?"pts":"")+'" '+(ok?"":'style="background:var(--bad-bg);color:var(--bad);border-color:transparent"')+'>'+(ok?"صحيحة ✓":"خاطئة ✗")+'</span></div>'+
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+q.q+'</div>'+
+          '<p>إجابتك: <span class="'+(ok?"right":"yours")+'">'+answerText(i)+'</span></p>'+
+          (ok?"":'<p>الإجابة الصحيحة: <span class="right">'+correctText(i)+'</span></p>')+
+          '<p><b>الشرح:</b> '+q.e+'</p></div>';
+      }).join("")+'</div>':"")+
+  '</section></main>';
+  document.getElementById("app").innerHTML=h;
+  document.getElementById("retryBtn").onclick=function(){startModel(state.modelIdx);window.scrollTo(0,0);};
+  document.getElementById("homeBtn").onclick=renderHome;
+  document.getElementById("toggleAll").onclick=function(){state.showAll=!state.showAll;renderResults(auto);};
+  Array.prototype.forEach.call(document.querySelectorAll(".review-item"),function(item){
+    Array.prototype.forEach.call(item.querySelectorAll("[data-assess]"),function(b){
+      b.onclick=function(){
+        var idx=essayIndexOf(item);
+        if(idx!==null){state.selfAssess[idx]=b.getAttribute("data-assess");renderResults(auto);}
+      };
+    });
+  });
+}
+function essayIndexOf(item){
+  var m=item.querySelector(".q-text b");
+  if(!m) return null;
+  var n=parseInt(m.textContent,10);
+  return isNaN(n)?null:n-1;
+}
+renderHome();
+</script>
+</body>
+</html>
