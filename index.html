@@ -198,6 +198,22 @@ code,.mono{font-family:"IBM Plex Mono",Consolas,monospace;direction:ltr;unicode-
 .tool-card h3{font-size:1.08em;font-weight:900;margin-bottom:4px}
 .tool-card p{color:var(--muted);font-size:.92em;line-height:1.65}
 
+
+/* ===== الشروحات السريعة ===== */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.summary-card{padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.summary-card .s-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.summary-card .s-num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--emerald);color:#fff;display:grid;place-items:center;font-weight:900}
+.summary-card h3{font-size:1.1em;font-weight:900;line-height:1.5}
+.summary-card .idea{color:var(--muted);line-height:1.75}
+.summary-card ul{margin:0;padding-inline-start:20px;display:grid;gap:5px;line-height:1.7}
+.summary-card li::marker{color:var(--emerald)}
+.golden{background:#fdf1da;border:1px solid #f3d9a4;color:#6d4a03;border-radius:12px;padding:11px 14px;line-height:1.7}
+[data-theme="dark"] .golden{background:#3a2c0d;border-color:#6b5216;color:#f5d48a}
+.golden b{display:block;margin-bottom:2px}
+.summary-card .s-foot{margin-top:auto;padding-top:4px}
+.summary-card .s-foot .btn{width:100%;justify-content:center}
+
 /* ===== الدرس ===== */
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.92em;margin-bottom:14px}
 .crumb a{color:var(--muted);text-decoration:none;font-weight:700}
@@ -674,6 +690,48 @@ LESSONS.push(
 );
 </script>
 <script>
+
+/* ============ الشروحات السريعة ============ */
+/* لكل درس: الفكرة الأساسية، أهم النقاط، مثال سريع أو قاعدة ذهبية */
+var SUMMARIES={
+l1:{idea:"الحاسب يحوّل كل شيء — أرقامًا وحروفًا وصورًا وأصواتًا — إلى أصفار وآحاد؛ فالنظام الثنائي هو لغته الداخلية الوحيدة.",
+ points:["أصغر وحدة هي البت (0 أو 1)، وكل 8 بت = 1 بايت.","للتحويل من الثنائي إلى العشري: اكتب الأوزان 1-2-4-8-16-32-64-128 فوق الخانات واجمع أوزان خانات الـ1 فقط.","للتحويل من العشري إلى الثنائي: خذ أكبر وزن لا يتجاوز العدد واطرحه، وكرر مع الباقي.","النصوص تُرمَّز بـ Unicode، والصور بكسلات ملونة RGB، والصوت بعينات رقمية."],
+ golden:"101101 = 32 + 8 + 4 + 1 = 45. اجمع أوزان خانات الـ1 فقط، وتجاهل خانات الصفر."},
+l2:{idea:"الحاسب منظومة متكاملة: معالج ينفّذ، وذاكرة تحفظ مؤقتًا، وتخزين يحفظ دائمًا، ووحدات إدخال وإخراج تصلنا بالجهاز.",
+ points:["المعالج CPU ينفّذ التعليمات في دورة متكررة: جلب ثم فك ترميز ثم تنفيذ.","الذاكرة RAM سريعة ومؤقتة وتفقد محتواها عند إطفاء الجهاز.","التخزين الدائم (SSD أو HDD) يحفظ ملفاتك وبرامجك بعد الإطفاء.","البوابات المنطقية أساس قرارات الحاسب: AND تحتاج الطرفين، وOR يكفيها طرف، وNOT تعكس القيمة."],
+ golden:"RAM ذاكرة العمل المؤقتة، والتخزين ذاكرة الحفظ الدائم؛ لا تخلط بينهما عند شراء جهاز."},
+l3:{idea:"نظام التشغيل هو المدير الوسيط بينك وبين عتاد الجهاز: يشغّل البرامج وينظّم الملفات ويدير الذاكرة والمعالج.",
+ points:["يدير العتاد والذاكرة والمعالج ويوزّعها على البرامج الجارية.","ينظّم الملفات والمجلدات ويتحكم في صلاحيات الوصول إليها.","يوفر واجهة استخدام: نوافذ وأيقونات في الحاسب، ولمس في الجوال.","أمثلة: Windows وmacOS وLinux للحاسب، وAndroid وiOS للجوال."],
+ golden:"إذا تعطّل برنامج واحد فالمشكلة فيه غالبًا؛ وإذا تعطّل كل شيء فابدأ بنظام التشغيل."},
+l4:{idea:"الشبكة تصل الأجهزة لتبادل البيانات ومشاركة الموارد، والإنترنت شبكة الشبكات التي تربط العالم كله.",
+ points:["الشبكة المحلية LAN داخل مبنى واحد، والواسعة WAN تربط مدنًا ودولًا.","المبدّل Switch يصل أجهزة الشبكة المحلية، والموجّه Router يصل شبكتك بالإنترنت.","لكل جهاز عنوان IP يميّزه، ونظام DNS يحوّل أسماء المواقع إلى عناوين.","البيانات تسافر حزمًا صغيرة عبر بروتوكولات مثل TCP/IP ثم تُجمَّع عند الوصول."],
+ golden:"المبدّل داخل الشبكة، والموجّه بوابتها إلى الخارج؛ بهذا تفرّق بينهما دائمًا."},
+l5:{idea:"تقنية المعلومات والاتصالات غيّرت التعليم والعمل والخدمات الحكومية، ومع كل فرصة تأتي مسؤولية رقمية.",
+ points:["التعليم والعمل عن بُعد والخدمات الحكومية الإلكترونية صارت أسرع وأسهل.","الفجوة الرقمية هي تفاوت الوصول إلى التقنية ومهاراتها بين الناس والمناطق.","بصمتك الرقمية كل ما تنشره ويبقى عنك؛ فكّر قبل النشر.","احمِ حساباتك بكلمات مرور قوية وتفعيل التحقق بخطوتين."],
+ golden:"قاعدة ذهبية: لا تنشر ما لا تقبله على لوحة إعلانات المدرسة باسمك."},
+l6:{idea:"أنظمة المراقبة والتحكم تعمل بحلقة ثابتة: حسّاس يقيس، ومعالج يقرّر، ومشغّل ينفّذ، ثم تعود القياسات من جديد.",
+ points:["الحسّاس Sensor يقيس الحرارة أو الضوء أو الحركة أو الرطوبة.","وحدة التحكم تقارن القياس بالقيمة المطلوبة وتقرّر الإجراء.","المشغّل Actuator ينفّذ: يشغّل مروحة أو يفتح صمامًا أو يضيء مصباحًا.","التغذية الراجعة تجعل النظام يصحّح نفسه باستمرار دون تدخل الإنسان."],
+ golden:"منظّم حرارة الغرفة مثال كامل: يقيس، يقارن، يشغّل التكييف أو يوقفه، ثم يقيس من جديد."},
+l7:{idea:"الذكاء الاصطناعي أنظمة تتعلّم من البيانات لتؤدي مهام تحتاج ذكاءً بشريًا كفهم اللغة والتعرف على الصور واتخاذ القرار.",
+ points:["تعلّم الآلة يدرّب النموذج على أمثلة كثيرة بدل كتابة كل قاعدة يدويًا.","جودة البيانات تحدد جودة النتائج؛ بيانات منحازة تنتج قرارات منحازة.","تطبيقاته: الترجمة والمساعدات الصوتية والتوصيات والتعرف على الوجوه.","يبقى الإنسان مسؤولًا عن التحقق من مخرجاته قبل اعتمادها."],
+ golden:"الذكاء الاصطناعي قوي في النمط والسرعة، وضعيف في الفهم والمسؤولية؛ راجع دائمًا."},
+l8:{idea:"التقنيات الناشئة تقنيات تتطور بسرعة وتعيد تشكيل حياتنا، من الأجهزة المتصلة إلى العوالم الافتراضية والطباعة ثلاثية الأبعاد.",
+ points:["إنترنت الأشياء IoT يصل الأجهزة اليومية بالإنترنت لتبادل البيانات.","الواقع الافتراضي VR عالم رقمي كامل، والمعزّز AR يضيف عناصر رقمية للواقع.","الطباعة ثلاثية الأبعاد تصنع الأشياء طبقة فوق طبقة من نموذج رقمي.","لكل تقنية ناشئة فرص ومخاطر: خصوصية وأمن وتكلفة وتأثير في الوظائف."],
+ golden:"اسأل عن أي تقنية جديدة سؤالين: ما المشكلة التي تحلّها؟ وما ثمنها على الخصوصية؟"},
+l9:{idea:"للتقنية وجهان في الصحة والبيئة: تخدمهما إن أحسنّا الاستخدام، وتضرّ بهما إن أهملنا عاداتنا ومخلّفات أجهزتنا.",
+ points:["إجهاد العين وآلام الرقبة والظهر من أكثر آثار الجلوس الطويل أمام الشاشة.","قاعدة 20-20-20: كل 20 دقيقة انظر إلى شيء بعيد 20 ثانية.","الأجهزة الطبية والمراقبة الصحية عن بُعد من فوائد التقنية للصحة.","النفايات الإلكترونية تحتوي مواد خطرة؛ أعد تدوير الأجهزة ولا ترمِها مع النفايات العادية."],
+ golden:"اضبط الشاشة والكرسي والإضاءة، وخذ استراحة قصيرة منتظمة؛ جسمك أهم من إنجازك الرقمي."},
+l10:{idea:"لغة HTML لغة ترميز تبني هيكل صفحات الويب بالوسوم؛ كل موقع تزوره يبدأ بها، وCSS للتنسيق وJavaScript للتفاعل.",
+ points:["الوسم Tag يُكتب بين قوسين زاويين، وغالبًا له وسم فتح ووسم إغلاق.","بنية الصفحة: html ثم head للمعلومات وbody للمحتوى الظاهر.","وسوم أساسية: h1 للعنوان الرئيس، وp للفقرة، وa للرابط، وimg للصورة.","احفظ الملف بامتداد .html وافتحه في المتصفح لترى النتيجة."],
+ golden:"HTML هيكل البناء، وCSS دهانه وألوانه، وJavaScript حركته وتفاعله."},
+l11:{idea:"بنية المحتوى الجيدة تجعل الصفحة سهلة القراءة على الإنسان ومحركات البحث وقارئات الشاشة معًا.",
+ points:["تدرّج العناوين من h1 إلى h6 بترتيب منطقي دون قفزات.","القوائم المرتبة ol وغير المرتبة ul لتنظيم النقاط والخطوات.","الروابط a بخاصية href، والصور img بنص بديل alt يصفها.","الوسوم الدلالية header وnav وmain وfooter تصف معنى أقسام الصفحة."],
+ golden:"اكتب alt لكل صورة: يخدم ضعاف البصر، ويظهر عند تعذّر تحميل الصورة."},
+l12:{idea:"النماذج بوابة تفاعل الزائر مع الموقع: تسجيل وبحث واستبيان وطلب خدمة، وكلها تبدأ بحقول إدخال منظمة.",
+ points:["وسم form يجمع الحقول، وinput لأنواع الإدخال: نص وبريد وكلمة مرور وعدد.","select للقائمة المنسدلة، وtextarea للنص الطويل، وbutton لزر الإرسال.","خاصية required تجعل الحقل إلزاميًا، وtype يتحقق من صيغة الإدخال.","اربط كل حقل بعنوان label واضح يشرح المطلوب من الزائر."],
+ golden:"نموذج ناجح = حقول قليلة واضحة + تحقق فوري + رسالة تأكيد بعد الإرسال."}
+};
+
 /* ============ الاختبارات ============ */
 var QUIZZES={
  u1:{id:"u1",title:"اختبار الوحدة الأولى",sub:"أساسيات علم أجهزة الحاسب",questions:[
@@ -737,7 +795,8 @@ function renderSidebar(active){
   h+='<div class="side-progress"><div class="row"><span>تقدّمك في الدروس</span><span class="pct">'+pct+'٪</span></div>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
     +'<small>أنهيت '+state.done.length+' من '+LESSONS.length+' درسًا</small></div>';
-  h+='<nav class="nav-group"><a class="nav-link'+(active==="home"?" active":"")+'" href="#/">'+ICONS.home+' الصفحة الرئيسة</a></nav>';
+  h+='<nav class="nav-group"><a class="nav-link'+(active==="home"?" active":"")+'" href="#/">'+ICONS.home+' الصفحة الرئيسة</a>'
+    +'<a class="nav-link'+(active==="summaries"?" active":"")+'" href="#/summaries">'+ICONS.light+' الشروحات</a></nav>';
   UNITS.forEach(function(u){
     h+='<div class="nav-group"><h3>الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · '+esc(u.title)+'</h3>';
     lessonsOfUnit(u.id).forEach(function(l){
@@ -780,6 +839,7 @@ function renderHome(){
     +'<div class="hero-actions">'
     +(nxt?'<a class="btn btn-amber" href="#/lesson/'+nxt.id+'">'+ICONS.play+(state.done.length?"تابع من حيث توقفت: ":"ابدأ الدرس الأول: ")+esc(nxt.title)+'</a>'
          :'<a class="btn btn-amber" href="#/quiz/final">'+ICONS.trophy+' أحسنت! جرّب الاختبار الشامل</a>')
+    +'<a class="btn btn-ghost" href="#/summaries">'+ICONS.light+' الشروحات السريعة</a>'
     +'<a class="btn btn-ghost" href="#/tool/lab">'+ICONS.flask+' افتح مختبر HTML</a></div></section>';
 
   h+='<h2 class="section-title">'+ICONS.book+' وحدات الفصل<span class="line"></span></h2><div class="unit-grid">';
@@ -817,6 +877,30 @@ function renderHome(){
     if(!armed){armed=true;rb.textContent="متأكد؟ اضغط مرة أخرى للمسح";rb.classList.add("btn-amber");rb.classList.remove("btn-ghost");return;}
     state.done=[];state.scores={};save();renderSidebar("home");renderHome();
   });
+}
+
+
+/* ============ قسم الشروحات ============ */
+function renderSummaries(){
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الشروحات</span></nav>'
+    +'<section class="card lesson-head"><span class="chip amber">شرح سريع لكل درس</span>'
+    +'<h1>الشروحات</h1><p class="lead">بطاقة مختصرة لكل درس من الدروس الاثني عشر: الفكرة الأساسية، وأهم النقاط، ومثال سريع أو قاعدة ذهبية — تُقرأ في أقل من دقيقة، ومنها تنتقل إلى الدرس الكامل متى أردت التعمق.</p></section>';
+  UNITS.forEach(function(u){
+    h+='<h2 class="section-title">'+ICONS[u.icon]+' الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · '+esc(u.title)+'<span class="line"></span></h2>'
+      +'<div class="summary-grid">';
+    lessonsOfUnit(u.id).forEach(function(l){
+      var sm=SUMMARIES[l.id];if(!sm)return;
+      h+='<article class="card summary-card"><div class="s-head"><span class="s-num">'+l.num+'</span>'
+        +'<div><span class="chip">الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · الدرس '+l.num+'</span>'
+        +'<h3>'+esc(l.title)+'</h3></div></div>'
+        +'<p class="idea"><b>الفكرة الأساسية:</b> '+esc(sm.idea)+'</p><ul>'
+        +sm.points.map(function(pt){return '<li>'+esc(pt)+'</li>';}).join("")
+        +'</ul><div class="golden"><b>مثال سريع / قاعدة ذهبية</b>'+esc(sm.golden)+'</div>'
+        +'<div class="s-foot"><a class="btn btn-primary" href="#/lesson/'+l.id+'">افتح الدرس الكامل '+ICONS.arrowL+'</a></div></article>';
+    });
+    h+='</div>';
+  });
+  app.innerHTML=h;
 }
 
 /* ============ صفحة وحدة ============ */
@@ -1260,7 +1344,8 @@ function doSearch(){
   var hits=LESSONS.filter(function(l){
     var hay=l.title+" "+l.lead+" "+l.objectives.join(" ")+" "
       +l.terms.map(function(t){return t[0]+" "+t[1];}).join(" ")+" "
-      +l.concepts.map(function(c){return c[0];}).join(" ");
+      +l.concepts.map(function(c){return c[0];}).join(" ")
+      +" "+(SUMMARIES[l.id]?SUMMARIES[l.id].idea+" "+SUMMARIES[l.id].points.join(" ")+" "+SUMMARIES[l.id].golden:"");
     return hay.toLowerCase().indexOf(q.toLowerCase())>=0;
   }).slice(0,7);
   searchResults.className="search-results open";
@@ -1315,6 +1400,7 @@ function route(){
   var parts=hash.replace(/^#\//,"").split("/");
   window.scrollTo(0,0);closeMenu();
   if(parts[0]==="lesson"&&parts[1]){renderSidebar(parts[1]);renderLesson(parts[1]);}
+  else if(parts[0]==="summaries"){renderSidebar("summaries");renderSummaries();}
   else if(parts[0]==="unit"&&parts[1]){renderSidebar("");renderUnit(parts[1]);}
   else if(parts[0]==="tool"&&parts[1]==="converter"){renderSidebar("tool-converter");renderConverter();}
   else if(parts[0]==="tool"&&parts[1]==="gates"){renderSidebar("tool-gates");renderGates();}
