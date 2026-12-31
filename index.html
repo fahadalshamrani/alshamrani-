@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="موقع تعليمي تفاعلي لمادة التقنية الرقمية 1 للصف الأول الثانوي – الفصل الدراسي الأول: دروس وأدوات تفاعلية واختبارات.">
+<link rel="icon" href="data:,">
+<title>التقنية الرقمية 1 | أول ثانوي – الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1e3c; --navy2:#10294f; --emerald:#0d9d6c; --emerald-d:#0a7a54;
+  --amber:#f2a81d; --amber-d:#c98408;
+  --bg:#eef2f6; --surface:#ffffff; --surface2:#f4f7fa; --ink:#14243c; --muted:#5a6b82;
+  --line:#dbe4ee; --good:#0d9d6c; --good-bg:#e3f5ec; --bad:#d64545; --bad-bg:#fdecec;
+  --code-bg:#0a1e3c; --code-ink:#d7e6f7; --shadow:0 10px 30px rgba(10,30,60,.10);
+  --radius:16px; --fs:1;
+}
+[data-theme="dark"]{
+  --bg:#081426; --surface:#0e213d; --surface2:#122a4d; --ink:#e8f0fa; --muted:#a7bcd6;
+  --line:#1f3a5f; --good-bg:#0c3527; --bad-bg:#3d1a1a; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --code-bg:#050f1f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:calc(16.5px * var(--fs)); line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:2.5rem}
+a{color:var(--emerald-d)}
+[data-theme="dark"] a{color:#3fd598}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+p{margin:0}
+code,.mono{font-family:"IBM Plex Mono",Consolas,monospace;direction:ltr;unicode-bidi:embed}
+
+/* ===== التخطيط ===== */
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:292px;flex:0 0 292px;background:linear-gradient(180deg,var(--navy) 0%,#0d2a52 100%);
+  color:#e8f0fa;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 28px;z-index:40;
+}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:10px 18px;
+}
+.content{width:100%;max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+.footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:18px;font-size:.92em;line-height:1.9}
+.footer .rights{color:var(--ink);font-weight:700}
+
+/* ===== الشريط الجانبي ===== */
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-badge{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:linear-gradient(135deg,var(--emerald),#12c48a);display:grid;place-items:center;color:#fff}
+.brand-badge svg{width:26px;height:26px}
+.brand h2{font-size:1.12em;font-weight:900}
+.brand p{font-size:.82em;color:#a9c2de;line-height:1.5}
+.side-progress{margin:16px 4px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.side-progress .row{display:flex;justify-content:space-between;font-size:.88em;color:#cfe0f2}
+.side-progress .pct{font-weight:900;color:var(--amber);font-size:1.15em}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),#2fd598);border-radius:99px;transition:width .5s ease}
+.side-progress small{color:#93aecb;font-size:.8em}
+.nav-group{margin-top:18px}
+.nav-group>h3{font-size:.82em;color:#8fb0d4;font-weight:800;padding:0 8px 6px;letter-spacing:.2px}
+.nav-link{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:right;background:none;border:0;color:#dce9f7;
+  padding:8px 10px;border-radius:10px;font-size:.95em;line-height:1.45;text-decoration:none;min-height:2.5rem;
+}
+.nav-link:hover{background:rgba(255,255,255,.08)}
+.nav-link.active{background:var(--emerald);color:#fff;font-weight:800}
+.nav-link .num{
+  flex:0 0 24px;height:24px;border-radius:8px;background:rgba(255,255,255,.13);
+  display:grid;place-items:center;font-size:.8em;font-weight:800;
+}
+.nav-link.active .num{background:rgba(255,255,255,.25)}
+.nav-link .done{margin-inline-start:auto;color:#2fd598;font-weight:900;flex:0 0 auto}
+.nav-link.active .done{color:#fff}
+.nav-link svg{width:19px;height:19px;flex:0 0 19px}
+.scrim{display:none}
+
+/* ===== الشريط العلوي ===== */
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--line);border-radius:10px;width:42px;align-items:center;justify-content:center}
+.menu-btn svg{width:21px;height:21px}
+.search-wrap{position:relative;flex:1;max-width:460px}
+.search-wrap svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.search-wrap input{
+  width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);
+  padding:0 40px 0 14px;color:var(--ink);
+}
+.search-results{
+  position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:min(340px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:50;display:none;
+}
+.search-results.open{display:block}
+.search-results button{
+  display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:10px 14px;line-height:1.5;
+}
+.search-results button:last-child{border-bottom:0}
+.search-results button:hover{background:var(--surface2)}
+.search-results .u{color:var(--muted);font-size:.82em}
+.search-results .none{padding:12px 14px;color:var(--muted)}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{
+  height:42px;min-width:42px;padding:0 10px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface2);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;
+}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn:hover{border-color:var(--emerald)}
+
+/* ===== عناصر عامة ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:10px 20px;
+  font-weight:800;text-decoration:none;line-height:1.5;transition:transform .15s ease,background .15s ease;
+}
+.btn svg{width:19px;height:19px}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:var(--emerald-d)}
+.btn-amber{background:var(--amber);color:#231600}
+.btn-amber:hover{background:#e09a10}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--emerald)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:99px;padding:3px 12px;font-size:.85em;font-weight:700;color:var(--muted);
+}
+.chip.amber{background:#fdf1da;border-color:#f3d9a4;color:#8a5c04}
+[data-theme="dark"] .chip.amber{background:#3a2c0d;border-color:#6b5216;color:#f5c86b}
+.chip.green{background:var(--good-bg);border-color:transparent;color:var(--emerald-d)}
+[data-theme="dark"] .chip.green{color:#3fd598}
+.section-title{display:flex;align-items:center;gap:10px;font-size:1.35em;font-weight:900;margin:34px 0 14px}
+.section-title svg{width:25px;height:25px;color:var(--emerald)}
+.section-title .line{flex:1;height:1px;background:var(--line)}
+
+/* ===== الرئيسية ===== */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;color:#fff;padding:36px 34px;
+  background:
+    radial-gradient(560px 300px at 8% -20%,rgba(13,157,108,.55),transparent 60%),
+    radial-gradient(480px 280px at 95% 115%,rgba(242,168,29,.35),transparent 60%),
+    linear-gradient(135deg,#0a1e3c 0%,#0e2c55 60%,#0b3d33 130%);
+}
+.hero .kicker{color:var(--amber);font-weight:800;font-size:.95em}
+.hero h1{font-size:2.15em;font-weight:900;margin:6px 0 8px}
+.hero p{color:#c9dcf2;max-width:640px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-stats .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 18px;text-align:center;min-width:104px}
+.hero-stats .stat b{display:block;font-size:1.5em;line-height:1.25;color:#fff}
+.hero-stats .stat span{font-size:.84em;color:#a9c2de}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-progress{margin-top:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 18px}
+.hero-progress .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.92em;color:#d7e6f7}
+.hero-progress .bar{background:rgba(255,255,255,.18)}
+.binary-strip{position:absolute;inset-inline-end:18px;top:14px;color:rgba(255,255,255,.14);font-family:"IBM Plex Mono",monospace;font-size:.8em;letter-spacing:3px;direction:ltr;user-select:none}
+
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.unit-card{padding:22px;display:flex;flex-direction:column;gap:10px}
+.unit-card .u-head{display:flex;gap:13px;align-items:flex-start}
+.unit-ico{width:52px;height:52px;flex:0 0 52px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.unit-ico svg{width:27px;height:27px}
+.u1 .unit-ico{background:linear-gradient(135deg,#14509e,#0d9d6c)}
+.u2 .unit-ico{background:linear-gradient(135deg,#0d9d6c,#0a7a54)}
+.u3 .unit-ico{background:linear-gradient(135deg,#c98408,#f2a81d)}
+.unit-card h3{font-size:1.18em;font-weight:900}
+.unit-card .u-sub{color:var(--muted);font-size:.9em;line-height:1.6}
+.lesson-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.lesson-list a{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;line-height:1.5;
+}
+.lesson-list a:hover{border-color:var(--emerald)}
+.lesson-list .n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.82em;font-weight:800}
+[data-theme="dark"] .lesson-list .n{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.lesson-list .st{margin-inline-start:auto;color:var(--emerald);font-weight:900}
+.unit-foot{margin-top:auto;padding-top:8px}
+.unit-foot .bar{background:var(--surface2);border:1px solid var(--line)}
+.unit-foot small{color:var(--muted)}
+
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tool-card{padding:20px;text-decoration:none;color:var(--ink);display:block;transition:transform .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--emerald)}
+.tool-card .t-ico{width:48px;height:48px;border-radius:14px;background:var(--good-bg);color:var(--emerald-d);display:grid;place-items:center;margin-bottom:12px}
+[data-theme="dark"] .tool-card .t-ico{color:#3fd598}
+.tool-card .t-ico.amber{background:#fdf1da;color:#8a5c04}
+[data-theme="dark"] .tool-card .t-ico.amber{background:#3a2c0d;color:#f5c86b}
+.tool-card .t-ico svg{width:25px;height:25px}
+.tool-card h3{font-size:1.08em;font-weight:900;margin-bottom:4px}
+.tool-card p{color:var(--muted);font-size:.92em;line-height:1.65}
+
+/* ===== الدرس ===== */
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.92em;margin-bottom:14px}
+.crumb a{color:var(--muted);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--emerald-d)}
+.lesson-head{padding:26px 28px;position:relative;overflow:hidden}
+.lesson-head::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--emerald),var(--amber))}
+.lesson-head h1{font-size:1.85em;font-weight:900;margin:8px 0 6px}
+.lesson-head .lead{color:var(--muted);max-width:760px}
+.objectives{margin-top:16px;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px 18px}
+.objectives h3{font-size:1em;font-weight:900;color:var(--emerald-d);margin-bottom:6px}
+[data-theme="dark"] .objectives h3{color:#3fd598}
+.objectives ul{margin:0;padding-inline-start:20px}
+.objectives li{margin:2px 0}
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.concept{padding:20px}
+.concept h3{display:flex;align-items:center;gap:9px;font-size:1.08em;font-weight:900;margin-bottom:10px}
+.concept h3 .dot{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-size:.85em;font-weight:900}
+.concept ul{margin:0;padding-inline-start:19px;display:grid;gap:5px}
+.concept li::marker{color:var(--emerald)}
+.concept b{color:var(--emerald-d)}
+[data-theme="dark"] .concept b{color:#3fd598}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.term{padding:16px 18px}
+.term .ar{font-weight:900;font-size:1.05em}
+.term .en{color:var(--amber-d);font-weight:700;font-size:.9em;direction:ltr;text-align:right;unicode-bidi:embed}
+[data-theme="dark"] .term .en{color:#f5c86b}
+.term p{color:var(--muted);font-size:.93em;margin-top:4px;line-height:1.65}
+.activity{padding:22px 24px;background:linear-gradient(135deg,var(--surface),var(--surface2))}
+.activity h3{display:flex;gap:9px;align-items:center;font-weight:900;font-size:1.12em;margin-bottom:8px}
+.activity h3 svg{width:23px;height:23px;color:var(--amber-d)}
+.activity ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
+.activity .try{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* ===== الأسئلة ===== */
+.q-card{padding:20px 22px;margin-bottom:14px}
+.q-card .q-head{display:flex;gap:10px;align-items:flex-start}
+.q-card .q-num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--emerald);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9em}
+.q-card h4{font-size:1.05em;font-weight:800;padding-top:2px}
+.options{display:grid;gap:9px;margin-top:14px}
+.opt{
+  display:flex;gap:10px;align-items:center;text-align:right;width:100%;background:var(--surface2);
+  border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;line-height:1.6;min-height:3rem;
+}
+.opt .letter{flex:0 0 27px;height:27px;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.85em}
+.opt:hover{border-color:var(--emerald)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);font-weight:800}
+.opt.correct .letter{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:13px;border-radius:12px;padding:12px 16px;line-height:1.7;font-size:.97em}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback b{display:block;margin-bottom:2px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:30px}
+.complete-box{padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:22px}
+.complete-box p{color:var(--muted);max-width:560px}
+
+/* ===== الأدوات ===== */
+.tool-head{margin-bottom:18px}
+.tool-head h1{font-size:1.8em;font-weight:900;margin:6px 0 4px}
+.tool-head p{color:var(--muted);max-width:720px}
+.panel{padding:24px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field input,.field select{
+  width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);
+  padding:0 14px;font-size:1.05em;
+}
+.field input.mono{text-align:left;font-size:1.15em;letter-spacing:1px}
+.conv-grid{display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.result-box{background:var(--navy);color:#fff;border-radius:15px;padding:16px 18px}
+.result-box small{color:#a9c2de;font-weight:700}
+.result-box .val{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:right;font-size:1.45em;font-weight:600;word-break:break-all;line-height:1.4}
+.result-box.hl{background:linear-gradient(135deg,#0a7a54,#0d9d6c)}
+.steps{margin-top:20px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:18px 20px}
+.steps h3{font-weight:900;margin-bottom:10px}
+.steps ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.steps .mono{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+.weights-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px}
+table.weights{border-collapse:separate;border-spacing:4px;direction:ltr;margin:6px auto;font-family:"IBM Plex Mono",Consolas,monospace}
+table.weights th,table.weights td{min-width:44px;text-align:center;padding:7px 6px;border-radius:9px}
+table.weights th{background:var(--navy);color:#f5b942;font-weight:800;font-size:.95em}
+table.weights td{font-size:1.25em;font-weight:800;border:1.5px solid var(--line);background:var(--surface);color:var(--muted)}
+table.weights td.w-on{background:linear-gradient(135deg,#0a7a54,#0d9d6c);border-color:#0a7a54;color:#fff}
+.weights-note{text-align:center;color:var(--muted);font-size:.9em;font-weight:700}
+@media(max-width:560px){table.weights th,table.weights td{min-width:34px;padding:6px 3px}table.weights td{font-size:1.05em}}
+.err-msg{display:none;margin-top:14px;background:var(--bad-bg);border:1px solid var(--bad);border-radius:12px;padding:11px 16px;font-weight:700}
+.err-msg.show{display:block}
+.quick-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.quick-row span{color:var(--muted);font-size:.92em;font-weight:700}
+.quick-row button{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:6px 15px;font-weight:800}
+.quick-row button:hover{border-color:var(--emerald)}
+
+/* البوابات */
+.gate-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.gate-tab{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 22px;font-weight:900;font-size:1.05em}
+.gate-tab .mono{color:var(--muted);font-weight:600}
+.gate-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gate-tab.active .mono{color:var(--amber)}
+.gate-stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.switches{display:flex;gap:22px;justify-content:center;padding:8px 0 2px;flex-wrap:wrap}
+.switch-box{text-align:center}
+.switch-box .lbl{font-weight:900;font-size:1.1em;margin-bottom:8px}
+.switch{
+  width:74px;height:104px;border-radius:16px;border:2px solid var(--line);background:var(--surface2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:900;
+}
+.switch .bit{font-size:1.9em;line-height:1;font-family:"IBM Plex Mono",monospace}
+.switch small{color:var(--muted);font-weight:700}
+.switch.on{background:var(--emerald);border-color:var(--emerald-d);color:#fff}
+.switch.on small{color:#c9f2df}
+.gate-diagram{display:flex;align-items:center;justify-content:center;gap:0;padding:18px 0 6px;direction:ltr}
+.wire{height:4px;width:44px;background:var(--line);border-radius:2px;transition:background .2s}
+.wire.live{background:var(--amber)}
+.gate-shape{
+  min-width:104px;padding:16px 10px;text-align:center;background:var(--navy);color:#fff;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.15em;letter-spacing:1px;
+}
+.gate-shape.and{border-radius:8px 52px 52px 8px}
+.gate-shape.or{border-radius:8px 60px 60px 8px / 8px 50% 50% 8px}
+.gate-shape.not{border-radius:8px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.lamp{
+  width:66px;height:66px;border-radius:50%;border:3px solid var(--line);background:var(--surface2);
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:1.5em;font-weight:600;color:var(--muted);
+  transition:all .25s ease;flex:0 0 66px;
+}
+.lamp.on{background:radial-gradient(circle at 40% 35%,#ffe9b0,var(--amber));border-color:var(--amber-d);color:#5c3d00;box-shadow:0 0 34px rgba(242,168,29,.65)}
+.gate-explain{text-align:center;color:var(--muted);margin-top:10px}
+.gate-explain .mono{font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 10px}
+table.truth{width:100%;border-collapse:collapse;text-align:center;font-family:"IBM Plex Mono",monospace}
+table.truth th,table.truth td{border:1px solid var(--line);padding:9px 6px}
+table.truth th{background:var(--navy);color:#fff;font-weight:600}
+table.truth tr.current td{background:#fdf1da;font-weight:700}
+[data-theme="dark"] table.truth tr.current td{background:#3a2c0d}
+table.truth td .seen{color:var(--emerald);font-weight:900}
+.truth-note{color:var(--muted);font-size:.92em;margin-top:10px;text-align:center}
+
+/* مختبر HTML */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.lab-pane{display:flex;flex-direction:column;overflow:hidden}
+.lab-pane .pane-head{
+  display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:800;
+}
+.lab-pane .pane-head .dots{display:flex;gap:5px;direction:ltr}
+.lab-pane .pane-head .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.lab-pane .pane-head .spacer{margin-inline-start:auto}
+.pane-head .mini-btn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:5px 12px;font-weight:700;min-height:2.2rem}
+.pane-head .mini-btn:hover{background:rgba(255,255,255,.26)}
+#codeEditor{
+  flex:1;min-height:380px;width:100%;border:0;resize:vertical;padding:16px;direction:ltr;text-align:left;
+  font-family:"IBM Plex Mono",Consolas,monospace;font-size:.95em;line-height:1.65;
+  background:var(--code-bg);color:var(--code-ink);tab-size:2;
+}
+#previewFrame{flex:1;min-height:380px;width:100%;border:0;background:#fff}
+.example-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;align-items:center}
+.example-row span{font-weight:800;color:var(--muted)}
+.example-row button{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:8px 17px;font-weight:800}
+.example-row button:hover{border-color:var(--emerald)}
+.example-row button.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+
+/* ===== الاختبارات ===== */
+.quiz-meta{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 4px}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin:18px 0}
+.quiz-progress .bar{flex:1;background:var(--surface2);border:1px solid var(--line);margin:0}
+.quiz-progress b{white-space:nowrap}
+.score-box{padding:30px;text-align:center}
+.score-ring{width:150px;height:150px;margin:0 auto 14px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:2em;font-weight:900}
+.score-box h2{font-size:1.5em;font-weight:900}
+.score-box p{color:var(--muted);max-width:520px;margin:6px auto 0}
+.score-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.review-item{padding:18px 20px;margin-bottom:12px}
+.review-item .tag{font-weight:900;font-size:.88em}
+.review-item .tag.ok{color:var(--emerald-d)}
+[data-theme="dark"] .review-item .tag.ok{color:#3fd598}
+.review-item .tag.no{color:var(--bad)}
+.review-item h4{font-weight:800;margin:3px 0 6px}
+.review-item p{color:var(--muted);font-size:.96em}
+.review-item .ans{color:var(--ink);font-weight:700}
+
+/* ===== تجاوب ===== */
+@media (max-width:1020px){
+  .gate-stage{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:1fr}
+  #codeEditor,#previewFrame{min-height:300px}
+}
+@media (max-width:860px){
+  .sidebar{
+    display:none;position:fixed;inset-inline-start:0;top:0;
+    box-shadow:var(--shadow);width:min(300px,86vw);flex:none;
+  }
+  .sidebar.open{display:block}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(5,15,30,.55);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .menu-btn{display:inline-flex}
+  .content{padding:18px 14px 56px}
+  .hero{padding:26px 20px}
+  .hero h1{font-size:1.65em}
+  .conv-grid{grid-template-columns:1fr}
+  .lesson-head{padding:20px}
+  .panel{padding:18px 16px}
+  .topbar{padding:9px 12px}
+  .search-wrap{max-width:none}
+  .icon-btn .hide-m{display:none}
+  .binary-strip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  .sidebar,.topbar,.footer,.lesson-nav,.complete-box,.scrim{display:none!important}
+  .content{max-width:none;padding:0}
+  body{background:#fff}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي"></aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="فتح قائمة التنقل"></button>
+      <div class="search-wrap">
+        <span id="searchIcon"></span>
+        <input type="search" id="searchInput" placeholder="ابحث في الدروس والمصطلحات…" aria-label="البحث في الدروس" autocomplete="off">
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="fontDown" aria-label="تصغير الخط" title="تصغير الخط">A−</button>
+        <button class="icon-btn" id="fontUp" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن"></button>
+      </div>
+    </header>
+    <main class="content" id="app" tabindex="-1"></main>
+    <footer class="footer">
+      <div>التقنية الرقمية 1 — الصف الأول الثانوي (السنة الأولى المشتركة) · الفصل الدراسي الأول</div>
+      <div class="rights">جميع الحقوق محفوظة © <span id="rightsYear"></span> أبو فادي دوت كوم</div>
+    </footer>
+  </div>
+</div>
+<script>
+"use strict";
+document.getElementById("rightsYear").textContent=new Date().getFullYear();
+/* ============ أيقونات SVG ============ */
+function ic(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';}
+var ICONS={
+  cpu:ic('<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'),
+  globe:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  code:ic('<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>'),
+  home:ic('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+  binary:ic('<rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="18" rx="2"/><path d="M6.5 8v8M17.5 8a2 2 0 1 0 0 4 2 2 0 1 0 0-4z"/>'),
+  gate:ic('<path d="M4 6h6M4 18h6M14 12h6"/><path d="M10 4h3a8 8 0 0 1 0 16h-3z"/>'),
+  flask:ic('<path d="M10 3h4M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/>'),
+  quiz:ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>'),
+  trophy:ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>'),
+  target:ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
+  book:ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+  wrench:ic('<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>'),
+  check:ic('<path d="M4 12.5 9.5 18 20 6.5"/>'),
+  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon:ic('<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/>'),
+  menu:ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+  search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>'),
+  arrowL:ic('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  arrowR:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  play:ic('<path d="M7 4.5v15l13-7.5z"/>'),
+  copy:ic('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  refresh:ic('<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>'),
+  light:ic('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>')
+};
+
+/* ============ بيانات المنهج ============ */
+var UNITS=[
+ {id:"u1",num:1,title:"أساسيات علم أجهزة الحاسب",icon:"cpu",cls:"u1",
+  desc:"كيف يمثّل الحاسب البيانات، وممّ يتكوّن، وكيف يديره نظام التشغيل، وكيف تتصل الأجهزة في الشبكات، وأثر ذلك كله في المجتمع."},
+ {id:"u2",num:2,title:"التقنية والحياة",icon:"globe",cls:"u2",
+  desc:"أنظمة المراقبة والتحكم، والذكاء الاصطناعي، والتقنيات الناشئة، وعلاقة التقنية بصحة الإنسان وبيئته."},
+ {id:"u3",num:3,title:"البرمجة باستخدام لغة ترميز النص التشعبي HTML",icon:"code",cls:"u3",
+  desc:"بناء صفحات الويب بلغة HTML: إنشاء الموقع، وتنظيم بنية المحتوى، وبناء النماذج التفاعلية."}
+];
+
+/* كل درس: أهداف، مفاهيم [عنوان، نقاط]، مصطلحات [عربي، إنجليزي، شرح]، نشاط، أسئلة تحقق [سؤال، خيارات، الصحيح، التفسير] */
+var LESSONS=[
+{id:"l1",unit:"u1",num:1,title:"تمثيل البيانات",lead:"الحاسب لا يفهم الحروف والصور والأصوات كما نراها؛ يحوّل كل شيء إلى أرقام ثنائية مكوّنة من صفر وواحد.",
+ objectives:["أفسّر لماذا يستخدم الحاسب النظام الثنائي.","أحوّل بين العشري والثنائي بطريقة الأوزان 1-2-4-8-16-32-64-128، وأتعرف الستة عشري.","أوضّح كيف تُمثَّل النصوص والصور والصوت رقميًا."],
+ concepts:[
+  ["النظام الثنائي لغة الحاسب",["الدوائر الإلكترونية لها حالتان واضحتان: وجود تيار أو غيابه، فيُمثَّل ذلك بـ <b>1</b> و<b>0</b>.","أصغر وحدة بيانات هي <b>البت Bit</b>، وكل <b>8 بت = 1 بايت Byte</b>.","بالبايت الواحد يمكن تمثيل 256 قيمة مختلفة (من 0 إلى 255)."]],
+  ["أنظمة العد",["<b>العشري Decimal:</b> أساسه 10، أرقامه من 0 إلى 9، وهو ما نستخدمه يوميًا.","<b>الثنائي Binary:</b> أساسه 2، رقمان فقط: 0 و1.","<b>الستة عشري Hexadecimal:</b> أساسه 16، أرقامه 0–9 ثم A–F، ويختصر الأعداد الثنائية الطويلة؛ فكل رقم ستة عشري يقابل 4 بتات."]],
+  ["التحويل بطريقة الأوزان 1-2-4-8-16-32-64-128",["لكل خانة ثنائية <b>وزن</b> (قيمة مكانية): تبدأ الخانة اليمنى بالوزن <b>1</b>، وكل خانة إلى اليسار يتضاعف وزنها: <span class='mono'>1، 2، 4، 8، 16، 32، 64، 128…</span>","<b>من الثنائي إلى العشري:</b> اكتب الأوزان فوق الخانات، وظلّل الخانات التي قيمتها 1، ثم اجمع أوزانها فقط. مثال: <span class='mono'>101101</span><div class='weights-wrap'><table class='weights'><tr><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td class='w-on'>1</td><td>0</td><td class='w-on'>1</td><td class='w-on'>1</td><td>0</td><td class='w-on'>1</td></tr></table></div>نجمع أوزان الخانات المظللة: <span class='mono'>32 + 8 + 4 + 1 = 45</span>.","<b>من العشري إلى الثنائي:</b> خذ أكبر وزن لا يتجاوز العدد واطرحه، ثم كرر مع الباقي؛ الخانة 1 حيث استخدمت الوزن و0 حيث لم تستخدمه. مثال 45: أكبر وزن 32 فيتبقى 13، ثم 8 فيتبقى 5، ثم 4 فيتبقى 1، ثم 1 فيتبقى 0؛ والوزنان 16 و2 لم يُستخدما فخانتاهما 0، فيكون الناتج <span class='mono'>101101</span>."]],
+  ["تمثيل النصوص والصور والصوت",["<b>النصوص:</b> لكل حرف رمز رقمي وفق جداول ترميز مثل ASCII للإنجليزية و<b>Unicode</b> الذي يشمل العربية ولغات العالم.","<b>الصور:</b> تُقسَّم إلى نقاط صغيرة <b>بكسل Pixel</b>، ولكل بكسل قيمة لون (أحمر وأخضر وأزرق RGB).","<b>الصوت:</b> يُقاس الموج الصوتي آلاف المرات في الثانية فيما يسمى <b>أخذ العيّنات Sampling</b>، وتُحفظ القياسات أرقامًا."]],
+  ["وحدات القياس",["كيلوبايت KB ثم ميجابايت MB ثم جيجابايت GB ثم تيرابايت TB.","كل وحدة أكبر من التي قبلها بنحو <b>1024 مرة</b> (2 أس 10).","حجم الملف يعتمد على كمية البيانات: صورة عالية الدقة أكبر بكثير من ملف نصي."]]
+ ],
+ terms:[["بت","Bit","أصغر وحدة بيانات، قيمتها 0 أو 1."],["بايت","Byte","مجموعة من 8 بتات، تمثّل عادة حرفًا واحدًا."],["النظام الثنائي","Binary System","نظام عدّ أساسه 2 يستخدمه الحاسب داخليًا."],["الوزن (القيمة المكانية)","Place Value","قيمة الخانة الثنائية بحسب موقعها: 1، 2، 4، 8، 16، 32، 64، 128…"],["الترميز الموحّد","Unicode","جدول عالمي يعطي كل حرف في لغات العالم رمزًا رقميًا فريدًا."]],
+ activity:{title:"جرّب بنفسك: حوّل بالأوزان وراقب الخطوات",steps:["افتح محوّل أنظمة العد من قسم الأدوات التفاعلية.","حوّل العدد العشري 25 إلى ثنائي بطريقة الأوزان: أكبر وزن لا يتجاوزه 16، ثم تابع مع الباقي 9.","حوّل الناتج الثنائي 11001 عودةً إلى العشري بجمع أوزان خاناته المظللة، وتأكد أنك عدت إلى 25."],tool:"converter",toolLabel:"افتح محوّل أنظمة العد"},
+ check:[
+  ["ما قيمة العدد الثنائي 1010 بالنظام العشري؟",["8","10","12","20"],1,"بطريقة الأوزان: نكتب الأوزان 8، 4، 2، 1 فوق الخانات 1، 0، 1، 0، ونجمع أوزان الخانات التي قيمتها 1 فقط: 8 + 2 = 10. الخطأ الشائع قراءة العدد كأنه عشري «ألف وعشرة»."],
+  ["كم بتًا في 4 بايت؟",["4","12","32","40"],2,"كل بايت = 8 بتات، إذن 4 × 8 = 32 بتًا."],
+  ["لماذا يُفضَّل النظام الستة عشري عند عرض البيانات الثنائية الطويلة؟",["لأنه أسرع في المعالجة","لأنه يختصر كل 4 بتات في رمز واحد فيسهل قراءته","لأن الحاسب يعمل به داخليًا","لأنه لا يحتاج إلى أرقام"],1,"الحاسب يعمل بالثنائي داخليًا، لكن الستة عشري يختصر العرض للإنسان: كل رمز يقابل 4 بتات، فيصبح العدد أقصر وأسهل في القراءة والمقارنة."]
+ ]},
+{id:"l2",unit:"u1",num:2,title:"بنية جهاز الحاسب",lead:"داخل كل حاسب منظومة متكاملة: معالج يفكّر، وذاكرة تحفظ، ووحدات إدخال وإخراج تصلنا بالجهاز.",
+ objectives:["أميّز مكوّنات الحاسب الرئيسة ووظيفة كل منها.","أشرح دورة تنفيذ التعليمة في المعالج.","أقارن بين الذاكرة الرئيسة ووحدات التخزين."],
+ concepts:[
+  ["المعالج CPU عقل الجهاز",["يتكوّن من <b>وحدة التحكم CU</b> التي تدير العمليات، و<b>وحدة الحساب والمنطق ALU</b> التي تنفّذ العمليات الحسابية والمنطقية.","<b>المسجلات Registers</b> ذاكرة صغيرة فائقة السرعة داخل المعالج لحفظ البيانات الجارية.","سرعة المعالج تُقاس بالجيجاهرتز GHz، أي مليارات الدورات في الثانية."]],
+  ["دورة تنفيذ التعليمة",["<b>الجلب Fetch:</b> إحضار التعليمة من الذاكرة.","<b>فك الترميز Decode:</b> فهم المطلوب تنفيذه.","<b>التنفيذ Execute:</b> تنفيذ العملية وحفظ النتيجة، ثم تتكرر الدورة مليارات المرات."]],
+  ["الذاكرة والتخزين",["<b>RAM:</b> ذاكرة مؤقتة سريعة تحمل البرامج الجارية، وتفقد محتواها عند إيقاف الجهاز.","<b>ROM:</b> ذاكرة قراءة فقط تحمل تعليمات بدء التشغيل الأساسية.","<b>التخزين الدائم:</b> أقراص SSD سريعة بلا أجزاء متحركة، وأقراص HDD ميكانيكية أرخص وأبطأ؛ وتحفظ الملفات حتى بعد الإطفاء."]],
+  ["وحدات الإدخال والإخراج والبوابات المنطقية",["<b>الإدخال:</b> لوحة المفاتيح والفأرة والماسح والميكروفون. <b>الإخراج:</b> الشاشة والطابعة والسماعات.","اللوحة الأم Motherboard تربط جميع المكوّنات ببعضها.","داخل المعالج تعمل <b>البوابات المنطقية</b>: بوابة AND تعطي 1 إذا كان المدخلان 1، وOR تعطي 1 إذا كان أحدهما 1 على الأقل، وNOT تعكس القيمة."]]
+ ],
+ terms:[["المعالج","CPU","وحدة المعالجة المركزية التي تنفّذ تعليمات البرامج."],["الذاكرة العشوائية","RAM","ذاكرة مؤقتة سريعة تفقد بياناتها عند انقطاع الطاقة."],["اللوحة الأم","Motherboard","اللوحة الرئيسة التي تتصل بها جميع مكوّنات الحاسب."],["البوابة المنطقية","Logic Gate","دائرة إلكترونية تنفّذ عملية منطقية على قيم ثنائية."]],
+ activity:{title:"جرّب بنفسك: محاكاة البوابات المنطقية",steps:["افتح محاكاة البوابات المنطقية من الأدوات التفاعلية.","جرّب بوابة AND بجميع تركيبات المدخلين ولاحظ متى يضيء المصباح.","قارنها ببوابة OR، ثم جرّب NOT ولاحظ كيف تعكس القيمة دائمًا."],tool:"gates",toolLabel:"افتح محاكاة البوابات"},
+ check:[
+  ["أي مكوّن يفقد بياناته عند إيقاف تشغيل الجهاز؟",["قرص SSD","ذاكرة RAM","ذاكرة ROM","القرص الصلب HDD"],1,"RAM ذاكرة مؤقتة تعمل أثناء التشغيل فقط، بينما SSD وHDD وROM تحتفظ بالبيانات بعد الإطفاء."],
+  ["ما الترتيب الصحيح لدورة تنفيذ التعليمة؟",["تنفيذ ثم جلب ثم فك ترميز","جلب ثم فك ترميز ثم تنفيذ","فك ترميز ثم تنفيذ ثم جلب","جلب ثم تنفيذ ثم فك ترميز"],1,"المعالج يجلب التعليمة من الذاكرة أولًا، ثم يفك ترميزها ليفهمها، ثم ينفّذها."],
+  ["إذا كان مدخلا بوابة AND هما 1 و0 فما المخرج؟",["1","0","يعتمد على السرعة","لا يوجد مخرج"],1,"بوابة AND لا تعطي 1 إلا إذا كان المدخلان معًا 1؛ وجود صفر واحد يجعل المخرج 0."]
+ ]},
+{id:"l3",unit:"u1",num:3,title:"أنظمة التشغيل",lead:"نظام التشغيل هو المدير الذي يقف بينك وبين عتاد الجهاز، فيجعل استخدام الحاسب ممكنًا وسهلًا.",
+ objectives:["أعدّد وظائف نظام التشغيل الأساسية.","أميّز بين أنواع أنظمة التشغيل وأمثلتها.","أشرح دور برامج التشغيل وإدارة الملفات."],
+ concepts:[
+  ["ما نظام التشغيل؟",["برنامج أساسي يعمل عند تشغيل الجهاز ويدير جميع الموارد: المعالج والذاكرة والتخزين والأجهزة الطرفية.","يوفّر <b>واجهة مستخدم</b> رسومية GUI بالنوافذ والأيقونات، أو نصية CLI بالأوامر.","من دونه لا تستطيع البرامج الأخرى العمل ولا التواصل مع العتاد."]],
+  ["وظائفه الرئيسة",["<b>إدارة العمليات:</b> تشغيل عدة برامج معًا وتوزيع وقت المعالج بينها.","<b>إدارة الذاكرة:</b> تخصيص مساحات RAM لكل برنامج وحمايتها.","<b>إدارة الملفات:</b> تنظيم المجلدات والملفات وصلاحيات الوصول.","<b>الأمن:</b> حسابات المستخدمين وكلمات المرور والتحديثات."]],
+  ["أمثلة وتصنيفات",["للحاسبات: <b>Windows</b> و<b>macOS</b> و<b>Linux</b> مفتوح المصدر.","للأجهزة الذكية: <b>Android</b> و<b>iOS</b>.","<b>برامج التشغيل Drivers:</b> وسيط يترجم بين نظام التشغيل وجهاز معيّن كالطابعة أو بطاقة الشاشة."]],
+  ["مفاهيم مهمة",["<b>تعدد المهام Multitasking:</b> تشغيل برامج عدة في وقت واحد ظاهريًا.","<b>المصدر المفتوح Open Source:</b> شيفرته متاحة للاطلاع والتعديل مثل Linux.","التحديثات الدورية تسد الثغرات الأمنية وتحسّن الأداء، فلا تؤجّلها."]]
+ ],
+ terms:[["نظام التشغيل","Operating System","برنامج يدير عتاد الحاسب ويشغّل البرامج الأخرى."],["واجهة رسومية","GUI","واجهة تعتمد النوافذ والأيقونات والفأرة."],["برنامج التشغيل","Driver","برنامج يمكّن نظام التشغيل من التعامل مع جهاز معيّن."],["مفتوح المصدر","Open Source","برنامج شيفرته المصدرية متاحة للجميع."]],
+ activity:{title:"نشاط تطبيقي: استكشف جهازك",steps:["افتح إعدادات جهازك وحدّد اسم نظام التشغيل وإصداره.","افتح مدير المهام ولاحظ البرامج الجارية واستهلاكها للذاكرة والمعالج.","أنشئ مجلدًا باسم المادة ورتّب فيه ملفاتك بمجلدات فرعية للوحدات."],tool:null,toolLabel:null},
+ check:[
+  ["أي مما يلي ليس من وظائف نظام التشغيل؟",["إدارة الذاكرة","تشغيل البرامج","كتابة مقال في معالج النصوص","إدارة الملفات والمجلدات"],2,"كتابة المقال مهمة برنامج تطبيقي (معالج النصوص)، أما نظام التشغيل فيدير الموارد ويشغّل البرامج."],
+  ["ما فائدة برنامج التشغيل Driver؟",["تسريع الإنترنت","تمكين نظام التشغيل من التعامل مع جهاز كالطابعة","حذف الفيروسات","ضغط الملفات"],1,"الدرايفر مترجم بين نظام التشغيل والجهاز؛ بدونه قد لا يتعرف النظام على الطابعة أو يعمل بكفاءة ناقصة."],
+  ["أي نظام تشغيل مفتوح المصدر؟",["Windows","iOS","Linux","macOS"],2,"Linux مفتوح المصدر، شيفرته متاحة ويمكن تعديلها وتوزيعها، بخلاف الأنظمة التجارية المغلقة."]
+ ]},
+{id:"l4",unit:"u1",num:4,title:"أساسيات الشبكات",lead:"الشبكة تصل الأجهزة ببعضها لتبادل البيانات ومشاركة الموارد، والإنترنت أكبر شبكة عرفها الإنسان.",
+ objectives:["أميّز بين الشبكات المحلية والواسعة.","أتعرّف أجهزة الشبكة ووظائفها.","أشرح عناوين IP والبروتوكولات الأساسية."],
+ concepts:[
+  ["أنواع الشبكات",["<b>الشبكة المحلية LAN:</b> داخل مبنى أو مدرسة، سريعة ومحدودة المدى.","<b>الشبكة الواسعة WAN:</b> تربط مدنًا ودولًا، والإنترنت مثالها الأكبر.","الاتصال قد يكون سلكيًا بكابلات إيثرنت أو ألياف ضوئية، أو لاسلكيًا عبر Wi-Fi."]],
+  ["أجهزة الشبكة",["<b>المبدّل Switch:</b> يصل أجهزة الشبكة المحلية ويوجّه البيانات للجهاز المقصود داخلها.","<b>الموجّه Router:</b> يربط شبكتك بالشبكات الأخرى والإنترنت ويختار أفضل مسار.","<b>بطاقة الشبكة NIC:</b> مكوّن في كل جهاز يمكّنه من الاتصال، وله عنوان فيزيائي فريد MAC."]],
+  ["العناوين والبروتوكولات",["<b>عنوان IP:</b> رقم يميّز جهازك على الشبكة مثل عنوان المنزل.","<b>DNS:</b> يترجم أسماء المواقع التي نقرأها إلى عناوين IP تفهمها الأجهزة.","<b>HTTP/HTTPS:</b> بروتوكول نقل صفحات الويب، وحرف S يعني اتصالًا مشفّرًا آمنًا.","<b>TCP/IP:</b> حزمة البروتوكولات الأساسية التي تقوم عليها حركة البيانات في الإنترنت."]],
+  ["مفاهيم الأداء والطوبولوجيا",["<b>عرض النطاق Bandwidth:</b> كمية البيانات المنقولة في الثانية، وتُقاس بالميجابت Mbps.","<b>الطوبولوجيا:</b> شكل توصيل الأجهزة؛ وأشهرها النجمية Star حيث تتصل الأجهزة بنقطة مركزية.","كلما زاد الازدحام وبعدت المسافة زاد زمن الاستجابة Latency."]]
+ ],
+ terms:[["شبكة محلية","LAN","شبكة داخل نطاق جغرافي محدود كالمدرسة."],["الموجّه","Router","جهاز يربط الشبكات ويوجّه البيانات بينها."],["عنوان بروتوكول الإنترنت","IP Address","عنوان رقمي يميّز الجهاز على الشبكة."],["عرض النطاق","Bandwidth","أقصى معدل لنقل البيانات في الشبكة."]],
+ activity:{title:"نشاط تطبيقي: ارسم شبكة مدرستك",steps:["ارسم مخططًا لشبكة معمل الحاسب: الأجهزة، المبدّل، الموجّه، نقطة الوصول اللاسلكية.","حدّد على الرسم أين تنتهي الشبكة المحلية وأين يبدأ الاتصال بالإنترنت.","ناقش مع زميلك: ماذا يحدث لو تعطّل المبدّل المركزي؟"],tool:null,toolLabel:null},
+ check:[
+  ["شبكة معمل الحاسب داخل المدرسة مثال على:",["شبكة واسعة WAN","شبكة محلية LAN","شبكة أقمار صناعية","شبكة طاقة"],1,"نطاقها محدود داخل مبنى واحد، فهي LAN؛ أما WAN فتمتد عبر مدن ودول."],
+  ["ما وظيفة خدمة DNS؟",["تشفير البيانات","ترجمة أسماء المواقع إلى عناوين IP","زيادة سرعة المعالج","حفظ كلمات المرور"],1,"أنت تكتب اسم الموقع، وDNS يحوّله إلى عنوان IP الذي تتعامل به الأجهزة."],
+  ["أي جهاز يربط شبكتك المنزلية بالإنترنت؟",["المبدّل Switch","الموجّه Router","الطابعة الشبكية","الشاشة"],1,"الموجّه يربط الشبكات المختلفة ببعضها ويوجّه البيانات إلى الإنترنت، بينما المبدّل يعمل داخل الشبكة المحلية."]
+ ]},
+{id:"l5",unit:"u1",num:5,title:"تقنية المعلومات والاتصالات والمجتمع",lead:"التقنية غيّرت كيف نتعلّم ونعمل ونتواصل ونتعامل مع الجهات الحكومية، ومع الفرص تأتي مسؤوليات.",
+ objectives:["أوضّح أثر تقنية المعلومات في التعليم والخدمات.","أشرح مفهوم الفجوة الرقمية والمواطنة الرقمية.","ألتزم بأخلاقيات استخدام التقنية وحماية الخصوصية."],
+ concepts:[
+  ["أثر التقنية في حياتنا",["<b>التعليم:</b> منصات تعلّم إلكتروني وفصول افتراضية ومصادر مفتوحة تصل لأي مكان.","<b>الخدمات الحكومية:</b> إنجاز المعاملات إلكترونيًا دون مراجعة المقارّ، توفيرًا للوقت والجهد.","<b>الأعمال:</b> تجارة إلكترونية واجتماعات عن بُعد وفرص عمل جديدة في مجالات تقنية."]],
+  ["الفجوة الرقمية",["تفاوت فرص الوصول إلى التقنية والإنترنت والمهارات الرقمية بين الأفراد والمجتمعات.","أسبابها: ضعف البنية التحتية، كلفة الأجهزة، نقص التدريب.","معالجتها مسؤولية مشتركة: بنية تحتية، تعليم رقمي، وأسعار ميسّرة."]],
+  ["المواطنة الرقمية والأخلاقيات",["<b>الخصوصية:</b> حماية بياناتك الشخصية وعدم مشاركة كلمات المرور.","<b>الملكية الفكرية:</b> احترام حقوق المؤلفين وعدم نسخ المحتوى دون إذن أو نسبة.","<b>السلوك الرقمي:</b> ما تكتبه على الإنترنت يبقى؛ عامل الآخرين باحترام وتحقّق قبل النشر."]],
+  ["الأمن الرقمي الأساسي",["كلمات مرور قوية ومختلفة لكل حساب، مع التحقق بخطوتين.","الحذر من رسائل التصيّد التي تطلب بياناتك أو تحويلات مالية.","تحديث الأنظمة والبرامج باستمرار وسد الثغرات."]]
+ ],
+ terms:[["الفجوة الرقمية","Digital Divide","التفاوت في الوصول إلى التقنية ومهارات استخدامها."],["المواطنة الرقمية","Digital Citizenship","الاستخدام المسؤول والأخلاقي والآمن للتقنية."],["الخصوصية","Privacy","حق الفرد في حماية بياناته الشخصية والتحكم فيها."],["الملكية الفكرية","Intellectual Property","حقوق المبدعين في أعمالهم الفكرية والمحتوى الرقمي."]],
+ activity:{title:"نشاط تطبيقي: بصمتك الرقمية",steps:["ابحث عن اسمك في محرك بحث ولاحظ ما يظهر عنك.","راجع إعدادات الخصوصية في حساباتك وفعّل التحقق بخطوتين.","اكتب ثلاث قواعد شخصية تلتزم بها قبل نشر أي محتوى."],tool:null,toolLabel:null},
+ check:[
+  ["المقصود بالفجوة الرقمية:",["سرعة الإنترنت العالية","تفاوت الوصول إلى التقنية ومهاراتها بين الناس","عطل في الشبكة","حجم ذاكرة الجهاز"],1,"الفجوة الرقمية فجوة فرص: من يملك أجهزة واتصالًا ومهارات، ومن لا يملك."],
+  ["أي تصرّف يخالف أخلاقيات المواطنة الرقمية؟",["نسبة المعلومة لمصدرها","مشاركة كلمة مرورك مع زميلك","تفعيل التحقق بخطوتين","التحقق من الخبر قبل نشره"],1,"مشاركة كلمة المرور تعرّض حسابك وبياناتك للخطر وتخالف قواعد الأمن الرقمي."],
+  ["وصلتك رسالة تطلب بياناتك البنكية بحجة تحديث الحساب، التصرف الصحيح:",["إرسال البيانات فورًا","التجاهل والتحقق من الجهة عبر قنواتها الرسمية","إعادة إرسالها للأصدقاء","الضغط على الرابط للاستكشاف"],1,"هذه رسالة تصيّد غالبًا؛ الجهات الرسمية لا تطلب بيانات حساسة بالرسائل، والتحقق يكون عبر القنوات الرسمية فقط."]
+ ]},
+{id:"l6",unit:"u2",num:6,title:"المراقبة والتحكم",lead:"من منظّم حرارة الغرفة إلى أنظمة الري الذكية: حسّاسات تقيس، ومعالج يقرّر، ومشغّلات تنفّذ.",
+ objectives:["أميّز بين أنظمة التحكم مفتوحة ومغلقة الحلقة.","أشرح دور الحسّاسات والمشغّلات والتغذية الراجعة.","أعطي أمثلة على المراقبة والتحكم في الحياة اليومية."],
+ concepts:[
+  ["مكوّنات نظام التحكم",["<b>الحسّاس Sensor:</b> يقيس كمية فيزيائية كالحرارة أو الرطوبة أو الحركة ويحوّلها إشارة رقمية.","<b>وحدة التحكم:</b> تقارن القياس بالقيمة المطلوبة وتتخذ القرار.","<b>المشغّل Actuator:</b> ينفّذ القرار: محرّك، صمّام، مصباح، أو منبّه."]],
+  ["الحلقة المفتوحة والمغلقة",["<b>مفتوحة الحلقة:</b> تنفّذ دون قياس النتيجة، مثل غسالة تعمل بمؤقّت ثابت مهما كانت نظافة الملابس.","<b>مغلقة الحلقة:</b> تقيس النتيجة وتعدّل باستمرار عبر <b>التغذية الراجعة Feedback</b>، مثل منظّم الحرارة.","الأنظمة المغلقة أدق لأنها تصحّح نفسها تلقائيًا."]],
+  ["تطبيقات واقعية",["<b>الري الذكي:</b> حسّاس رطوبة تربة يفتح الصمّام عند الحاجة فقط فيوفّر الماء.","<b>إشارات المرور الذكية:</b> حسّاسات تعدّ السيارات وتضبط زمن الإشارة.","<b>المباني الذكية:</b> إضاءة وتكييف يستجيبان لوجود الأشخاص ودرجة الحرارة.","<b>المراقبة الطبية:</b> أجهزة تقيس النبض والأكسجين وتنبّه عند الخطر."]],
+  ["الأتمتة وحدودها",["<b>الأتمتة Automation:</b> تنفيذ المهام المتكررة بأنظمة تحكم دون تدخل بشري مستمر.","فوائدها: دقة وسرعة وتوفير وتقليل أخطاء.","تحتاج صيانة ومعايرة، وأعطال الحسّاسات قد تؤدي لقرارات خاطئة، فيبقى الإشراف البشري مهمًا."]]
+ ],
+ terms:[["الحسّاس","Sensor","جهاز يقيس كمية فيزيائية ويحوّلها إلى إشارة."],["المشغّل","Actuator","جهاز ينفّذ أمر التحكم حركةً أو فعلًا."],["التغذية الراجعة","Feedback","إعادة قياس المخرجات لتصحيح عمل النظام."],["الأتمتة","Automation","تشغيل العمليات بأنظمة تحكم ذاتية."]],
+ activity:{title:"نشاط تطبيقي: صمّم نظام تحكم",steps:["اختر مشكلة: نسيان سقي نبتة، أو إضاءة ممر، أو حرارة غرفة.","حدّد الحسّاس المناسب والقيمة المطلوبة والمشغّل الذي سينفّذ.","ارسم مخطط الحلقة المغلقة موضّحًا اتجاه التغذية الراجعة."],tool:null,toolLabel:null},
+ check:[
+  ["منظّم حرارة المكيّف مثال على نظام:",["مفتوح الحلقة","مغلق الحلقة","بلا حسّاسات","يدوي بالكامل"],1,"يقيس حرارة الغرفة باستمرار ويقارنها بالقيمة المطلوبة ويشغّل أو يوقف التبريد، أي تغذية راجعة مستمرة."],
+  ["ما وظيفة الحسّاس في نظام الري الذكي؟",["فتح صمّام الماء","قياس رطوبة التربة","تخزين الماء","عرض التقارير"],1,"الحسّاس يقيس فقط؛ وحدة التحكم تقرّر، والصمّام (المشغّل) ينفّذ الفتح والإغلاق."],
+  ["أي مما يلي من فوائد الأتمتة؟",["زيادة الأخطاء البشرية","الدقة وتوفير الوقت في المهام المتكررة","إلغاء الحاجة للصيانة نهائيًا","رفع استهلاك الطاقة دائمًا"],1,"الأتمتة تتفوق في الدقة والسرعة للمهام المتكررة، لكنها ما تزال تحتاج صيانة وإشرافًا."]
+ ]}
+];
+</script>
+<script>
+LESSONS.push(
+{id:"l7",unit:"u2",num:7,title:"الذكاء الاصطناعي",lead:"أنظمة تتعلّم من البيانات وتؤدي مهام كانت تحتاج ذكاءً بشريًا: فهم اللغة، والتعرف على الصور، واتخاذ القرار.",
+ objectives:["أعرّف الذكاء الاصطناعي وتعلّم الآلة.","أميّز فروع الذكاء الاصطناعي وتطبيقاتها.","أناقش حدود الذكاء الاصطناعي وقضاياه الأخلاقية."],
+ concepts:[
+  ["ما الذكاء الاصطناعي؟",["فرع من علم الحاسب يبني أنظمة تحاكي قدرات بشرية: التعلّم، الاستنتاج، فهم اللغة، والإدراك.","<b>تعلّم الآلة Machine Learning:</b> يتعلّم النموذج الأنماط من أمثلة وبيانات كثيرة بدل برمجته بقواعد صريحة لكل حالة.","<b>التعلّم العميق Deep Learning:</b> شبكات عصبية متعددة الطبقات تتعلّم من بيانات ضخمة، ويقود تقدم الصور واللغة."]],
+  ["فروعه وتطبيقاته",["<b>معالجة اللغة الطبيعية NLP:</b> المساعدات الصوتية والترجمة وتلخيص النصوص.","<b>الرؤية الحاسوبية:</b> التعرف على الوجوه وفحص الصور الطبية وقيادة السيارات ذاتيًا.","<b>الأنظمة الخبيرة:</b> تحاكي قرار خبير في مجال ضيّق كالتشخيص الأولي.","<b>التوصية والتنبؤ:</b> اقتراح المحتوى والتنبؤ بالطلب والصيانة."]],
+  ["كيف يتعلّم النموذج؟",["نجمع <b>بيانات تدريب</b> مصنّفة، فيتعلّم النموذج العلاقة بين المدخلات والمخرجات.","نختبره ببيانات جديدة لم يرها لقياس دقته الحقيقية.","جودة البيانات تحدّد جودة النموذج: بيانات متحيزة تنتج قرارات متحيزة."]],
+  ["الحدود والأخلاقيات",["الذكاء الاصطناعي لا «يفهم» كالإنسان؛ يتنبأ بأنماط إحصائية وقد يخطئ بثقة.","قضايا مهمة: <b>التحيّز</b>، الخصوصية، الشفافية، والمسؤولية عن القرارات.","استخدمه مساعدًا وراجع مخرجاته، ولا تسلّمه قرارات مصيرية دون إشراف بشري."]]
+ ],
+ terms:[["الذكاء الاصطناعي","Artificial Intelligence","أنظمة تحاكي قدرات ذهنية بشرية."],["تعلّم الآلة","Machine Learning","تعلّم الأنماط من البيانات بدل القواعد الصريحة."],["معالجة اللغة الطبيعية","NLP","تمكين الحاسب من فهم اللغة البشرية وتوليدها."],["بيانات التدريب","Training Data","أمثلة مصنّفة يتعلّم منها النموذج."]],
+ activity:{title:"نشاط تطبيقي: راقب الذكاء الاصطناعي حولك",steps:["دوّن ثلاثة تطبيقات ذكاء اصطناعي تستخدمها يوميًا (توصيات، ترجمة، مساعد صوتي).","لكل تطبيق حدّد: ما البيانات التي يتعلّم منها؟ وما القرار الذي يتخذه؟","فكّر في خطأ محتمل لكل تطبيق وسبب حدوثه."],tool:null,toolLabel:null},
+ check:[
+  ["الفرق الجوهري بين البرمجة التقليدية وتعلّم الآلة:",["تعلّم الآلة أسرع دائمًا","في تعلّم الآلة يستنتج النموذج القواعد من البيانات بدل كتابتها يدويًا","البرمجة التقليدية لا تستخدم بيانات","لا فرق بينهما"],1,"في البرمجة التقليدية نكتب القواعد صراحة، أما تعلّم الآلة فيستخرج الأنماط من أمثلة كثيرة."],
+  ["التعرّف على الوجوه في الصور يندرج تحت:",["معالجة اللغة الطبيعية","الرؤية الحاسوبية","الأنظمة الخبيرة","ضغط البيانات"],1,"تحليل الصور وفهم محتواها هو مجال الرؤية الحاسوبية."],
+  ["نموذج تدرّب على بيانات متحيزة، النتيجة المتوقعة:",["قرارات عادلة دائمًا","قرارات قد تحمل التحيّز نفسه","توقف النموذج عن العمل","زيادة حجم الذاكرة"],1,"النموذج يعكس أنماط بياناته؛ فإذا كانت متحيزة ورث تحيّزها، ولهذا جودة البيانات حاسمة."]
+ ]},
+{id:"l8",unit:"u2",num:8,title:"التقنيات الناشئة",lead:"تقنيات تتطور بسرعة وتعيد تشكيل حياتنا: أجهزة متصلة، وعوالم افتراضية، وطباعة تصنع الأشياء طبقة فوق طبقة.",
+ objectives:["أعرّف إنترنت الأشياء ومكوّناته.","أميّز بين الواقع الافتراضي والمعزّز.","أشرح الطباعة ثلاثية الأبعاد وتطبيقاتها."],
+ concepts:[
+  ["إنترنت الأشياء IoT",["ربط الأشياء المادية بالإنترنت: حسّاسات وأجهزة تجمع البيانات وتبادلها وتُدار عن بُعد.","أمثلة: عدّادات ذكية، منازل ذكية، تتبّع الشحنات، وزراعة دقيقة.","تحدياته: أمن الأجهزة الضعيفة، الخصوصية، وكميات بيانات ضخمة تحتاج معالجة."]],
+  ["الواقع الافتراضي والمعزّز",["<b>الافتراضي VR:</b> عالم رقمي كامل تنغمس فيه بنظارة خاصة، مفيد في التدريب والمحاكاة.","<b>المعزّز AR:</b> إضافة عناصر رقمية فوق العالم الحقيقي عبر كاميرا الجوال أو نظارة.","<b>المختلط MR:</b> دمج تفاعلي أعمق بين العالمين."]],
+  ["الطباعة ثلاثية الأبعاد",["بناء المجسّم <b>طبقة فوق طبقة</b> من نموذج رقمي ثلاثي الأبعاد.","موادها: بلاستيك ومعادن ومواد طبية، وتستخدم في النماذج الأولية وقطع الغيار والأطراف الصناعية.","تختصر زمن التصنيع وتتيح تخصيص المنتج لكل مستخدم."]],
+  ["تقنيات أخرى تتقدم",["<b>الروبوتات:</b> آلات تؤدي مهام في المصانع والمستشفيات والمستودعات.","<b>الحوسبة السحابية:</b> موارد حوسبة وتخزين عبر الإنترنت عند الطلب.","<b>البيانات الضخمة:</b> تحليل كميات هائلة لاستخراج رؤى وقرارات.","القاسم المشترك: بيانات أكثر، واتصال دائم، وأتمتة أوسع."]]
+ ],
+ terms:[["إنترنت الأشياء","Internet of Things","شبكة أجهزة مادية متصلة تجمع البيانات وتبادلها."],["الواقع الافتراضي","Virtual Reality","بيئة رقمية غامرة تحل محل العالم الحقيقي بصريًا."],["الواقع المعزّز","Augmented Reality","تراكب عناصر رقمية فوق مشهد حقيقي."],["الطباعة ثلاثية الأبعاد","3D Printing","تصنيع مجسّم بترسيب طبقات متتالية من مادة."]],
+ activity:{title:"نشاط تطبيقي: فكرة ناشئة لمدرستك",steps:["اختر تقنية ناشئة واحدة واقترح تطبيقًا لها في مدرستك.","حدّد المشكلة التي تحلّها والمكوّنات اللازمة والتكلفة التقريبية.","اعرض فكرتك في دقيقتين وتلقَّ أسئلة زملائك."],tool:null,toolLabel:null},
+ check:[
+  ["عدّاد كهرباء يرسل قراءاته تلقائيًا مثال على:",["الواقع الافتراضي","إنترنت الأشياء","الطباعة ثلاثية الأبعاد","الأنظمة الخبيرة"],1,"جهاز مادي متصل يجمع بيانات ويرسلها عبر الشبكة، وهذا جوهر إنترنت الأشياء."],
+  ["تطبيق يضيف أسهم اتجاه فوق صورة الشارع الحقيقي في جوالك هو:",["واقع افتراضي VR","واقع معزّز AR","ذكاء اصطناعي فقط","شبكة محلية"],1,"لأنه يبقي العالم الحقيقي ظاهرًا ويضيف فوقه عناصر رقمية، فهو معزّز لا افتراضي."],
+  ["كيف تصنع الطابعة ثلاثية الأبعاد المجسّم؟",["نحت كتلة صلبة","ترسيب طبقات متتالية من المادة","حقن قوالب جاهزة","تجميع قطع مصنّعة مسبقًا"],1,"تبني المجسّم طبقة فوق طبقة وفق النموذج الرقمي حتى يكتمل شكله."]
+ ]},
+{id:"l9",unit:"u2",num:9,title:"الصحة والبيئة",lead:"للتقنية وجهان: تخدم صحتنا وبيئتنا إن أحسنّا استخدامها، وتضرّ بهما إن أهملنا عاداتنا ومخلّفات أجهزتنا.",
+ objectives:["أطبّق عادات صحية عند استخدام الأجهزة.","أشرح أثر النفايات الإلكترونية في البيئة.","أقترح ممارسات حوسبة خضراء موفّرة للطاقة."],
+ concepts:[
+  ["صحتك أمام الشاشة",["<b>قاعدة 20-20-20:</b> كل 20 دقيقة انظر إلى شيء يبعد 20 قدمًا لمدة 20 ثانية لإراحة عينيك.","<b>وضعية الجلوس:</b> ظهر مستقيم، شاشة بمستوى النظر، وقدمان على الأرض.","حرّك جسمك بانتظام؛ الجلوس الطويل يرهق العضلات والدورة الدموية.","اضبط إضاءة الشاشة وبعدها عن عينيك، وقلّل الاستخدام قبل النوم لحماية نومك."]],
+  ["النفايات الإلكترونية",["أجهزة تالفة وبطاريات تحتوي مواد سامة كالرصاص والزئبق تلوّث التربة والماء إن رُميت عشوائيًا.","الحل: <b>إعادة التدوير</b> عبر الجهات المختصة، وإطالة عمر الجهاز بالصيانة والترقية.","قبل التخلص من جهازك امسح بياناتك الشخصية مسحًا آمنًا."]],
+  ["الحوسبة الخضراء",["استخدام التقنية بكفاءة طاقة: أجهزة موفّرة، وإطفاء ما لا يُستخدم، ووضع السكون.","الحوسبة السحابية ومراكز البيانات الحديثة تقلّل الهدر مقارنة بأجهزة فردية قديمة.","الاجتماعات عن بُعد والوثائق الرقمية تقلّل السفر والورق وانبعاثاته."]],
+  ["التقنية في خدمة الصحة والبيئة",["تطبيقات تتبّع النشاط والنوم ونبض القلب تدعم نمط حياة صحيًا.","حسّاسات جودة الهواء والماء ترصد التلوث مبكرًا.","الزراعة الذكية ترشّد الماء والسماد بحسب حاجة النبات الفعلية."]]
+ ],
+ terms:[["النفايات الإلكترونية","E-Waste","أجهزة ومكوّنات إلكترونية منتهية العمر."],["الحوسبة الخضراء","Green Computing","استخدام الحوسبة بكفاءة طاقة وأثر بيئي أقل."],["بيئة العمل المريحة","Ergonomics","تصميم بيئة العمل بما يناسب جسم الإنسان وصحته."],["إعادة التدوير","Recycling","معالجة المخلفات لاستخراج مواد قابلة للاستخدام مجددًا."]],
+ activity:{title:"نشاط تطبيقي: تدقيق عاداتك",steps:["سجّل ساعات استخدامك للشاشة اليوم وعدد مرات أخذك استراحة.","اضبط مكان جلوسك: ارتفاع الشاشة والكرسي وإضاءة الغرفة.","ضع منبّهًا لقاعدة 20-20-20 وجرّبها أسبوعًا."],tool:null,toolLabel:null},
+ check:[
+  ["قاعدة 20-20-20 تهدف إلى:",["زيادة سرعة الجهاز","إراحة العينين من إجهاد الشاشة","توفير البطارية","تقوية الذاكرة"],1,"إبعاد النظر دوريًا عن الشاشة يريح عضلات العين ويقلّل الإجهاد والجفاف."],
+  ["أفضل تصرّف مع جوال تالف نهائيًا:",["رميه في سلة المنزل","تسليمه لجهة إعادة تدوير إلكترونيات","دفنه في الحديقة","حرقه"],1,"يحتوي مواد سامة وبطارية خطرة؛ جهات التدوير تعالجه بأمان وتستعيد مواده."],
+  ["أي ممارسة تنتمي للحوسبة الخضراء؟",["ترك الأجهزة تعمل طوال الليل","تفعيل وضع السكون وإطفاء ما لا يُستخدم","شراء جهاز جديد كل عام","طباعة كل الوثائق"],1,"تقليل استهلاك الطاقة وإطالة عمر الأجهزة جوهر الحوسبة الخضراء."]
+ ]},
+{id:"l10",unit:"u3",num:10,title:"إنشاء موقع إلكتروني بلغة HTML",lead:"HTML لغة ترميز تبني هيكل صفحات الويب بالوسوم؛ كل موقع تزوره يبدأ بها.",
+ objectives:["أشرح ما لغة HTML ودورها في صفحات الويب.","أبني صفحة ببنية صحيحة: DOCTYPE وhead وbody.","أستخدم الوسوم والخصائص استخدامًا سليمًا."],
+ concepts:[
+  ["ما لغة HTML؟",["<b>HTML</b> اختصار HyperText Markup Language: لغة <b>ترميز</b> تصف بنية المحتوى، وليست لغة برمجة تنفيذية.","تعمل ب<b>الوسوم Tags</b> المحصورة بين قوسين زاويين مثل <span class='mono'>&lt;p&gt;</span>.","المتصفح يقرأ الوسوم ويرسم الصفحة كما تراها."]],
+  ["بنية الصفحة الأساسية",["<span class='mono'>&lt;!DOCTYPE html&gt;</span> يعلن أن المستند HTML5.","<span class='mono'>&lt;html&gt;</span> الجذر الذي يحتوي كل شيء، وخاصية <span class='mono'>lang=\"ar\" dir=\"rtl\"</span> تضبط اللغة والاتجاه.","<span class='mono'>&lt;head&gt;</span> معلومات عن الصفحة لا تظهر في المحتوى: العنوان <span class='mono'>&lt;title&gt;</span> والترميز.","<span class='mono'>&lt;body&gt;</span> كل ما يراه الزائر: نصوص وصور وروابط."]],
+  ["الوسوم والعناصر والخصائص",["<b>العنصر Element:</b> وسم فتح + محتوى + وسم إغلاق، مثل <span class='mono'>&lt;p&gt;مرحبا&lt;/p&gt;</span>.","بعض الوسوم مفردة لا تُغلق مثل <span class='mono'>&lt;br&gt;</span> و<span class='mono'>&lt;img&gt;</span>.","<b>الخصائص Attributes:</b> معلومات إضافية داخل وسم الفتح مثل <span class='mono'>href</span> و<span class='mono'>src</span> و<span class='mono'>alt</span>."]],
+  ["أدوات العمل",["محرر نصوص بسيط أو محرر أكواد مثل VS Code، ويُحفظ الملف بامتداد <span class='mono'>.html</span>.","افتح الملف في المتصفح لمعاينة النتيجة، وعدّل ثم حدّث الصفحة.","جرّب فورًا في مختبر HTML الحي داخل هذا الموقع دون تثبيت أي برنامج."]]
+ ],
+ terms:[["لغة ترميز النص التشعبي","HTML","لغة وصف بنية صفحات الويب بالوسوم."],["الوسم","Tag","علامة بين قوسين زاويين تحدّد نوع المحتوى."],["العنصر","Element","وسم الفتح والمحتوى ووسم الإغلاق معًا."],["الخاصية","Attribute","معلومة إضافية داخل وسم الفتح كالرابط أو المصدر."]],
+ activity:{title:"جرّب بنفسك: أول صفحة لك",steps:["افتح مختبر HTML الحي واختر مثال «البنية الأساسية».","غيّر عنوان الصفحة ونص الفقرة إلى اسمك ومدرستك.","أضف فقرة ثانية ولاحظ المعاينة الفورية."],tool:"lab",toolLabel:"افتح مختبر HTML"},
+ check:[
+  ["أين يُكتب المحتوى الظاهر للزائر؟",["داخل head","داخل body","داخل title","قبل DOCTYPE"],1,"body يحتوي كل ما يظهر في الصفحة، أما head فمعلومات وصفية لا تظهر في المحتوى."],
+  ["ما وظيفة وسم title؟",["عنوان كبير داخل الصفحة","عنوان يظهر في تبويب المتصفح ونتائج البحث","رابط لصفحة أخرى","تذييل الصفحة"],1,"title داخل head ويظهر في تبويب المتصفح، وليس عنوانًا مرئيًا داخل جسم الصفحة."],
+  ["أي مما يلي خاصية Attribute؟",["p","href","body","html"],1,"href خاصية داخل وسم الرابط تحدّد وجهته، أما البقية فأسماء وسوم."]
+ ]},
+{id:"l11",unit:"u3",num:11,title:"بنية المحتوى",lead:"صفحة جيدة البنية سهلة القراءة على الإنسان ومحركات البحث وقارئات الشاشة: عناوين متدرجة وقوائم وروابط وصور موصوفة.",
+ objectives:["أستخدم العناوين والفقرات بتدرّج سليم.","أنشئ قوائم مرتبة وغير مرتبة وروابط وصورًا.","أوظّف العناصر الدلالية لتنظيم الصفحة."],
+ concepts:[
+  ["العناوين والفقرات",["العناوين من <span class='mono'>&lt;h1&gt;</span> الأهم إلى <span class='mono'>&lt;h6&gt;</span>، وعنوان رئيس واحد h1 في الصفحة عادة.","<span class='mono'>&lt;p&gt;</span> فقرة نصية، و<span class='mono'>&lt;br&gt;</span> سطر جديد، و<span class='mono'>&lt;hr&gt;</span> خط فاصل.","التنسيق المعنوي: <span class='mono'>&lt;strong&gt;</span> للأهمية و<span class='mono'>&lt;em&gt;</span> للتوكيد."]],
+  ["القوائم",["<b>غير مرتبة</b> <span class='mono'>&lt;ul&gt;</span> بنقاط، و<b>مرتبة</b> <span class='mono'>&lt;ol&gt;</span> بأرقام.","كل بند داخل <span class='mono'>&lt;li&gt;</span>، ويمكن تداخل القوائم لبنود فرعية.","اختر المرتبة للخطوات المتسلسلة، وغير المرتبة لعناصر لا يهم ترتيبها."]],
+  ["الروابط والصور",["الرابط <span class='mono'>&lt;a href=\"...\"&gt;</span> وخاصية href تحدّد الوجهة؛ و<span class='mono'>target=\"_blank\"</span> يفتح في تبويب جديد.","الصورة <span class='mono'>&lt;img src=\"...\" alt=\"...\"&gt;</span> وsrc مصدرها.","نص <span class='mono'>alt</span> البديل ضروري: يصف الصورة لقارئات الشاشة وعند فشل التحميل."]],
+  ["العناصر الدلالية والجداول",["<span class='mono'>&lt;header&gt;</span> و<span class='mono'>&lt;nav&gt;</span> و<span class='mono'>&lt;main&gt;</span> و<span class='mono'>&lt;footer&gt;</span> تصف معنى أقسام الصفحة.","الجدول <span class='mono'>&lt;table&gt;</span> بصفوف <span class='mono'>&lt;tr&gt;</span> وخلايا عنوان <span class='mono'>&lt;th&gt;</span> وبيانات <span class='mono'>&lt;td&gt;</span>.","البنية الدلالية تحسّن إمكانية الوصول وفهم محركات البحث لصفحتك."]]
+ ],
+ terms:[["الرابط التشعبي","Hyperlink","عنصر ينقل الزائر إلى صفحة أو موضع آخر."],["النص البديل","Alt Text","وصف نصي للصورة يخدم إمكانية الوصول."],["عنصر دلالي","Semantic Element","وسم يصف معنى المحتوى لا شكله فقط."],["قائمة مرتبة","Ordered List","قائمة مرقّمة للخطوات المتسلسلة."]],
+ activity:{title:"جرّب بنفسك: صفحة عن هوايتك",steps:["في مختبر HTML اختر مثال «القوائم والروابط».","عدّله ليصبح صفحة عن هوايتك: عنوان رئيس وعنوان فرعي وقائمة.","أضف رابطًا لموقع مفيد وصورة بنص بديل وصفي."],tool:"lab",toolLabel:"افتح مختبر HTML"},
+ check:[
+  ["أي وسم ينشئ قائمة مرقّمة؟",["ul","ol","li","dl"],1,"ol قائمة مرتبة بالأرقام، وul غير مرتبة بالنقاط، وli بند داخل أي منهما."],
+  ["لماذا نكتب خاصية alt للصور؟",["لتكبير الصورة","لوصفها لقارئات الشاشة وعند فشل تحميلها","لإخفاء الصورة","لربطها بصفحة أخرى"],1,"النص البديل يجعل المحتوى مفهومًا لمن لا يرى الصورة، وهو أساس إمكانية الوصول."],
+  ["الخاصية التي تحدّد وجهة الرابط هي:",["src","alt","href","title"],2,"href في وسم a تحدّد العنوان المقصود، أما src فمصدر الصورة أو الملف."]
+ ]},
+{id:"l12",unit:"u3",num:12,title:"إنشاء نموذج بلغة HTML",lead:"النماذج بوابة تفاعل الزائر مع الموقع: تسجيل، بحث، استبيان، وطلب خدمة — كلها تبدأ بحقول إدخال.",
+ objectives:["أبني نموذجًا بوسم form وحقول متنوعة.","أربط التسميات بالحقول ربطًا صحيحًا.","أستخدم خصائص التحقق الأساسية في الحقول."],
+ concepts:[
+  ["هيكل النموذج",["يبدأ بـ <span class='mono'>&lt;form&gt;</span> وخاصية <span class='mono'>action</span> تحدّد وجهة البيانات.","<span class='mono'>method=\"get\"</span> تظهر البيانات في العنوان، و<span class='mono'>post</span> ترسلها في جسم الطلب وهي الأنسب للبيانات الحساسة.","زر الإرسال <span class='mono'>&lt;button type=\"submit\"&gt;</span> أو حقل submit."]],
+  ["أنواع حقول الإدخال",["<span class='mono'>text</span> نص، <span class='mono'>email</span> بريد، <span class='mono'>password</span> كلمة مرور مخفية، <span class='mono'>number</span> رقم، <span class='mono'>date</span> تاريخ.","<span class='mono'>radio</span> اختيار واحد من مجموعة، و<span class='mono'>checkbox</span> اختيارات متعددة.","<span class='mono'>&lt;select&gt;</span> قائمة منسدلة بخيارات option، و<span class='mono'>&lt;textarea&gt;</span> نص متعدد الأسطر."]],
+  ["التسميات والخصائص",["<span class='mono'>&lt;label for=\"id\"&gt;</span> يربط التسمية بحقلها فيسهّل الاستخدام وقارئات الشاشة.","خاصية <span class='mono'>name</span> اسم الحقل عند الإرسال، و<span class='mono'>placeholder</span> نص إرشادي داخل الحقل.","<span class='mono'>required</span> يجعل الحقل إلزاميًا، والمتصفح يتحقق من صيغة البريد تلقائيًا مع type=email."]],
+  ["تجربة نموذج جيدة",["اطلب ما تحتاجه فقط، ورتّب الحقول بترتيب منطقي واضح.","تسميات صريحة فوق الحقول، ورسائل خطأ مفهومة عند الإدخال الخاطئ.","جرّب النموذج بنفسك قبل نشره: هل يمكن إرساله فارغًا؟ هل الحقول واضحة على الجوال؟"]]
+ ],
+ terms:[["النموذج","Form","مجموعة حقول تجمع بيانات الزائر وترسلها."],["حقل الإدخال","Input Field","عنصر يستقبل بيانات من المستخدم."],["التسمية","Label","نص وصفي مرتبط بحقل إدخال."],["التحقق","Validation","فحص صحة البيانات قبل قبولها."]],
+ activity:{title:"جرّب بنفسك: نموذج تسجيل في نادٍ مدرسي",steps:["في مختبر HTML اختر مثال «النموذج».","عدّل الحقول: الاسم، الصف، النادي المفضّل من قائمة منسدلة.","اجعل الاسم إلزاميًا وجرّب الإرسال فارغًا لترى تحقق المتصفح."],tool:"lab",toolLabel:"افتح مختبر HTML"},
+ check:[
+  ["أي نوع إدخال يخفي الأحرف أثناء الكتابة؟",["text","email","password","number"],2,"password يعرض نقاطًا بدل الأحرف لحماية كلمة المرور من أعين الناظرين."],
+  ["للسماح باختيار واحد فقط من عدة خيارات نستخدم:",["checkbox","radio","textarea","select multiple"],1,"أزرار radio في المجموعة الواحدة تلغي بعضها، أما checkbox فيسمح باختيارات متعددة."],
+  ["ما فائدة خاصية required؟",["تلوين الحقل","منع إرسال النموذج إذا كان الحقل فارغًا","إخفاء الحقل","تكبير الحقل"],1,"required يجعل الحقل إلزاميًا فيتحقق المتصفح منه قبل الإرسال."]
+ ]}
+);
+</script>
+<script>
+/* ============ الاختبارات ============ */
+var QUIZZES={
+ u1:{id:"u1",title:"اختبار الوحدة الأولى",sub:"أساسيات علم أجهزة الحاسب",questions:[
+  ["قيمة العدد الستة عشري A بالنظام العشري:",["10","11","15","16"],0,"في الستة عشري: A=10 وB=11 حتى F=15."],
+  ["وحدة الحساب والمنطق ALU مسؤولة عن:",["حفظ الملفات","تنفيذ العمليات الحسابية والمنطقية","عرض الصورة","الاتصال بالشبكة"],1,"ALU قلب المعالج الحسابي، بينما وحدة التحكم تدير تسلسل العمليات."],
+  ["أي مما يلي نظام تشغيل للأجهزة الذكية؟",["Linux","Android","Windows Server","BIOS"],1,"Android نظام تشغيل للجوالات والأجهزة اللوحية."],
+  ["عرض النطاق Bandwidth يقاس عادة بـ:",["الجيجاهرتز","الميجابت في الثانية Mbps","البكسل","الواط"],1,"هو معدل نقل البيانات، فيُقاس بوحدات البت في الثانية."],
+  ["أقوى كلمة مرور مما يلي:",["12345678","اسمك وتاريخ ميلادك","عبارة طويلة بأحرف وأرقام ورموز مختلفة لكل حساب","كلمة واحدة من القاموس"],2,"الطول والتنوع والاختلاف بين الحسابات يجعل التخمين والاختراق أصعب بكثير."]
+ ]},
+ u2:{id:"u2",title:"اختبار الوحدة الثانية",sub:"التقنية والحياة",questions:[
+  ["في نظام تحكم مغلق الحلقة، دور التغذية الراجعة:",["إيقاف النظام","قياس المخرجات وتصحيح العمل بناء عليها","زيادة استهلاك الطاقة","حفظ البيانات"],1,"يقيس النظام نتيجته ويعدّل نفسه باستمرار للوصول للقيمة المطلوبة."],
+  ["نموذج يميّز صور القطط بعد تدريبه على آلاف الصور المصنّفة مثال على:",["تعلّم الآلة","الطباعة ثلاثية الأبعاد","إنترنت الأشياء","الحوسبة الخضراء"],0,"تعلّم الأنماط من أمثلة مصنّفة هو تعلّم الآلة."],
+  ["نظارة تنقلك إلى عالم رقمي كامل حولك هي:",["واقع معزّز","واقع افتراضي","شاشة لمس","حسّاس حركة"],1,"الانغماس الكامل في بيئة رقمية هو الواقع الافتراضي VR."],
+  ["أي إجراء يقلّل النفايات الإلكترونية؟",["استبدال الجوال كل عام","صيانة الجهاز وإطالة عمره ثم تدويره","رمي البطاريات مع النفايات المنزلية","شراء أجهزة إضافية احتياطية"],1,"إطالة العمر والتدوير الآمن يقلّلان المخلفات السامة."],
+  ["مساعد صوتي يفهم أوامرك المنطوقة يعتمد أساسًا على:",["الرؤية الحاسوبية","معالجة اللغة الطبيعية","الطباعة ثلاثية الأبعاد","الشبكات المحلية"],1,"فهم الكلام واللغة البشرية مجال معالجة اللغة الطبيعية NLP."]
+ ]},
+ u3:{id:"u3",title:"اختبار الوحدة الثالثة",sub:"البرمجة باستخدام لغة HTML",questions:[
+  ["امتداد ملف صفحة الويب بلغة HTML هو:",[".txt",".html",".docx",".css"],1,"تُحفظ الصفحات بامتداد .html ليقرأها المتصفح ويرسمها."],
+  ["أهم عنوان في الصفحة يُكتب بوسم:",["h6","head","h1","title"],2,"h1 العنوان الرئيس الأهم، ويتدرج بعده h2 ثم h3."],
+  ["لإدراج صورة نستخدم وسم:",["a","img","p","link"],1,"img مع خاصية src لمصدر الصورة وalt لوصفها."],
+  ["خاصية name في حقل النموذج وظيفتها:",["تلوين الحقل","تسمية البيانات عند إرسالها للخادم","إخفاء الحقل","تكبير الخط"],1,"تصل البيانات للخادم مقترنة باسم الحقل ليعرف مصدر كل قيمة."],
+  ["أي وسم ينشئ قائمة منسدلة؟",["input","select","textarea","button"],1,"select بخيارات option ينشئ القائمة المنسدلة."]
+ ]},
+ final:{id:"final",title:"الاختبار الشامل للفصل",sub:"من الوحدات الثلاث",questions:[
+  ["العدد العشري 13 بالنظام الثنائي:",["1011","1101","1110","1001"],1,"13 = 8+4+0+1 فيكون 1101."],
+  ["أسرع ذاكرة في الحاسب عادة:",["القرص الصلب","RAM","مسجلات المعالج","ذاكرة USB"],2,"المسجلات داخل المعالج نفسه فهي الأقرب والأسرع."],
+  ["برنامج يمكّن نظام التشغيل من التعامل مع الطابعة:",["المتصفح","برنامج التشغيل Driver","معالج النصوص","مضاد الفيروسات"],1,"الدرايفر وسيط الترجمة بين النظام والجهاز."],
+  ["جهاز يوجّه البيانات بين شبكتك والإنترنت:",["المبدّل","الموجّه Router","بطاقة الشبكة","نقطة الوصول فقط"],1,"الموجّه يربط الشبكات المختلفة ويختار مسارات البيانات."],
+  ["حسّاس رطوبة يفتح صمّام الري عند الجفاف، الصمّام هنا:",["حسّاس","مشغّل Actuator","وحدة تحكم","تغذية راجعة"],1,"المشغّل ينفّذ القرار فعلًا ماديًا كفتح الصمّام."],
+  ["جودة نموذج ذكاء اصطناعي تعتمد بدرجة كبيرة على:",["لون واجهته","جودة بيانات تدريبه وتمثيلها","حجم الشاشة","سرعة الإنترنت فقط"],1,"بيانات جيدة ممثّلة تنتج نموذجًا أدق وأعدل."],
+  ["ساعة ذكية تقيس نبضك وترسل البيانات لتطبيق جوالك مثال على:",["الواقع الافتراضي","إنترنت الأشياء","الطباعة ثلاثية الأبعاد","الفجوة الرقمية"],1,"جهاز مادي بحسّاسات متصل يتبادل البيانات: إنترنت أشياء."],
+  ["قاعدة 20-20-20 تتعلق بـ:",["شحن البطارية","راحة العينين","سرعة الشبكة","حفظ الملفات"],1,"استراحة بصرية دورية تخفف إجهاد الشاشة."],
+  ["أي وسم يغلق فقرة نصية؟",["<p>","</p>","<br>","<hr>"],1,"وسم الإغلاق يبدأ بشرطة مائلة بعد القوس."],
+  ["لربط تسمية بحقل إدخال نستخدم خاصية:",["href","for","src","action"],1,"for في label تطابق id الحقل فتربطهما."],
+  ["طريقة إرسال النموذج الأنسب لبيانات حساسة:",["get","post","link","refresh"],1,"post ترسل البيانات في جسم الطلب لا في عنوان الصفحة."],
+  ["عنصر دلالي يمثّل محتوى الصفحة الرئيس:",["div","span","main","br"],2,"main يصف معنى القسم الرئيس للمحتوى دلاليًا."]
+ ]}
+};
+</script>
+<script>
+/* ============ الحالة والتخزين ============ */
+var STORE_KEY="digital-tech-1-progress-v1";
+var state={done:[],scores:{},theme:null,fs:1};
+try{
+  var saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+  if(saved&&typeof saved==="object"){state.done=saved.done||[];state.scores=saved.scores||{};state.theme=saved.theme||null;state.fs=saved.fs||1;}
+}catch(e){}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function isDone(id){return state.done.indexOf(id)>=0;}
+function unitOf(id){for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i];return null;}
+function lessonOf(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===id)return LESSONS[i];return null;}
+function lessonsOfUnit(uid){return LESSONS.filter(function(l){return l.unit===uid;});}
+function unitDoneCount(uid){return lessonsOfUnit(uid).filter(function(l){return isDone(l.id);}).length;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var app=document.getElementById("app");
+
+/* ============ الشريط الجانبي ============ */
+function renderSidebar(active){
+  var pct=Math.round(state.done.length/LESSONS.length*100);
+  var h='<div class="brand"><div class="brand-badge">'+ICONS.cpu+'</div><div><h2>التقنية الرقمية 1</h2><p>أول ثانوي · الفصل الدراسي الأول</p></div></div>';
+  h+='<div class="side-progress"><div class="row"><span>تقدّمك في الدروس</span><span class="pct">'+pct+'٪</span></div>'
+    +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+    +'<small>أنهيت '+state.done.length+' من '+LESSONS.length+' درسًا</small></div>';
+  h+='<nav class="nav-group"><a class="nav-link'+(active==="home"?" active":"")+'" href="#/">'+ICONS.home+' الصفحة الرئيسة</a></nav>';
+  UNITS.forEach(function(u){
+    h+='<div class="nav-group"><h3>الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · '+esc(u.title)+'</h3>';
+    lessonsOfUnit(u.id).forEach(function(l){
+      h+='<a class="nav-link'+(active===l.id?" active":"")+'" href="#/lesson/'+l.id+'"><span class="num">'+l.num+'</span>'+esc(l.title)
+        +(isDone(l.id)?'<span class="done" title="مكتمل">✓</span>':"")+'</a>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="nav-group"><h3>الأدوات التفاعلية</h3>'
+    +'<a class="nav-link'+(active==="tool-converter"?" active":"")+'" href="#/tool/converter">'+ICONS.binary+' محوّل أنظمة العد</a>'
+    +'<a class="nav-link'+(active==="tool-gates"?" active":"")+'" href="#/tool/gates">'+ICONS.gate+' محاكاة البوابات المنطقية</a>'
+    +'<a class="nav-link'+(active==="tool-lab"?" active":"")+'" href="#/tool/lab">'+ICONS.flask+' مختبر HTML الحي</a></div>';
+  h+='<div class="nav-group"><h3>الاختبارات</h3>';
+  ["u1","u2","u3","final"].forEach(function(qid){
+    var q=QUIZZES[qid],sc=state.scores[qid];
+    h+='<a class="nav-link'+(active==="quiz-"+qid?" active":"")+'" href="#/quiz/'+qid+'">'
+      +(qid==="final"?ICONS.trophy:ICONS.quiz)+' '+esc(q.title)
+      +(sc!=null?'<span class="done">'+sc+'/'+q.questions.length+'</span>':"")+'</a>';
+  });
+  h+='</div>';
+  document.getElementById("sidebar").innerHTML=h;
+}
+
+/* ============ الصفحة الرئيسة ============ */
+function nextLesson(){for(var i=0;i<LESSONS.length;i++)if(!isDone(LESSONS[i].id))return LESSONS[i];return null;}
+function renderHome(){
+  var pct=Math.round(state.done.length/LESSONS.length*100);
+  var nxt=nextLesson();
+  var h='<section class="hero"><div class="binary-strip">1010 0110 1101 0011</div>'
+    +'<div class="kicker">الصف الأول الثانوي · السنة الأولى المشتركة · نظام المسارات</div>'
+    +'<h1>التقنية الرقمية 1</h1>'
+    +'<p>رحلة الفصل الدراسي الأول في ثلاث وحدات: كيف يعمل الحاسب من الداخل، وكيف تغيّر التقنية حياتنا، وكيف تبني أولى صفحاتك على الويب بلغة HTML — بشرح مبسط وأدوات تجرّبها بيدك واختبارات فورية.</p>'
+    +'<div class="hero-stats">'
+    +'<div class="stat"><b>3</b><span>وحدات</span></div>'
+    +'<div class="stat"><b>12</b><span>درسًا</span></div>'
+    +'<div class="stat"><b>3</b><span>أدوات تفاعلية</span></div>'
+    +'<div class="stat"><b>4</b><span>اختبارات</span></div></div>'
+    +'<div class="hero-progress"><div class="row"><span>'+(state.done.length?("أنهيت "+state.done.length+" من "+LESSONS.length+" درسًا"):"ابدأ رحلتك: لم تُنهِ أي درس بعد")+'</span><b>'+pct+'٪</b></div>'
+    +'<div class="bar"><i style="width:'+pct+'%"></i></div></div>'
+    +'<div class="hero-actions">'
+    +(nxt?'<a class="btn btn-amber" href="#/lesson/'+nxt.id+'">'+ICONS.play+(state.done.length?"تابع من حيث توقفت: ":"ابدأ الدرس الأول: ")+esc(nxt.title)+'</a>'
+         :'<a class="btn btn-amber" href="#/quiz/final">'+ICONS.trophy+' أحسنت! جرّب الاختبار الشامل</a>')
+    +'<a class="btn btn-ghost" href="#/tool/lab">'+ICONS.flask+' افتح مختبر HTML</a></div></section>';
+
+  h+='<h2 class="section-title">'+ICONS.book+' وحدات الفصل<span class="line"></span></h2><div class="unit-grid">';
+  UNITS.forEach(function(u){
+    var ls=lessonsOfUnit(u.id),dc=unitDoneCount(u.id),up=Math.round(dc/ls.length*100);
+    h+='<article class="card unit-card '+u.cls+'"><div class="u-head"><div class="unit-ico">'+ICONS[u.icon]+'</div>'
+      +'<div><span class="chip amber">الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+'</span><h3>'+esc(u.title)+'</h3></div></div>'
+      +'<p class="u-sub">'+esc(u.desc)+'</p><ul class="lesson-list">';
+    ls.forEach(function(l){
+      h+='<li><a href="#/lesson/'+l.id+'"><span class="n">'+l.num+'</span>'+esc(l.title)+(isDone(l.id)?'<span class="st">✓ مكتمل</span>':"")+'</a></li>';
+    });
+    h+='</ul><div class="unit-foot"><div class="bar"><i style="width:'+up+'%"></i></div><small>إنجاز الوحدة: '+dc+' من '+ls.length+' دروس ('+up+'٪)</small></div>'
+      +'<a class="btn btn-ghost" href="#/unit/'+u.id+'">صفحة الوحدة واختبارها '+ICONS.arrowL+'</a></article>';
+  });
+  h+='</div>';
+
+  h+='<h2 class="section-title">'+ICONS.wrench+' أدوات تجرّبها بيدك<span class="line"></span></h2><div class="tool-grid">'
+    +'<a class="card tool-card" href="#/tool/converter"><div class="t-ico">'+ICONS.binary+'</div><h3>محوّل أنظمة العد</h3><p>حوّل بين العشري والثنائي والستة عشري وشاهد خطوات التحويل خطوة بخطوة.</p></a>'
+    +'<a class="card tool-card" href="#/tool/gates"><div class="t-ico amber">'+ICONS.gate+'</div><h3>محاكاة البوابات المنطقية</h3><p>شغّل مفاتيح AND وOR وNOT وراقب المصباح وجدول الحقيقة يمتلئ بتجاربك.</p></a>'
+    +'<a class="card tool-card" href="#/tool/lab"><div class="t-ico">'+ICONS.code+'</div><h3>مختبر HTML الحي</h3><p>اكتب الكود وشاهد النتيجة فورًا، مع أمثلة جاهزة للوسوم والقوائم والروابط والنماذج.</p></a></div>';
+
+  h+='<h2 class="section-title">'+ICONS.quiz+' اختبر نفسك<span class="line"></span></h2><div class="tool-grid">';
+  ["u1","u2","u3","final"].forEach(function(qid){
+    var q=QUIZZES[qid],sc=state.scores[qid];
+    h+='<a class="card tool-card" href="#/quiz/'+qid+'"><div class="t-ico'+(qid==="final"?" amber":"")+'">'+(qid==="final"?ICONS.trophy:ICONS.target)+'</div>'
+      +'<h3>'+esc(q.title)+'</h3><p>'+esc(q.sub)+' · '+q.questions.length+' أسئلة بنتيجة وتفسير فوري.'
+      +(sc!=null?' <b>أفضل نتيجة لك: '+sc+' من '+q.questions.length+'</b>':"")+'</p></a>';
+  });
+  h+='</div>';
+  h+='<div class="card complete-box"><div><h3 style="font-weight:900">تصفير التقدّم</h3><p>يمسح الدروس المكتملة ونتائج الاختبارات المحفوظة في هذا المتصفح لتبدأ من جديد.</p></div>'
+    +'<button class="btn btn-ghost" id="resetBtn">'+ICONS.refresh+' إعادة تعيين التقدّم</button></div>';
+  app.innerHTML=h;
+  var rb=document.getElementById("resetBtn"),armed=false;
+  rb.addEventListener("click",function(){
+    if(!armed){armed=true;rb.textContent="متأكد؟ اضغط مرة أخرى للمسح";rb.classList.add("btn-amber");rb.classList.remove("btn-ghost");return;}
+    state.done=[];state.scores={};save();renderSidebar("home");renderHome();
+  });
+}
+
+/* ============ صفحة وحدة ============ */
+function renderUnit(uid){
+  var u=unitOf(uid);if(!u){location.hash="#/";return;}
+  var ls=lessonsOfUnit(uid),dc=unitDoneCount(uid),q=QUIZZES[uid],sc=state.scores[uid];
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+'</span></nav>'
+    +'<section class="card lesson-head"><span class="chip amber">الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · '+ls.length+' دروس</span>'
+    +'<h1>'+esc(u.title)+'</h1><p class="lead">'+esc(u.desc)+'</p>'
+    +'<div class="quiz-meta"><span class="chip green">أنهيت '+dc+' من '+ls.length+' دروس</span>'
+    +(sc!=null?'<span class="chip">نتيجة اختبار الوحدة: '+sc+' من '+q.questions.length+'</span>':"")+'</div></section>';
+  h+='<h2 class="section-title">'+ICONS.book+' دروس الوحدة<span class="line"></span></h2><div class="unit-grid">';
+  ls.forEach(function(l){
+    h+='<article class="card unit-card '+u.cls+'"><div class="u-head"><div class="unit-ico">'+ICONS[u.icon]+'</div>'
+      +'<div><span class="chip">الدرس '+l.num+'</span><h3>'+esc(l.title)+'</h3></div></div>'
+      +'<p class="u-sub">'+esc(l.lead)+'</p>'
+      +'<div class="unit-foot"><a class="btn '+(isDone(l.id)?"btn-ghost":"btn-primary")+'" href="#/lesson/'+l.id+'">'
+      +(isDone(l.id)?"✓ مكتمل — راجعه":"ابدأ الدرس")+' '+ICONS.arrowL+'</a></div></article>';
+  });
+  h+='</div><div class="card complete-box"><div><h3 style="font-weight:900">'+esc(q.title)+'</h3>'
+    +'<p>'+q.questions.length+' أسئلة تغطي دروس الوحدة، بنتيجة فورية وتفسير لكل إجابة.</p></div>'
+    +'<a class="btn btn-amber" href="#/quiz/'+uid+'">'+ICONS.quiz+' ابدأ الاختبار</a></div>';
+  app.innerHTML=h;
+}
+
+/* ============ صفحة درس ============ */
+var checkState={};
+function renderLesson(id){
+  var l=lessonOf(id);if(!l){location.hash="#/";return;}
+  var u=unitOf(l.unit),idx=LESSONS.indexOf(l);
+  var prev=LESSONS[idx-1],next=LESSONS[idx+1];
+  checkState={};
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <a href="#/unit/'+u.id+'">الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+': '+esc(u.title)+'</a> ← <span>الدرس '+l.num+'</span></nav>'
+    +'<section class="card lesson-head"><span class="chip amber">الدرس '+l.num+' من '+LESSONS.length+'</span>'
+    +(isDone(l.id)?' <span class="chip green">✓ أكملت هذا الدرس</span>':"")
+    +'<h1>'+esc(l.title)+'</h1><p class="lead">'+esc(l.lead)+'</p>'
+    +'<div class="objectives"><h3>بنهاية الدرس ستكون قادرًا على أن:</h3><ul>'
+    +l.objectives.map(function(o){return "<li>"+esc(o)+"</li>";}).join("")+'</ul></div></section>';
+
+  h+='<h2 class="section-title">'+ICONS.light+' مفاهيم الدرس<span class="line"></span></h2><div class="concept-grid">';
+  l.concepts.forEach(function(c,i){
+    h+='<article class="card concept"><h3><span class="dot">'+(i+1)+'</span>'+esc(c[0])+'</h3><ul>'
+      +c[1].map(function(p){return "<li>"+p+"</li>";}).join("")+'</ul></article>';
+  });
+  h+='</div>';
+
+  h+='<h2 class="section-title">'+ICONS.book+' مصطلحات أساسية<span class="line"></span></h2><div class="term-grid">';
+  l.terms.forEach(function(t){
+    h+='<article class="card term"><div class="ar">'+esc(t[0])+'</div><div class="en">'+esc(t[1])+'</div><p>'+esc(t[2])+'</p></article>';
+  });
+  h+='</div>';
+
+  h+='<h2 class="section-title">'+ICONS.wrench+' نشاط تطبيقي<span class="line"></span></h2>'
+    +'<section class="card activity"><h3>'+ICONS.target+' '+esc(l.activity.title)+'</h3><ol>'
+    +l.activity.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ol>'
+    +(l.activity.tool?'<div class="try"><a class="btn btn-primary" href="#/tool/'+l.activity.tool+'">'+ICONS.play+' '+esc(l.activity.toolLabel)+'</a></div>':"")
+    +'</section>';
+
+  h+='<h2 class="section-title">'+ICONS.quiz+' تحقّق من فهمك<span class="line"></span></h2><div id="checkWrap">';
+  l.check.forEach(function(q,qi){
+    h+='<article class="card q-card" data-q="'+qi+'"><div class="q-head"><span class="q-num">'+(qi+1)+'</span><h4>'+esc(q[0])+'</h4></div><div class="options">';
+    q[1].forEach(function(opt,oi){
+      h+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="letter">'+["أ","ب","ج","د"][oi]+'</span><span>'+esc(opt)+'</span></button>';
+    });
+    h+='</div><div class="feedback" id="fb-'+qi+'" role="status"></div></article>';
+  });
+  h+='</div>';
+
+  h+='<section class="card complete-box"><div><h3 style="font-weight:900">'
+    +(isDone(l.id)?"أكملت هذا الدرس ✓":"هل أنهيت الدرس؟")+'</h3><p>'
+    +(isDone(l.id)?"تقدّمك محفوظ. يمكنك إعادة أسئلة التحقق أو الانتقال للدرس التالي.":"أجب عن أسئلة التحقق ثم اضغط الزر ليُحسب الدرس ضمن تقدّمك.")
+    +'</p></div><button class="btn '+(isDone(l.id)?"btn-ghost":"btn-primary")+'" id="doneBtn">'
+    +(isDone(l.id)?"إلغاء الإكمال":"أنهيت الدرس")+'</button></section>';
+
+  h+='<nav class="lesson-nav">'
+    +(prev?'<a class="btn btn-ghost" href="#/lesson/'+prev.id+'">'+ICONS.arrowR+' الدرس السابق: '+esc(prev.title)+'</a>':"<span></span>")
+    +(next?'<a class="btn btn-primary" href="#/lesson/'+next.id+'">الدرس التالي: '+esc(next.title)+' '+ICONS.arrowL+'</a>'
+          :'<a class="btn btn-amber" href="#/quiz/final">'+ICONS.trophy+' إلى الاختبار الشامل</a>')
+    +'</nav>';
+  app.innerHTML=h;
+
+  app.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var qi=+btn.getAttribute("data-q"),oi=+btn.getAttribute("data-o"),q=l.check[qi];
+      var card=btn.closest(".q-card"),fb=document.getElementById("fb-"+qi);
+      card.querySelectorAll(".opt").forEach(function(b){
+        b.disabled=true;
+        var bo=+b.getAttribute("data-o");
+        if(bo===q[2])b.classList.add("correct");
+        else if(bo===oi)b.classList.add("wrong");
+      });
+      var right=oi===q[2];
+      checkState[qi]=right;
+      fb.className="feedback show "+(right?"good":"bad");
+      fb.innerHTML="<b>"+(right?"إجابة صحيحة، أحسنت":"ليست الإجابة الصحيحة")+"</b>"+esc(q[3]);
+      if(Object.keys(checkState).length===l.check.length &&
+         Object.keys(checkState).every(function(k){return checkState[k];}) && !isDone(l.id)){
+        state.done.push(l.id);save();renderSidebar(l.id);
+        var db=document.getElementById("doneBtn");
+        if(db){db.textContent="أكملت هذا الدرس ✓ (إلغاء الإكمال)";}
+      }
+    });
+  });
+  document.getElementById("doneBtn").addEventListener("click",function(){
+    if(isDone(l.id)){state.done=state.done.filter(function(x){return x!==l.id;});}
+    else{state.done.push(l.id);}
+    save();renderSidebar(l.id);renderLesson(l.id);
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  });
+}
+</script>
+<script>
+/* ============ محوّل أنظمة العد ============ */
+function renderConverter(){
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الأدوات التفاعلية</span></nav>'
+   +'<div class="tool-head"><span class="chip amber">أداة تفاعلية · درس تمثيل البيانات</span><h1>محوّل أنظمة العد</h1>'
+   +'<p>أدخل عددًا واختر نظامه، وستحصل على قيمته في الأنظمة الثلاثة. التحويل بين الثنائي والعشري بطريقة الأوزان 1-2-4-8-16-32-64-128: ظلّل الخانات واجمع أوزانها، أو اطرح أكبر وزن خطوة خطوة.</p></div>'
+   +'<section class="card panel"><div class="conv-grid">'
+   +'<div class="field"><label for="convInput">العدد</label><input class="mono" id="convInput" value="25" inputmode="text" autocomplete="off" dir="ltr" aria-label="العدد المراد تحويله"></div>'
+   +'<div class="field"><label for="convBase">نظام العدد المُدخل</label><select id="convBase" aria-label="نظام العدد المدخل">'
+   +'<option value="10">عشري Decimal</option><option value="2">ثنائي Binary</option><option value="16">ستة عشري Hexadecimal</option></select></div>'
+   +'<button class="btn btn-primary" id="convBtn" style="height:50px">حوّل الآن</button></div>'
+   +'<div class="quick-row"><span>جرّب بسرعة:</span>'
+   +'<button data-v="45" data-b="10">45 عشري</button><button data-v="101101" data-b="2">101101 ثنائي</button>'
+   +'<button data-v="200" data-b="10">200 عشري</button><button data-v="FF" data-b="16">FF ستة عشري</button></div>'
+   +'<div class="err-msg" id="convErr" role="alert"></div>'
+   +'<div class="result-grid" id="convResults"></div>'
+   +'<div class="steps" id="convSteps" style="display:none"></div></section>'
+   +'<section class="card activity" style="margin-top:18px"><h3>'+ICONS.target+' تحدٍّ سريع</h3><ol>'
+   +'<li>حوّل عمرك بالسنوات من العشري إلى الثنائي بطريقة الأوزان، وتحقق أن مجموع أوزان الخانات المظللة يساوي عمرك.</li>'
+   +'<li>ما قيمة العدد الثنائي 11111111 بالعشري والستة عشري؟ خمّن قبل أن تحوّل.</li>'
+   +'<li>لماذا يظهر FF كثيرًا في أكواد الألوان؟ اربطه بقيمة بايت واحد كامل.</li></ol></section>';
+  app.innerHTML=h;
+  var input=document.getElementById("convInput"),baseSel=document.getElementById("convBase");
+  function convert(){
+    var raw=input.value.trim().toUpperCase(),base=+baseSel.value;
+    var err=document.getElementById("convErr"),res=document.getElementById("convResults"),steps=document.getElementById("convSteps");
+    function fail(msg){err.textContent=msg;err.classList.add("show");res.innerHTML="";steps.style.display="none";}
+    err.classList.remove("show");
+    if(!raw)return fail("أدخل عددًا أولًا.");
+    if(raw.length>24)return fail("العدد طويل جدًا؛ جرّب عددًا أقصر.");
+    var valid={2:/^[01]+$/,10:/^[0-9]+$/,16:/^[0-9A-F]+$/}[base];
+    if(!valid.test(raw)){
+      return fail(base===2?"النظام الثنائي يقبل الرقمين 0 و1 فقط.":base===16?"النظام الستة عشري يقبل 0–9 والأحرف A–F فقط.":"النظام العشري يقبل الأرقام 0–9 فقط.");
+    }
+    var dec=parseInt(raw,base);
+    if(!isFinite(dec)||dec>9007199254740991)return fail("العدد أكبر من نطاق المعالجة الآمن؛ جرّب عددًا أصغر.");
+    var bin=dec.toString(2),hex=dec.toString(16).toUpperCase();
+    res.innerHTML=
+      '<div class="result-box'+(base===10?" hl":"")+'"><small>عشري Decimal</small><div class="val">'+dec+'</div></div>'
+     +'<div class="result-box'+(base===2?" hl":"")+'"><small>ثنائي Binary</small><div class="val">'+bin+'</div></div>'
+     +'<div class="result-box'+(base===16?" hl":"")+'"><small>ستة عشري Hexadecimal</small><div class="val">'+hex+'</div></div>';
+    /* طريقة الأوزان (القيم المكانية) 1-2-4-8-16-32-64-128 */
+    function weightsTable(b){
+      var ws=[],w=1,i;
+      for(i=0;i<b.length;i++){ws.unshift(w);w*=2;}
+      return '<div class="weights-wrap"><table class="weights" aria-label="جدول الأوزان فوق الخانات الثنائية"><tr>'
+        +ws.map(function(x){return "<th>"+x+"</th>";}).join("")+"</tr><tr>"
+        +b.split("").map(function(bit){return '<td class="'+(bit==="1"?"w-on":"")+'">'+bit+"</td>";}).join("")
+        +"</tr></table></div>";
+    }
+    function binToDecLine(b){
+      var ws=[],w=1,i,used=[];
+      for(i=0;i<b.length;i++){ws.unshift(w);w*=2;}
+      b.split("").forEach(function(bit,i){if(bit==="1")used.push(ws[i]);});
+      var expr=used.length?used.join(" + ")+" = "+dec:"0";
+      return "<b>من الثنائي إلى العشري بطريقة الأوزان:</b> نكتب الأوزان (…128، 64، 32، 16، 8، 4، 2، 1) فوق الخانات، ونظلّل الخانات التي قيمتها 1:"
+        +weightsTable(b)
+        +'<div class="weights-note">الخانات المظللة هي التي قيمتها 1، وأوزانها وحدها تدخل في الجمع</div>'
+        +"نجمع أوزان الخانات المظللة خطوة خطوة: <span class='mono'>"+expr+"</span>، فالعدد العشري هو <b>"+dec+"</b>.";
+    }
+    function decToBinLines(d,b){
+      if(d===0)return ["<b>من العشري إلى الثنائي بطريقة الأوزان:</b> العدد صفر لا يستخدم أي وزن، فخانته الوحيدة 0:"+weightsTable("0")];
+      var maxW=1;while(maxW*2<=d)maxW*=2;
+      var rem=d,sub=[],w;
+      for(w=maxW;w>=1;w=w/2){
+        if(w<=rem){sub.push("الوزن <b>"+w+"</b> لا يتجاوز "+rem+" فنستخدمه: الخانة <b>1</b>، ويتبقى <span class='mono'>"+rem+" \u2212 "+w+" = "+(rem-w)+"</span>.");rem-=w;}
+        else{sub.push("الوزن <b>"+w+"</b> أكبر من المتبقي "+rem+" فلا نستخدمه: الخانة <b>0</b>، ويبقى المتبقي "+rem+".");}
+      }
+      return ["<b>من العشري إلى الثنائي بطريقة الأوزان:</b> نبدأ بأكبر وزن لا يتجاوز "+d+" وهو <b>"+maxW+"</b>، نطرحه ثم نكرر مع الباقي وزنًا بعد وزن:<ul>"
+          +sub.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>",
+        "نكتب الخانات تحت أوزانها (1 حيث استُخدم الوزن و0 حيث لم يُستخدم):"+weightsTable(b)
+          +"فيكون العدد الثنائي <span class='mono'>"+b+"</span>، وتحقق بجمع أوزان خاناته المظللة لتعود إلى "+d+"."];
+    }
+    var lines=[];
+    if(base===16&&dec>0){
+      lines.push("من الستة عشري إلى الثنائي: كل رمز يقابل 4 بتات، فنحوّل كل رمز على حدة لنحصل على <span class='mono'>"+bin+"</span>.");
+    }
+    if(base!==10){lines.push(binToDecLine(bin));}
+    if(base===10){lines=lines.concat(decToBinLines(dec,bin));}
+    if(dec===0){
+      lines.push("العدد صفر يبقى صفرًا في جميع الأنظمة.");
+    }else{
+      if(base!==16){
+        var m=dec,hdivs=[];
+        while(m>0){var r=m%16;hdivs.push('<span class="mono">'+m+' ÷ 16 = '+Math.floor(m/16)+' والباقي '+r+(r>9?" ("+r.toString(16).toUpperCase()+")":"")+'</span>');m=Math.floor(m/16);}
+        lines.push("من العشري إلى الستة عشري نقسم على 16 تكرارًا: "+hdivs.join("، ")+".");
+        lines.push("نقرأ البواقي من الأسفل إلى الأعلى فنحصل على <span class='mono'>"+hex+"</span>.");
+      }
+      if(base===2){
+        var padded=bin;while(padded.length%4)padded="0"+padded;
+        var groups=padded.match(/.{1,4}/g);
+        lines.push("طريقة مختصرة من الثنائي إلى الستة عشري: نقسّم البتات مجموعات من 4 من اليمين: <span class='mono'>"+groups.join(" ")+"</span>، وكل مجموعة رمز ستة عشري واحد فنحصل على <span class='mono'>"+hex+"</span>.");
+      }
+    }
+    steps.style.display="block";
+    steps.innerHTML="<h3>خطوات التحويل</h3><ol>"+lines.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";
+  }
+  document.getElementById("convBtn").addEventListener("click",convert);
+  input.addEventListener("input",convert);
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")convert();});
+  baseSel.addEventListener("change",convert);
+  app.querySelectorAll(".quick-row button").forEach(function(b){
+    b.addEventListener("click",function(){input.value=b.getAttribute("data-v");baseSel.value=b.getAttribute("data-b");convert();});
+  });
+  convert();
+}
+
+/* ============ محاكاة البوابات المنطقية ============ */
+function renderGates(){
+  var gate="AND",A=1,B=0,seen={};
+  var defs={
+    AND:{ar:"و",desc:"لا يضيء المصباح إلا إذا كان المدخلان معًا 1.",fn:function(a,b){return a&&b?1:0;}},
+    OR:{ar:"أو",desc:"يضيء المصباح إذا كان أحد المدخلين 1 على الأقل.",fn:function(a,b){return a||b?1:0;}},
+    NOT:{ar:"النفي",desc:"يعكس القيمة: يدخل 1 فيخرج 0، ويدخل 0 فيخرج 1.",fn:function(a){return a?0:1;}}
+  };
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الأدوات التفاعلية</span></nav>'
+   +'<div class="tool-head"><span class="chip amber">أداة تفاعلية · درس بنية جهاز الحاسب</span><h1>محاكاة البوابات المنطقية</h1>'
+   +'<p>البوابات المنطقية لبنات المعالج الأساسية. اختر بوابة، بدّل المفاتيح، وراقب المصباح وجدول الحقيقة يمتلئ بكل تركيبة تجرّبها.</p></div>'
+   +'<div class="gate-tabs" id="gateTabs">'
+   +["AND","OR","NOT"].map(function(g){return '<button class="gate-tab" data-g="'+g+'"><span class="mono">'+g+'</span> · '+defs[g].ar+'</button>';}).join("")
+   +'</div>'
+   +'<div class="gate-stage"><section class="card panel"><div class="switches" id="switches"></div>'
+   +'<div class="gate-diagram"><div class="wire" id="wireIn"></div><div class="gate-shape and" id="gateShape">AND</div>'
+   +'<div class="wire" id="wireOut"></div><div class="lamp" id="lamp">0</div></div>'
+   +'<p class="gate-explain" id="gateExplain"></p></section>'
+   +'<section class="card panel"><h3 style="font-weight:900;margin-bottom:12px;text-align:center">جدول الحقيقة</h3><div id="truthWrap"></div>'
+   +'<p class="truth-note" id="truthNote"></p></section></div>'
+   +'<section class="card activity" style="margin-top:18px"><h3>'+ICONS.target+' تحدٍّ سريع</h3><ol>'
+   +'<li>املأ جدول حقيقة AND كاملًا بتجربة التركيبات الأربع.</li>'
+   +'<li>قارن: في أي تركيبة تختلف AND عن OR؟</li>'
+   +'<li>فكّر: كيف نبني بوابة تعطي 1 فقط إذا اختلف المدخلان؟ هذه بوابة XOR.</li></ol></section>';
+  app.innerHTML=h;
+
+  function combos(){return gate==="NOT"?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];}
+  function key(){return gate==="NOT"?String(A):A+","+B;}
+  function draw(){
+    app.querySelectorAll(".gate-tab").forEach(function(t){t.classList.toggle("active",t.getAttribute("data-g")===gate);});
+    var sw=document.getElementById("switches");
+    function switchHtml(lbl,val,id){
+      return '<div class="switch-box"><div class="lbl">'+lbl+'</div><button class="switch'+(val?" on":"")+'" id="'+id+'" aria-pressed="'+!!val+'" aria-label="مفتاح الإدخال '+lbl+'"><span class="bit">'+val+'</span><small>'+(val?"مفعّل":"مطفأ")+' · اضغط للتبديل</small></button></div>';
+    }
+    sw.innerHTML=switchHtml("المدخل A",A,"swA")+(gate!=="NOT"?switchHtml("المدخل B",B,"swB"):"");
+    document.getElementById("swA").addEventListener("click",function(){A=A?0:1;draw();});
+    var swB=document.getElementById("swB");
+    if(swB)swB.addEventListener("click",function(){B=B?0:1;draw();});
+    var out=defs[gate].fn(A,B);
+    seen[gate+":"+key()]=out;
+    var shape=document.getElementById("gateShape");
+    shape.className="gate-shape "+gate.toLowerCase();shape.textContent=gate;
+    document.getElementById("wireIn").className="wire"+((gate==="NOT"?A:(A||B))?" live":"");
+    document.getElementById("wireOut").className="wire"+(out?" live":"");
+    var lamp=document.getElementById("lamp");
+    lamp.className="lamp"+(out?" on":"");lamp.textContent=out;
+    var expr=gate==="NOT"?("NOT "+A+" = "+out):(A+" "+gate+" "+B+" = "+out);
+    document.getElementById("gateExplain").innerHTML=defs[gate].desc+'<br><span class="mono">'+expr+'</span> — المصباح '+(out?"مضاء":"مطفأ")+'.';
+    var rows=combos(),seenCount=0;
+    var th=gate==="NOT"?"<tr><th>A</th><th>المخرج</th><th>جرّبتها؟</th></tr>":"<tr><th>A</th><th>B</th><th>المخرج</th><th>جرّبتها؟</th></tr>";
+    var body=rows.map(function(c){
+      var k=gate==="NOT"?String(c[0]):c[0]+","+c[1];
+      var isSeen=seen.hasOwnProperty(gate+":"+k);if(isSeen)seenCount++;
+      var cur=k===key();
+      var cells=c.map(function(v){return "<td>"+v+"</td>";}).join("");
+      return '<tr'+(cur?' class="current"':"")+'>'+cells+"<td>"+defs[gate].fn(c[0],c[1])+"</td><td>"+(isSeen?'<span class="seen">✓</span>':"—")+"</td></tr>";
+    }).join("");
+    document.getElementById("truthWrap").innerHTML='<table class="truth">'+th+body+"</table>";
+    document.getElementById("truthNote").textContent=seenCount===rows.length
+      ?"أحسنت! جرّبت جميع تركيبات بوابة "+gate+" وملأت جدول حقيقتها كاملًا."
+      :"جرّبت "+seenCount+" من "+rows.length+" تركيبات. بدّل المفاتيح لإكمال الجدول.";
+  }
+  app.querySelectorAll(".gate-tab").forEach(function(t){
+    t.addEventListener("click",function(){gate=t.getAttribute("data-g");draw();});
+  });
+  draw();
+}
+
+/* ============ مختبر HTML الحي ============ */
+var LAB_EXAMPLES={
+ basic:{label:"البنية الأساسية",code:'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>مرحبًا بكم في صفحتي</h1>\n  <p>أنا طالب في الصف الأول الثانوي،\n  وهذه أول صفحة أكتبها بلغة HTML.</p>\n  <h2>هدفي هذا الفصل</h2>\n  <p>أن أبني موقعًا كاملًا عن مدرستي.</p>\n</body>\n</html>'},
+ lists:{label:"القوائم والروابط",code:'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>هواياتي</title></head>\n<body>\n  <h1>هواياتي المفضلة</h1>\n  <ul>\n    <li>البرمجة</li>\n    <li>كرة القدم</li>\n    <li>القراءة</li>\n  </ul>\n  <h2>خطوات تعلّم HTML</h2>\n  <ol>\n    <li>تعلّم الوسوم الأساسية</li>\n    <li>تدرّب في المختبر</li>\n    <li>ابنِ مشروعك الأول</li>\n  </ol>\n  <p>زر <a href="https://www.w3schools.com" target="_blank">موقع W3Schools</a> لمزيد من التدريب.</p>\n</body>\n</html>'},
+ media:{label:"الصور والجداول",code:'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>جدول حصصي</title></head>\n<body>\n  <h1>جدول حصص التقنية الرقمية</h1>\n  <table border="1" cellpadding="8">\n    <tr><th>اليوم</th><th>الحصة</th><th>الموضوع</th></tr>\n    <tr><td>الأحد</td><td>الثانية</td><td>تمثيل البيانات</td></tr>\n    <tr><td>الثلاثاء</td><td>الرابعة</td><td>البوابات المنطقية</td></tr>\n    <tr><td>الخميس</td><td>الأولى</td><td>مختبر HTML</td></tr>\n  </table>\n  <p>صورة توضيحية:</p>\n  <img src="https://placehold.co/320x140/0d9d6c/ffffff?text=HTML" alt="صورة توضيحية مكتوب عليها HTML" width="320">\n</body>\n</html>'},
+ form:{label:"النموذج",code:'<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>تسجيل في نادٍ</title></head>\n<body>\n  <h1>التسجيل في أندية المدرسة</h1>\n  <form action="#" method="post">\n    <p>\n      <label for="name">الاسم الكامل:</label><br>\n      <input type="text" id="name" name="name" required placeholder="اكتب اسمك">\n    </p>\n    <p>\n      <label for="email">البريد الإلكتروني:</label><br>\n      <input type="email" id="email" name="email" required>\n    </p>\n    <p>\n      <label for="club">النادي المفضّل:</label><br>\n      <select id="club" name="club">\n        <option>نادي البرمجة</option>\n        <option>نادي الروبوتات</option>\n        <option>نادي الإعلام</option>\n      </select>\n    </p>\n    <p>المرحلة:\n      <label><input type="radio" name="stage" value="1"> أول ثانوي</label>\n      <label><input type="radio" name="stage" value="2"> ثاني ثانوي</label>\n    </p>\n    <p><label><input type="checkbox" name="agree" required> أوافق على قواعد النادي</label></p>\n    <button type="submit">إرسال التسجيل</button>\n  </form>\n</body>\n</html>'}
+};
+function renderLab(){
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الأدوات التفاعلية</span></nav>'
+   +'<div class="tool-head"><span class="chip amber">أداة تفاعلية · وحدة HTML</span><h1>مختبر HTML الحي</h1>'
+   +'<p>اكتب الكود في المحرر وشاهد النتيجة تتحدث فورًا في المعاينة. ابدأ من مثال جاهز ثم عدّله، أو امسح كل شيء وابنِ صفحتك من الصفر.</p></div>'
+   +'<div class="example-row"><span>أمثلة جاهزة:</span>'
+   +Object.keys(LAB_EXAMPLES).map(function(k){return '<button data-ex="'+k+'">'+LAB_EXAMPLES[k].label+'</button>';}).join("")
+   +'</div>'
+   +'<div class="lab-grid">'
+   +'<section class="card lab-pane"><div class="pane-head"><span class="dots"><i style="background:#f26d6d"></i><i style="background:#f2a81d"></i><i style="background:#2fd598"></i></span> محرر الكود <span class="mono" style="opacity:.75">index.html</span>'
+   +'<span class="spacer"></span><button class="mini-btn" id="copyCode">نسخ الكود</button><button class="mini-btn" id="clearCode">مسح</button></div>'
+   +'<textarea id="codeEditor" spellcheck="false" aria-label="محرر كود HTML"></textarea></section>'
+   +'<section class="card lab-pane"><div class="pane-head">معاينة فورية<span class="spacer"></span><button class="mini-btn" id="runCode">تشغيل</button></div>'
+   +'<iframe id="previewFrame" title="معاينة صفحة HTML" sandbox="allow-forms"></iframe></section></div>'
+   +'<section class="card activity" style="margin-top:18px"><h3>'+ICONS.target+' تحدّيات المختبر</h3><ol>'
+   +'<li>في مثال البنية: أضف عنوانًا فرعيًا ثالثًا وفقرة عن مادتك المفضلة.</li>'
+   +'<li>في مثال القوائم: أضف قائمة فرعية داخل بند «البرمجة» بلغات تريد تعلّمها.</li>'
+   +'<li>في مثال النموذج: أضف حقل تاريخ ميلاد وحقل رقم جوال، وجرّب الإرسال فارغًا.</li>'
+   +'<li>اكسر الكود عمدًا: احذف وسم إغلاق ولاحظ كيف يتعامل المتصفح مع الخطأ.</li></ol></section>';
+  app.innerHTML=h;
+  var editor=document.getElementById("codeEditor"),frame=document.getElementById("previewFrame"),timer=null;
+  function run(){frame.srcdoc=editor.value;}
+  function loadExample(k){
+    editor.value=LAB_EXAMPLES[k].code;run();
+    app.querySelectorAll("[data-ex]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-ex")===k);});
+  }
+  app.querySelectorAll("[data-ex]").forEach(function(b){
+    b.addEventListener("click",function(){loadExample(b.getAttribute("data-ex"));});
+  });
+  editor.addEventListener("input",function(){
+    app.querySelectorAll("[data-ex]").forEach(function(b){b.classList.remove("active");});
+    clearTimeout(timer);timer=setTimeout(run,350);
+  });
+  editor.addEventListener("keydown",function(e){
+    if(e.key==="Tab"){
+      e.preventDefault();
+      var s=editor.selectionStart;
+      editor.setRangeText("  ",s,editor.selectionEnd,"end");
+      clearTimeout(timer);timer=setTimeout(run,350);
+    }
+  });
+  document.getElementById("runCode").addEventListener("click",run);
+  document.getElementById("clearCode").addEventListener("click",function(){
+    editor.value="<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head><meta charset=\"UTF-8\"><title>صفحتي</title></head>\n<body>\n\n</body>\n</html>";
+    run();editor.focus();
+  });
+  var copyBtn=document.getElementById("copyCode");
+  copyBtn.addEventListener("click",function(){
+    function done(){copyBtn.textContent="تم النسخ ✓";setTimeout(function(){copyBtn.textContent="نسخ الكود";},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(editor.value).then(done,function(){editor.select();document.execCommand("copy");done();});
+    }else{editor.select();document.execCommand("copy");done();}
+  });
+  loadExample("basic");
+}
+</script>
+<script>
+/* ============ محرك الاختبارات ============ */
+function renderQuiz(qid){
+  var q=QUIZZES[qid];if(!q){location.hash="#/";return;}
+  var answers=new Array(q.questions.length).fill(null),submitted=false;
+  var h='<nav class="crumb"><a href="#/">الرئيسة</a> ← <span>الاختبارات</span></nav>'
+   +'<div class="tool-head"><span class="chip amber">'+esc(q.sub)+'</span><h1>'+esc(q.title)+'</h1>'
+   +'<p>'+q.questions.length+' أسئلة اختيار من متعدد. اختر إجابة لكل سؤال، وستحصل على نتيجتك مع تفسير كل إجابة فور الإرسال.</p>'
+   +(state.scores[qid]!=null?'<div class="quiz-meta"><span class="chip green">أفضل نتيجة سابقة لك: '+state.scores[qid]+' من '+q.questions.length+'</span></div>':"")
+   +'</div>'
+   +'<div class="quiz-progress"><b id="quizCount">أجبت عن 0 من '+q.questions.length+'</b>'
+   +'<div class="bar"><i id="quizBar" style="width:0%"></i></div></div>'
+   +'<div id="quizBody"></div>'
+   +'<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:8px">'
+   +'<a class="btn btn-ghost" href="#/">'+ICONS.arrowR+' عودة للرئيسة</a>'
+   +'<button class="btn btn-primary" id="submitQuiz" disabled>إرسال الإجابات وعرض النتيجة</button></div>'
+   +'<div id="quizResult"></div>';
+  app.innerHTML=h;
+  var body=document.getElementById("quizBody");
+  body.innerHTML=q.questions.map(function(item,qi){
+    return '<article class="card q-card"><div class="q-head"><span class="q-num">'+(qi+1)+'</span><h4>'+esc(item[0])+'</h4></div><div class="options">'
+      +item[1].map(function(opt,oi){
+        return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="false"><span class="letter">'+["أ","ب","ج","د"][oi]+'</span><span>'+esc(opt)+'</span></button>';
+      }).join("")+'</div></article>';
+  }).join("");
+
+  function refresh(){
+    var done=answers.filter(function(a){return a!==null;}).length;
+    document.getElementById("quizCount").textContent="أجبت عن "+done+" من "+q.questions.length;
+    document.getElementById("quizBar").style.width=Math.round(done/q.questions.length*100)+"%";
+    document.getElementById("submitQuiz").disabled=done<q.questions.length||submitted;
+  }
+  body.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(submitted)return;
+      var qi=+btn.getAttribute("data-q"),oi=+btn.getAttribute("data-o");
+      answers[qi]=oi;
+      btn.closest(".options").querySelectorAll(".opt").forEach(function(b){
+        var sel=+b.getAttribute("data-o")===oi;
+        b.classList.toggle("correct",sel);
+        b.setAttribute("aria-pressed",sel?"true":"false");
+      });
+      refresh();
+    });
+  });
+  document.getElementById("submitQuiz").addEventListener("click",function(){
+    submitted=true;
+    var score=0;
+    q.questions.forEach(function(item,qi){if(answers[qi]===item[2])score++;});
+    body.querySelectorAll(".opt").forEach(function(b){
+      var qi=+b.getAttribute("data-q"),oi=+b.getAttribute("data-o");
+      b.disabled=true;b.classList.remove("correct");
+      if(oi===q.questions[qi][2])b.classList.add("correct");
+      else if(oi===answers[qi])b.classList.add("wrong");
+    });
+    if(state.scores[qid]==null||score>state.scores[qid]){state.scores[qid]=score;save();}
+    renderSidebar("quiz-"+qid);
+    refresh();
+    var pct=Math.round(score/q.questions.length*100);
+    var msg=pct>=90?"ممتاز! إتقان شبه كامل، واصل التميز.":pct>=75?"جيد جدًا! راجع تفسيرات الأسئلة التي أخطأت فيها لتثبيت الفهم."
+      :pct>=50?"بداية طيبة. راجع الدروس المرتبطة بأخطائك ثم أعد المحاولة.":"لا بأس، هذه فرصة للتعلّم. ارجع إلى دروس الوحدة وراجعها ثم جرّب مجددًا.";
+    var circ=2*Math.PI*64,filled=circ*pct/100;
+    var review=q.questions.map(function(item,qi){
+      var ok=answers[qi]===item[2];
+      return '<article class="card review-item"><span class="tag '+(ok?"ok":"no")+'">'+(ok?"✓ إجابة صحيحة":"✗ إجابة غير صحيحة")+' · السؤال '+(qi+1)+'</span>'
+        +'<h4>'+esc(item[0])+'</h4>'
+        +'<p>إجابتك: <span class="ans">'+esc(item[1][answers[qi]])+'</span>'
+        +(ok?"":' · الصواب: <span class="ans">'+esc(item[1][item[2]])+'</span>')+'</p>'
+        +'<p>'+esc(item[3])+'</p></article>';
+    }).join("");
+    var nextLink=qid==="final"?'<a class="btn btn-ghost" href="#/">عودة للرئيسة</a>'
+      :'<a class="btn btn-primary" href="#/quiz/final">'+ICONS.trophy+' جرّب الاختبار الشامل</a>';
+    document.getElementById("quizResult").innerHTML=
+      '<section class="card score-box" style="margin-top:22px"><div class="score-ring">'
+      +'<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--line)" stroke-width="13"/>'
+      +'<circle cx="75" cy="75" r="64" fill="none" stroke="'+(pct>=50?"var(--emerald)":"var(--amber)")+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+filled+' '+circ+'"/></svg>'
+      +'<div class="num">'+pct+'٪</div></div>'
+      +'<h2>نتيجتك: '+score+' من '+q.questions.length+'</h2><p>'+msg+'</p>'
+      +'<div class="score-actions"><button class="btn btn-amber" id="retryQuiz">'+ICONS.refresh+' إعادة الاختبار</button>'+nextLink+'</div></section>'
+      +'<h2 class="section-title">'+ICONS.book+' مراجعة الإجابات وتفسيرها<span class="line"></span></h2>'+review;
+    document.getElementById("retryQuiz").addEventListener("click",function(){renderQuiz(qid);window.scrollTo(0,0);});
+    document.getElementById("quizResult").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  refresh();
+}
+
+/* ============ البحث ============ */
+var searchInput=document.getElementById("searchInput"),searchResults=document.getElementById("searchResults");
+document.getElementById("searchIcon").innerHTML=ICONS.search;
+function doSearch(){
+  var q=searchInput.value.trim();
+  if(q.length<2){searchResults.className="search-results";searchResults.innerHTML="";return;}
+  var hits=LESSONS.filter(function(l){
+    var hay=l.title+" "+l.lead+" "+l.objectives.join(" ")+" "
+      +l.terms.map(function(t){return t[0]+" "+t[1];}).join(" ")+" "
+      +l.concepts.map(function(c){return c[0];}).join(" ");
+    return hay.toLowerCase().indexOf(q.toLowerCase())>=0;
+  }).slice(0,7);
+  searchResults.className="search-results open";
+  searchResults.innerHTML=hits.length
+    ?hits.map(function(l){
+        var u=unitOf(l.unit);
+        return '<button data-go="#/lesson/'+l.id+'"><b>'+esc(l.title)+'</b><br><span class="u">الوحدة '+["","الأولى","الثانية","الثالثة"][u.num]+' · الدرس '+l.num+'</span></button>';
+      }).join("")
+    :'<div class="none">لا نتائج مطابقة لـ «'+esc(q)+'». جرّب كلمة أخرى مثل: شبكات، ذكاء، نموذج.</div>';
+  searchResults.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      location.hash=b.getAttribute("data-go");
+      searchResults.className="search-results";searchInput.value="";searchInput.blur();
+    });
+  });
+}
+searchInput.addEventListener("input",doSearch);
+searchInput.addEventListener("focus",doSearch);
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-wrap"))searchResults.className="search-results";
+});
+
+/* ============ المظهر وحجم الخط والقائمة ============ */
+function applyTheme(){
+  var dark=state.theme==="dark"||(!state.theme&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  document.getElementById("themeBtn").innerHTML=(dark?ICONS.sun:ICONS.moon)+'<span class="hide-m">'+(dark?"فاتح":"داكن")+"</span>";
+}
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var cur=document.documentElement.getAttribute("data-theme");
+  state.theme=cur==="dark"?"light":"dark";save();applyTheme();
+});
+function applyFs(){document.documentElement.style.setProperty("--fs",state.fs);}
+document.getElementById("fontUp").addEventListener("click",function(){
+  state.fs=Math.min(1.3,Math.round((state.fs+0.08)*100)/100);save();applyFs();
+});
+document.getElementById("fontDown").addEventListener("click",function(){
+  state.fs=Math.max(0.85,Math.round((state.fs-0.08)*100)/100);save();applyFs();
+});
+var sidebar=document.getElementById("sidebar"),scrim=document.getElementById("scrim");
+document.getElementById("menuBtn").innerHTML=ICONS.menu;
+function closeMenu(){sidebar.classList.remove("open");scrim.classList.remove("show");}
+document.getElementById("menuBtn").addEventListener("click",function(){
+  sidebar.classList.toggle("open");scrim.classList.toggle("show",sidebar.classList.contains("open"));
+});
+scrim.addEventListener("click",closeMenu);
+sidebar.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu();});
+
+/* ============ الموجّه ============ */
+function route(){
+  var hash=location.hash||"#/";
+  var parts=hash.replace(/^#\//,"").split("/");
+  window.scrollTo(0,0);closeMenu();
+  if(parts[0]==="lesson"&&parts[1]){renderSidebar(parts[1]);renderLesson(parts[1]);}
+  else if(parts[0]==="unit"&&parts[1]){renderSidebar("");renderUnit(parts[1]);}
+  else if(parts[0]==="tool"&&parts[1]==="converter"){renderSidebar("tool-converter");renderConverter();}
+  else if(parts[0]==="tool"&&parts[1]==="gates"){renderSidebar("tool-gates");renderGates();}
+  else if(parts[0]==="tool"&&parts[1]==="lab"){renderSidebar("tool-lab");renderLab();}
+  else if(parts[0]==="quiz"&&parts[1]){renderSidebar("quiz-"+parts[1]);renderQuiz(parts[1]);}
+  else{renderSidebar("home");renderHome();}
+}
+window.addEventListener("hashchange",route);
+applyTheme();applyFs();route();
+</script>
+</body>
+</html>
