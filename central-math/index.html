@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>محاكي الاختبارات المركزية – رياضيات ثالث متوسط</title>
+<title>محاكي الاختبارات المركزية – رياضيات ثالث متوسط - الشعيبة المتوسطة والثانوية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
   padding:2px 14px;border-radius:999px;font-size:14px;font-weight:700}
 .hero h1{margin:12px 0 6px;font-size:clamp(26px,5.4vw,42px);font-weight:900}
+.hero h1 .school{display:block;margin-top:4px;font-size:clamp(19px,3.6vw,27px);font-weight:800;color:#ffd9a0}
 .hero p{margin:0;color:#cfe3de;max-width:640px;font-size:16.5px}
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 18px;text-align:center}
@@ -287,9 +288,9 @@ function videoSectionHTML(){
   var cards=VIDEOS.map(function(v){
     var extra=v.note?'<div class="video-extra"><span>'+v.note+'</span></div>':"";
     return '<article class="video-card">'+
-      '<div class="player"><video controls preload="none" playsinline poster="'+VIDEO_BASE+'posters/'+v.file+'.jpg" '+
+      '<div class="player"><video controls preload="none" playsinline poster="'+VIDEO_BASE+'posters/'+v.file+'.jpg?v=rtl2" '+
       'aria-label="شرح فيديو: '+esc(v.title)+'">'+
-      '<source src="'+VIDEO_BASE+v.file+'.mp4" type="video/mp4">'+
+      '<source src="'+VIDEO_BASE+v.file+'.mp4?v=rtl2" type="video/mp4">'+
       'متصفحك لا يدعم تشغيل الفيديو.</video></div>'+
       '<div class="vbody"><div class="video-meta"><span class="ch">الفصل '+(v.ch+1)+': '+DATA.chapters[v.ch]+'</span>'+
       '<span>'+v.lesson+'</span></div>'+
@@ -313,7 +314,7 @@ function homeHTML(){
   }).join("");
   return '<header class="hero"><div class="wrap">'+
     '<span class="kicker">رياضيات · الصف الثالث المتوسط · الفصل الدراسي الأول</span>'+
-    '<h1>محاكي الاختبارات المركزية</h1>'+
+    '<h1>محاكي الاختبارات المركزية<span class="school">- الشعيبة المتوسطة والثانوية</span></h1>'+
     '<p>ثلاثة نماذج جديدة كليًا تحاكي بنية وأسلوب وصعوبة الاختبارات المركزية السابقة (1445–1447هـ)، مع شرح خطوة بخطوة لكل سؤال وتنبيه للخطأ الشائع.</p>'+
     '<div class="hero-stats"><div class="hstat"><b>3</b><span>نماذج محاكية</span></div>'+
     '<div class="hstat"><b>105</b><span>أسئلة مشروحة</span></div>'+
