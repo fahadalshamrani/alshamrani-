@@ -37,6 +37,13 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .hero .wrap{padding-bottom:0;position:relative;z-index:1}
 .hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
   padding:2px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.visitor-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  background:rgba(232,163,61,.20);border:1px solid rgba(255,194,102,.75);color:#ffe3b3;
+  padding:2px 13px;border-radius:999px;font-family:"Cairo","Tajawal",sans-serif;
+  font-size:13.5px;font-weight:700;line-height:1.9}
+.visitor-pill b{color:#ffc266;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.visitor-pill[hidden]{display:none}
 .hero h1{margin:12px 0 6px;font-size:clamp(26px,5.4vw,42px);font-weight:900}
 .hero h1 .school{display:block;width:fit-content;max-width:100%;margin-top:10px;
   font-size:clamp(23px,6vw,44px);font-weight:900;line-height:1.45;color:#ffc266;
@@ -245,6 +252,32 @@ var state = {mode:"train", timerOn:true, modelIdx:null, idx:0, answers:[], revea
   selfAssess:[], submitted:false, timeLeft:150*60, timerId:null, showAll:false};
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ---------- visitor counter (counted once per page load) ---------- */
+var visitorCount=null, visitorFailed=false;
+function fmtNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function visitorPillHTML(){
+  if(visitorFailed) return "";
+  return '<span class="visitor-pill" id="visitorPill" role="status">عدد الزوار: <b id="visitorCount">'+
+    (visitorCount===null?"…":fmtNum(visitorCount))+'</b></span>';
+}
+function updateVisitorPill(){
+  var pill=document.getElementById("visitorPill");
+  if(!pill) return;
+  if(visitorFailed){pill.hidden=true;return;}
+  var el=document.getElementById("visitorCount");
+  if(el) el.textContent=(visitorCount===null?"…":fmtNum(visitorCount));
+}
+function countVisit(){
+  if(!window.fetch){visitorFailed=true;updateVisitorPill();return;}
+  fetch("https://abacus.jasoncameron.dev/hit/fahadalshamrani-central-math/visits",{cache:"no-store"})
+    .then(function(r){if(!r.ok) throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(d){
+      if(!d||typeof d.value!=="number") throw new Error("bad response");
+      visitorCount=d.value;updateVisitorPill();
+    })
+    .catch(function(){visitorFailed=true;updateVisitorPill();});
+}
 function pts(q){return q.t==="essay"?2:1;}
 function model(){return DATA.models[state.modelIdx];}
 function qs(){return model().questions;}
@@ -319,7 +352,8 @@ function homeHTML(){
       '<h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">ابدأ النموذج ←</span></button>';
   }).join("");
   return '<header class="hero"><div class="wrap">'+
-    '<span class="kicker">رياضيات · الصف الثالث المتوسط · الفصل الدراسي الأول</span>'+
+    '<div class="hero-top"><span class="kicker">رياضيات · الصف الثالث المتوسط · الفصل الدراسي الأول</span>'+
+    visitorPillHTML()+'</div>'+
     '<h1>محاكي الاختبارات المركزية<span class="school">- الشعيبة المتوسطة والثانوية</span></h1>'+
     '<p>ثلاثة نماذج جديدة كليًا تحاكي بنية وأسلوب وصعوبة الاختبارات المركزية السابقة (1445–1447هـ)، مع شرح خطوة بخطوة لكل سؤال وتنبيه للخطأ الشائع.</p>'+
     '<p class="sim-notice" role="note">الأسئلة هنا محاكاة جديدة للتدريب، وليست أسئلة اختبار قادم.</p>'+
@@ -714,6 +748,7 @@ function essayIndexOf(item){
   var n=parseInt(m.textContent,10);
   return isNaN(n)?null:n-1;
 }
+countVisit();
 renderHome();
 </script>
 </body>
